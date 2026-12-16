@@ -1,0 +1,3 @@
+# Synthetic fixtures are checked byte-for-byte against their generator
+# (tests/test_synthetic_fixtures.py): never convert their line endings.
+data/synthetic_fixtures/** -text
