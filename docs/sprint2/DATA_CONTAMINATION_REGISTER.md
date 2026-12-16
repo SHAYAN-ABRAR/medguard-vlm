@@ -38,11 +38,17 @@ This version extends `docs/PRETRAINING_CONTAMINATION_REGISTER.md` (v1; kept unch
 | SLAKE splits | 298 of 642 images in more than one split |
 | PMC-VQA official splits (v1 and v2) | 0 shared images, **0 shared PMC articles** (computed from Figure_path) |
 | PMC-VQA v1 clean test vs v2 train | 0 shared articles |
-| PMC-VQA image hashes, exact and near duplicates, and overlap with VQA-RAD and SLAKE | See PMC_VQA_FEASIBILITY.md (validator run on the downloaded images) |
+| PMC-VQA v1 images across official splits | 0 byte-identical images; **151 near-duplicate candidate pairs** across train and test (pHash at most 4 bits), unreviewed |
+| PMC-VQA v1 vs VQA-RAD | 0 identical images; 2 near-duplicate candidate pairs, unreviewed |
+| PMC-VQA v1 vs SLAKE | 0 identical images; 0 near-duplicate candidates |
+| PMC-VQA version 2 images | Not checked |
 | SLAKE vs VQA-RAD | 0 identical images; 1 near-duplicate pair |
+
+PMC-VQA comparisons use whole version-1 figures. A dataset image reused as one panel of a compound figure is not detected, so these counts are a lower bound (PMC_VQA_FEASIBILITY.md §6).
 
 ## 4. Open items
 
 - Record Qwen3-VL-4B/8B and InternVL3.5 training-data disclosures before using them.
 - Check whether Lingshu trained on VQA-RAD or SLAKE train splits.
+- Visually review the PMC-VQA near-duplicate candidates (151 across splits, 2 with VQA-RAD), and check version 2, before PMC-VQA splits carry any held-out claim.
 - Re-check this register before any confirmatory run.

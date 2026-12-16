@@ -5,8 +5,9 @@ Answer, Choice A..D, Answer_label. Choices carry "A:" style prefixes. A few
 rows have malformed Answer_label values (quote characters); they are kept and
 flagged (``extra.answer_label_valid = False``), never repaired by guessing.
 No per-sample modality: modality stays missing.
-Image location after extracting images.zip is not yet verified (images were
-not downloaded); ``local_image_path`` assumes ``images/<Figure_path>``.
+``local_image_path`` is ``images/<Figure_path>``; verified 2026-12-16 (all
+149,075 referenced images present). Version 2 (train_2.csv, test_2.csv,
+images_2.zip) is not read.
 """
 
 from __future__ import annotations

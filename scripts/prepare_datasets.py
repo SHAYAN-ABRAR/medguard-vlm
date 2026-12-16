@@ -44,6 +44,13 @@ from src.utils.privacy import RestrictedDataError
 PILOT_SEED = 20261214
 
 
+def merge_handoff_stats(path, public: dict) -> None:
+    """Update the handoff statistics; datasets not prepared in this run keep their entries."""
+    old = json.loads(path.read_text(encoding="utf-8"))["datasets"] if path.exists() else {}
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"note": "Aggregate statistics only (public datasets).", "datasets": {**old, **public}}, fh, indent=2)
+
+
 def write_manifest_csv(samples, path) -> None:
     ensure_dir(path.parent)
     cols = ["sample_id", "task_type", "split", "source_split", "image_id", "local_image_path",
@@ -145,8 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     if all_stats and not args.synthetic:
         ensure_dir(HANDOFF_DIR)
         public = {k: v for k, v in all_stats.items() if not registry.get(k, None) or not registry[k].restricted}
-        with open(HANDOFF_DIR / "dataset_statistics.json", "w", encoding="utf-8") as fh:
-            json.dump({"note": "Aggregate statistics only (public datasets).", "datasets": public}, fh, indent=2)
+        merge_handoff_stats(HANDOFF_DIR / "dataset_statistics.json", public)
     return code
 
 
