@@ -70,6 +70,7 @@ class GenerationResult:
     # (latency_s covers model.generate only)
     total_latency_s: float | None = None
     image_size: tuple[int, int] | None = None   # (width, height) actually fed to the processor
+    visual_tokens: int | None = None             # image placeholder tokens in the prompt (None: not measurable)
 
     @property
     def generated_tokens(self) -> int:

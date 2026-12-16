@@ -14,6 +14,8 @@ Research prototype for detecting unsupported claims made by medical vision-langu
 
 Start with [docs/handoff/RESEARCH_HANDOFF.md](docs/handoff/RESEARCH_HANDOFF.md): what ran, what failed, what is blocked, and the decisions that need approval.
 
+**Sprint 2 (2026-12-16):** pilot frozen as git tag `pilot-v1.0.1`; evidence-diversity, model and PMC-VQA feasibility work on development data only. Start with [docs/sprint2/RESEARCH_HANDOFF_V2.md](docs/sprint2/RESEARCH_HANDOFF_V2.md).
+
 **Pilot in one line.** On VQA-RAD's official training split, with Qwen3-VL-2B-Instruct running locally, we compared three ways of choosing which abnormality claims to keep:
 - calibrated confidence;
 - a fixed second look;
@@ -53,6 +55,10 @@ Run every script with the project interpreter (`.venv/Scripts/python.exe scripts
 | `run_baseline.py --pool vqa_rad` | Pilot inference (local only, ~6 min on the 8 GB GPU) |
 | `evaluate.py --run <experiment_id>` | Pre-specified pilot analysis with cluster bootstrap |
 | `generate_figures.py --run <experiment_id>` | Aggregate figures for a run |
+| `run_verification_ops.py` | Sprint 2: every verification operation on the development partition (refuses the spent pilot evaluation half) |
+| `analyze_evidence.py --run <experiment_id>` | Sprint 2: costs, semantic entropy, evidence diversity, acquisition policies |
+| `polarity_review.py export\|summarize` | Researcher review sheet for the polarity rules, and its summary |
+| `pmc_vqa_inventory.py`, `inspect_remote_zip.py` | PMC-VQA structure, leakage and heuristic modality counts; remote archive sizes without downloading |
 
 Tests: `.venv/Scripts/python.exe -m pytest` (GPU and network tests are skipped by default).
 

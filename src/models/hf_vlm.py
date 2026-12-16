@@ -85,6 +85,9 @@ class HFVisionLanguageModel(VisionLanguageModel):
             self._messages(image, question, config), add_generation_prompt=True, tokenize=True,
             return_dict=True, return_tensors="pt").to(self.model.device)
         prompt_len = int(inputs["input_ids"].shape[1])
+        image_token_id = getattr(self.processor, "image_token_id", None)
+        visual_tokens = (int((inputs["input_ids"] == image_token_id).sum()) if image is not None
+                         and image_token_id is not None else None)
         gen_kwargs: dict[str, Any] = dict(
             max_new_tokens=config.max_new_tokens, do_sample=config.do_sample,
             num_return_sequences=config.num_return_sequences, return_dict_in_generate=True,
@@ -140,7 +143,8 @@ class HFVisionLanguageModel(VisionLanguageModel):
                                 peak_gpu_memory_mb=cost["peak_gpu_memory_mb"], n_inference_calls=1,
                                 config=config.to_dict(),
                                 total_latency_s=round(time.perf_counter() - t_start, 4),
-                                image_size=tuple(image.size) if image is not None else None)
+                                image_size=tuple(image.size) if image is not None else None,
+                                visual_tokens=visual_tokens)
 
     def _eos_ids(self) -> set[int]:
         ids = set()

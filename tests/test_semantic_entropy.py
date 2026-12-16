@@ -85,3 +85,14 @@ def test_entropy_is_blind_to_contradiction_but_agreement_is_not():
     assert discrete_semantic_entropy(ids) == 0.0
     assert claim_agreement(ids, claimed="yes") == 0.0
     assert claim_agreement(cluster_closed_answers(["yes", "yes", "no", "Maybe"]), "yes") == 0.5
+
+
+def test_small_budgets_underestimate_entropy_on_synthetic_clusters():
+    """Plug-in discrete entropy is biased low at small budgets; the bias shrinks as the budget grows."""
+    import numpy as np
+    rng = np.random.default_rng(20261216)
+    p, true = [0.8, 0.2], -(0.8 * math.log(0.8) + 0.2 * math.log(0.2))
+    means = [np.mean([discrete_semantic_entropy(list(rng.choice(2, size=k, p=p))) for _ in range(3000)])
+             for k in (2, 5, 15)]
+    assert means[0] < means[1] < means[2] < true
+    assert means[0] < 0.5 * true and means[2] > 0.85 * true

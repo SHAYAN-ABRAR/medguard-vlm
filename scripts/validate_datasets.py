@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import sys
 from datetime import datetime, timezone
 
@@ -113,10 +114,11 @@ def main(argv: list[str] | None = None) -> int:
         body += ["## Restricted datasets", "",
                  "Not validated on real data: access is BLOCKED_PENDING_AUTHORIZATION. Adapters and validators were "
                  "exercised on synthetic fixtures only (see TEST_REPORT.md).", ""]
-        ensure_dir(HANDOFF_DIR)
+        out_dir = Path(out).parent  # the summary JSON goes next to the report (--out never overwrites docs/handoff)
+        ensure_dir(out_dir)
         with open(out, "w", encoding="utf-8") as fh:
             fh.write("\n".join(body))
-        with open(HANDOFF_DIR / ("synthetic_validation_summary.json" if args.synthetic
+        with open(out_dir / ("synthetic_validation_summary.json" if args.synthetic
                                  else "dataset_validation_summary.json"), "w", encoding="utf-8") as fh:
             json.dump({"generated": stamp, "summary": summary,
                        "cross_dataset": [r.to_dict() for r in cross]}, fh, indent=2)

@@ -63,6 +63,7 @@ def near_duplicate_pairs(hashes: list[str], threshold: int, chunk: int = 512) ->
     if len(hashes) < 2:
         return []
     arr = np.array([int(h, 16) for h in hashes], dtype=np.uint64)
+    chunk = min(chunk, max(1, 2**24 // len(arr)))  # keep each block's temporaries near 128 MB
     pairs: list[tuple[int, int, int]] = []
     for start in range(0, len(arr), chunk):
         block = arr[start:start + chunk]

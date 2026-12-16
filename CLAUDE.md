@@ -21,6 +21,7 @@ This repository is a medical-AI research prototype. The principal researcher is 
 - **Never fabricate** results, references, dataset availability, identifiers, labels or bounding boxes. Mark unverified facts as unverified.
 - **Splits.** Preserve official splits. Never tune or select anything on an official test split; the VQA-RAD test split is untouched and must stay so until Phase C is approved.
 - **The pilot's evaluation half is now spent.** Any changed method needs fresh, unseen data.
+- **Development data** for Sprint 2+ is the pilot's calibration partition (and approved new sources). Mark such runs `phase=development`; tag `pilot-v1.0.1` freezes the pilot.
 - **Labels.** Never present synthetic labels as radiologist-verified.
 - **Patient identifiers.** Where patient identifiers are unavailable (VQA-RAD, SLAKE, PMC-VQA), say so; do not claim patient-level separation.
 - **Pilot vs confirmatory.** The run tracker's `phase` must be `pilot`, `confirmatory`, `test` or `debug`, and results are labelled with it. Keep unfavourable and failed runs (`experiments/registry.csv`, amendment logs).

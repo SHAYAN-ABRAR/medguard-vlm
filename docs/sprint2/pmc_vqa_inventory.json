@@ -1,0 +1,134 @@
+{
+  "note": "aggregate counts; modality is keyword-based (heuristic), not dataset metadata",
+  "v1_train": {
+    "questions": 176948,
+    "images": 115821,
+    "articles": 85778,
+    "answer_letters": {
+      "B": 54217,
+      "A": 43421,
+      "C": 50791,
+      "D": 28505,
+      "'": 11,
+      "\"": 3
+    },
+    "yes_no_questions": 1103,
+    "modality_heuristic": {
+      "unknown": 93168,
+      "ct": 29153,
+      "microscopy_pathology": 18655,
+      "mri": 13545,
+      "xray_other": 9758,
+      "endoscopy_photo": 3885,
+      "pet_nuclear": 3099,
+      "ultrasound": 2537,
+      "chest_xray": 1992,
+      "angiography": 1156
+    }
+  },
+  "v1_test": {
+    "questions": 50000,
+    "images": 33254,
+    "articles": 24667,
+    "answer_letters": {
+      "D": 7697,
+      "C": 15248,
+      "A": 11191,
+      "B": 15854,
+      "'": 9,
+      "\"": 1
+    },
+    "yes_no_questions": 290,
+    "modality_heuristic": {
+      "unknown": 27120,
+      "ct": 8723,
+      "microscopy_pathology": 4214,
+      "mri": 4080,
+      "xray_other": 2158,
+      "endoscopy_photo": 1082,
+      "ultrasound": 872,
+      "pet_nuclear": 851,
+      "chest_xray": 559,
+      "angiography": 341
+    }
+  },
+  "v1_test_clean": {
+    "questions": 2000,
+    "images": 1440,
+    "articles": 1145,
+    "answer_letters": {
+      "B": 638,
+      "D": 315,
+      "A": 437,
+      "C": 610
+    },
+    "yes_no_questions": 15,
+    "modality_heuristic": {
+      "unknown": 1088,
+      "ct": 342,
+      "mri": 169,
+      "microscopy_pathology": 137,
+      "xray_other": 107,
+      "ultrasound": 42,
+      "endoscopy_photo": 39,
+      "pet_nuclear": 37,
+      "chest_xray": 25,
+      "angiography": 14
+    }
+  },
+  "v2_train": {
+    "questions": 152603,
+    "images": 135339,
+    "articles": 62503,
+    "answer_letters": {
+      "B": 54348,
+      "A": 21023,
+      "C": 57685,
+      "D": 19547
+    },
+    "yes_no_questions": 155,
+    "modality_heuristic": {
+      "unknown": 62629,
+      "microscopy_pathology": 24496,
+      "mri": 20555,
+      "ct": 19948,
+      "pet_nuclear": 7207,
+      "xray_other": 6376,
+      "ultrasound": 3977,
+      "endoscopy_photo": 3683,
+      "angiography": 2516,
+      "chest_xray": 1216
+    }
+  },
+  "v2_test": {
+    "questions": 33430,
+    "images": 29021,
+    "articles": 11112,
+    "answer_letters": {
+      "B": 11984,
+      "D": 4387,
+      "C": 12636,
+      "A": 4423
+    },
+    "yes_no_questions": 44,
+    "modality_heuristic": {
+      "unknown": 12834,
+      "ct": 5895,
+      "mri": 5804,
+      "microscopy_pathology": 3049,
+      "xray_other": 1491,
+      "pet_nuclear": 1339,
+      "ultrasound": 1131,
+      "endoscopy_photo": 985,
+      "angiography": 583,
+      "chest_xray": 319
+    }
+  },
+  "leakage": {
+    "v1_train_test_shared_articles": 0,
+    "v1_train_test_clean_shared_articles": 0,
+    "v1_train_test_shared_images": 0,
+    "v2_train_test_shared_articles": 0,
+    "v1_test_clean_articles_in_v2_train": 0
+  }
+}

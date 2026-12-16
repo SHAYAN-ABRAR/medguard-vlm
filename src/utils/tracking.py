@@ -32,7 +32,7 @@ REGISTRY_COLUMNS = [
     "git_commit", "git_dirty", "dataset", "dataset_version", "split_used", "model", "model_revision",
     "seed", "n_warnings", "n_failures", "metrics_summary", "run_dir",
 ]
-VALID_PHASES = {"pilot", "confirmatory", "test", "debug"}
+VALID_PHASES = {"pilot", "development", "confirmatory", "test", "debug"}
 
 
 def _now() -> str:
@@ -57,7 +57,8 @@ def _jsonable(obj: Any) -> Any:
 class ExperimentTracker:
     """Context manager that records a single experiment run.
 
-    ``phase`` must be ``pilot`` (exploratory), ``confirmatory`` (pre-registered,
+    ``phase`` must be ``pilot`` (exploratory), ``development`` (feasibility work on
+    development data only), ``confirmatory`` (pre-registered,
     requires researcher approval), ``test`` (unit tests) or ``debug``.
     """
 

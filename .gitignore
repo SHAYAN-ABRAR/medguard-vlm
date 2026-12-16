@@ -81,3 +81,6 @@ desktop.ini
 # --- Claude Code: .claude/settings.json (deny rules) IS committed; personal
 #     overrides, which may name machine-specific restricted paths, are not --
 .claude/settings.local.json
+
+# --- Mock-model plumbing runs are never evidence; keep their outputs local ---
+results/sprint2/*__mock_*/
