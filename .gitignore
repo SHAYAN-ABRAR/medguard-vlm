@@ -1,0 +1,83 @@
+# =====================================================================
+# MedGuard-VLM .gitignore
+# Data-governance rule: restricted datasets, credentials, patient-level
+# outputs, private logs and model checkpoints must NEVER be committed.
+# =====================================================================
+
+# --- Python / tooling -------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Secrets & credentials (never commit) ------------------------------
+.env
+.env.*
+!.env.example
+.netrc
+_netrc
+*.netrc
+hf_token*
+*token.txt
+*credentials*.json
+*.pem
+*.key
+
+# --- Data: nothing under data/ is committed except synthetic fixtures
+#     (artificial, non-identifying) and README/.gitkeep placeholders ----
+data/raw/*
+data/interim/*
+data/processed/*
+data/manifests/*
+!data/raw/README.md
+!data/interim/README.md
+!data/processed/README.md
+!data/manifests/README.md
+!data/**/.gitkeep
+
+# --- Model weights, caches and checkpoints ------------------------------
+checkpoints/*
+!checkpoints/README.md
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+hf_cache/
+
+# --- Experiment outputs (may contain sample-level predictions) ---------
+experiments/runs/
+mlruns/
+results/restricted/
+results/**/predictions*.jsonl
+results/**/per_sample*
+
+# --- Logs (may contain local paths / identifiers) ----------------------
+logs/*
+!logs/README.md
+
+# --- Reports generated for restricted data stay local ------------------
+docs/local_only/
+
+# --- OS / editors ------------------------------------------------------
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+.idea/
+
+# --- Claude Code: .claude/settings.json (deny rules) IS committed; personal
+#     overrides, which may name machine-specific restricted paths, are not --
+.claude/settings.local.json

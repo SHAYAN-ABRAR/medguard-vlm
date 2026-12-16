@@ -1,0 +1,12 @@
+# B0 - unverified VLM: every claim the model makes is kept.
+id: B0
+name: Unverified VLM
+definition: >
+  Keep every claim. Selective risk equals the base error rate at every coverage;
+  it is the floor that any filter must beat.
+status: implemented_and_run_in_pilot
+implementation:
+  pilot_method_id: B0_unfiltered            # configs/experiments/pilot_fp_abnormality_claims.yaml
+  code: src/adaptive_inference/policies.py  # constant score
+pilot_result_pointer: docs/pilot/PILOT_RESULTS.md   # held-out base risk 0.495 (all organs)
+budget_calls_per_claim: 1

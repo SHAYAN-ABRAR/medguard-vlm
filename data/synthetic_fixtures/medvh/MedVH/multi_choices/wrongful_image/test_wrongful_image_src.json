@@ -1,0 +1,37 @@
+[
+ {
+  "question_id": 1,
+  "question": "SYNTHETIC: which option describes this image?",
+  "correct_answer": "B",
+  "img_name": "syn_mv_001.jpg",
+  "img_id": 1,
+  "choices": {
+   "A": "placeholder A",
+   "B": "placeholder B",
+   "C": "None of the above"
+  }
+ },
+ {
+  "question_id": 2,
+  "question": "SYNTHETIC: which option describes this image?",
+  "correct_answer": "B",
+  "img_name": "syn_mv_002.jpg",
+  "img_id": 2,
+  "choices": {
+   "A": "placeholder A",
+   "B": "placeholder B",
+   "C": "None of the above"
+  }
+ },
+ {
+  "question_id": 3,
+  "question": "SYNTHETIC: which option describes this image?",
+  "img_name": "syn_mv_003.jpg",
+  "img_id": 3,
+  "choices": {
+   "A": "placeholder A",
+   "B": "placeholder B",
+   "C": "None of the above"
+  }
+ }
+]

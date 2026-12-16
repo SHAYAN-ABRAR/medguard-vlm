@@ -1,0 +1,94 @@
+{
+ "dataset": "vqa_rad",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 12,
+ "injected": [
+  "synthetic_rad_missing.jpg referenced but absent",
+  "synthetic_rad_corrupt.jpg is a truncated JPEG",
+  "synthetic_rad_dup.jpg is a byte-identical copy of synthetic_rad_001.jpg",
+  "synthetic_rad_near.jpg is a brightness-shifted copy of synthetic_rad_003.jpg",
+  "synthetic_rad_002.jpg (case B) is used by a train (freeform) and a test (test_freeform) record",
+  "qid 8 has an empty answer and answer_type 'CLOSED ' with stray whitespace",
+  "qid 7 asks 'Is this a CT scan?' = yes about a CHEST image (conflicting modality evidence)",
+  "synthetic_rad_orphan.jpg is on disk but referenced by no record"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "duplicate_sample_ids": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "synthetic_rad_missing.jpg"
+  },
+  "corrupted_images": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "synthetic_rad_corrupt.jpg"
+  },
+  "exact_duplicate_images_sha256": {
+   "status": "WARN",
+   "count": 1,
+   "why": "dup == 001"
+  },
+  "near_duplicate_images_phash": {
+   "status": "WARN",
+   "count": 1,
+   "why": "near ~ 003"
+  },
+  "split_overlap_by_image": {
+   "status": "WARN",
+   "count": 1,
+   "why": "002 in train and test"
+  },
+  "split_overlap_by_sha256": {
+   "status": "WARN",
+   "count": 1,
+   "why": "002 in train and test"
+  },
+  "patient_level_separation": {
+   "status": "LIMITATION",
+   "count": null,
+   "why": "no patient identifiers"
+  },
+  "split_overlap_by_study_id": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": ""
+  },
+  "split_overlap_by_case_group": {
+   "status": "WARN",
+   "count": 1,
+   "why": "case B in train and test"
+  },
+  "annotation_validity": {
+   "status": "WARN",
+   "count": 2,
+   "why": "empty answer + padded answer_type"
+  },
+  "unreferenced_image_files": {
+   "status": "WARN",
+   "count": 1,
+   "why": "synthetic_rad_orphan.jpg"
+  },
+  "modality_consistency": {
+   "status": "WARN",
+   "count": 0,
+   "why": "conflicting chest modality evidence"
+  },
+  "image_report_consistency": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": ""
+  }
+ }
+}

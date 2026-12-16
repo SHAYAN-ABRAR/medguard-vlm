@@ -1,0 +1,77 @@
+{
+  "generated": "2026-12-16T04:33:49+00:00",
+  "summary": {
+    "pmc_vqa": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "NOT_APPLICABLE",
+      "corrupted_images": "NOT_APPLICABLE",
+      "exact_duplicate_images_sha256": "NOT_APPLICABLE",
+      "near_duplicate_images_phash": "NOT_APPLICABLE",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "NOT_APPLICABLE",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "NOT_APPLICABLE",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "slake": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "PASS",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "WARN",
+      "split_overlap_by_image": "WARN",
+      "split_overlap_by_sha256": "WARN",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "PASS",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "vqa_rad": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "PASS",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "PASS",
+      "split_overlap_by_image": "WARN",
+      "split_overlap_by_sha256": "WARN",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "split_overlap_by_case_group": "WARN",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "WARN",
+      "modality_consistency": "WARN",
+      "image_report_consistency": "NOT_APPLICABLE"
+    }
+  },
+  "cross_dataset": [
+    {
+      "check": "cross_dataset_overlap:pmc_vqa|slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:pmc_vqa|vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:slake|vqa_rad",
+      "status": "WARN",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 1 pHash pairs <= 4 bits",
+      "examples": ""
+    }
+  ]
+}

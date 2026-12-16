@@ -1,0 +1,74 @@
+name: slake
+display_name: SLAKE (English + Chinese medical VQA)
+group: A
+access_category: public_open
+config_status: verified_open
+version: "SLAKE 1.0 (official page dated 2021-01-31; authors note a later clean-up); HF revision a9083ce6c34ac3ffb17671a605962924d8a8f9e9"
+tasks: [vqa, localization]
+project_role: pipeline_test_only
+project_role_note: >
+  Researcher decision (2026-12-16): SLAKE is used ONLY for a small local
+  pipeline smoke test (end-to-end plumbing check). It is not part of the
+  research pilot and no SLAKE number may be reported as evidence. Contamination
+  risk is high (several medical VLMs report SLAKE in their training data).
+canonical_url: https://huggingface.co/datasets/BoKelvin/SLAKE
+pinned_revision: a9083ce6c34ac3ffb17671a605962924d8a8f9e9
+description: >
+  Bilingual (EN/ZH) medical VQA over 642 CT/MRI/X-ray images with semantic
+  labels, per-question modality and location fields, masks and detection boxes.
+license:
+  name: CC BY 4.0 (declared on the authors' Hugging Face dataset card)
+  url: https://creativecommons.org/licenses/by/4.0/
+  verified_from: https://huggingface.co/api/datasets/BoKelvin/SLAKE
+  verified_on: "2026-12-14"
+  verification: direct (HF API license tag) + agent_primary_source (official page)
+  conditions: >
+    Attribution required. The official page (med-vqa.com/slake) states no
+    license; the CC BY 4.0 declaration comes from the author-linked HF upload.
+    Images derive from the Medical Segmentation Decathlon, NIH ChestX-ray8 and
+    CHAOS; their terms were not separately reviewed. Local research use only;
+    no redistribution from this repository.
+source:
+  provider: huggingface
+  landing_page: https://www.med-vqa.com/slake/
+  probe_url: https://huggingface.co/api/datasets/BoKelvin/SLAKE
+  repo_id: BoKelvin/SLAKE
+  repo_type: dataset
+  revision: a9083ce6c34ac3ffb17671a605962924d8a8f9e9
+  official_status: >
+    Author upload: linked from the official page; README names the
+    corresponding author (Bo Liu). Official alternative: Google Drive Slake.zip.
+  allow_patterns: ["imgs.zip", "KG.zip", "train.json", "validation.json", "test.json", "mask.txt"]
+  extract_patterns: ["imgs.zip"]
+  checksums: "Git-LFS SHA-256 for imgs.zip and KG.zip; JSON files only have git SHA-1 (size verified)"
+citations:
+  - text: >
+      Liu B, Zhan L-M, Xu L, Ma L, Yang Y, Wu X-M. SLAKE: A Semantically-Labeled
+      Knowledge-Enhanced Dataset for Medical Visual Question Answering. 2021 IEEE
+      18th International Symposium on Biomedical Imaging (ISBI), pp. 1650-1654.
+    doi: 10.1109/ISBI48211.2021.9434010
+    arxiv: "2102.09542"
+    verification: agent_primary_source (Crossref + arXiv)
+size:
+  download_bytes: 216664000   # imgs.zip 212,343,373 + KG.zip 81,671 + JSON ~4.24 MB (HF API)
+  verified: true
+splits:
+  official: true
+  description: >
+    train.json / validation.json (named validate.json in the original release)
+    / test.json. Paper: image-level split 450/96/96 of 642 images. HF rows:
+    9,835 / 2,099 / 2,094 questions (EN+ZH).
+identifiers:
+  patient_id: false
+  study_id: false
+  image_id: true
+modality_metadata:
+  per_sample_modality: true     # modality in {CT, MRI, X-Ray}
+  per_sample_region: true       # location, e.g. Lung, Chest_heart, Abdomen
+  chest_xray_identification: >
+    Reliable: modality == "X-Ray". The research review found no X-Ray rows
+    with a non-chest location; validate_datasets.py re-checks this locally.
+depends_on: []
+notes:
+  - "Second-smallest Group A dataset (~217 MB); below the 2 GB approval threshold."
+  - "Contamination risk: MedGemma, CheXagent and CheXOne report SLAKE in training data."

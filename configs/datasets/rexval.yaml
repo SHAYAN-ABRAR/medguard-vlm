@@ -1,0 +1,65 @@
+name: rexval
+display_name: ReXVal v1.0.0 (radiologist error annotations)
+group: B
+access_category: credentialed
+config_status: blocked_pending_authorization
+version: "1.0.0 (PhysioNet, published 2023-06-20; DOI 10.13026/2fp8-qr71)"
+tasks: [report_evaluation]
+description: >
+  50 MIMIC-CXR test studies x 4 candidate reports = 200 pairs, each rated by 6
+  radiologists for clinically significant and insignificant errors in 6
+  categories (e.g. false finding, omission, wrong location/position, wrong
+  severity, unsupported comparison, omitted comparison).
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0 (+ DUA)
+  url: https://physionet.org/about/licenses/physionet-credentialed-health-data-license-150/
+  verified_from: https://physionet.org/content/rexval-dataset/1.0.0/
+  verified_on: "2026-12-14"
+  verification: agent_primary_source; anonymous file access returns HTTP 403 (direct check)
+  conditions: "See medvh.yaml."
+access_requirements:
+  credentialed_user: true
+  training: CITI "Data or Specimens Only Research"
+  signed_dua: true
+source:
+  provider: physionet
+  landing_page: https://physionet.org/content/rexval-dataset/1.0.0/
+  slug: rexval-dataset
+  version: "1.0.0"
+  expected_total_bytes: 456133
+  layout: >
+    50_samples_gt_and_candidates.csv (study_id, gt_report, bleu, bertscore,
+    s_emb, radgraph) and 6_valid_raters_per_rater_error_categories.csv
+    (study_number 0-49, candidate_type, error_category 1-6, rater_index 0-5,
+    clinically_significant, num_errors), data_analysis.ipynb. The mapping of
+    error_category codes to names must be taken from the official
+    documentation (not hard-coded from memory).
+citations:
+  - text: >
+      Yu F, Endo M, Krishnan R, Pan I, Tsai A, Reis EP, Kaiser Ururahy Nunes Fonseca E,
+      Lee H, Shakeri Z, Ng A, Langlotz C, Venugopal VK, Rajpurkar P. Radiology Report
+      Expert Evaluation (ReXVal) Dataset (version 1.0.0). PhysioNet (2023).
+    doi: 10.13026/2fp8-qr71
+    verification: agent_primary_source
+  - text: >
+      Yu F, et al. Evaluating progress in automatic chest X-ray radiology report
+      generation. Patterns 4(9):100802 (2023).
+    doi: 10.1016/j.patter.2023.100802
+    verification: agent_primary_source (Crossref; the PhysioNet page lists the medRxiv preprint 10.1101/2022.08.30.22279318)
+size:
+  download_bytes: 456133
+  verified: true
+splits:
+  official: false
+  description: "No splits; 200 report pairs. Evaluation-only resource (too small to train on)."
+identifiers:
+  patient_id: false
+  study_id: true
+  image_id: false
+modality_metadata:
+  per_sample_modality: false
+  chest_xray_identification: "Text-only; all reports describe chest radiographs (MIMIC-CXR test studies)."
+depends_on: [mimic_cxr_jpg]
+notes:
+  - "Directly relevant: radiologist-annotated error categories align with the synthetic error taxonomy (false finding, location, severity, comparison)."
+  - "Tiny (456 KB) - first restricted dataset to acquire once credentialed access is confirmed."

@@ -1,0 +1,33 @@
+{
+ "dataset": "medvh",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 4,
+ "injected": [
+  "question 3 lacks correct_answer (unparsed; its image becomes unreferenced)",
+  "syn_mv_012.jpg missing"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "syn_mv_012.jpg"
+  },
+  "split_overlap_by_image": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "unreferenced_image_files": {
+   "status": "WARN",
+   "count": 1,
+   "why": "syn_mv_003.jpg"
+  }
+ }
+}

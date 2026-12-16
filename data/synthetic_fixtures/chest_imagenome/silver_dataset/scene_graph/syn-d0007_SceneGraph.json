@@ -1,0 +1,29 @@
+{
+ "image_id": "syn-d0007",
+ "patient_id": 99000005,
+ "study_id": 99100006,
+ "viewpoint": "PA",
+ "objects": [
+  {
+   "object_id": "trachea",
+   "bbox_name": "trachea",
+   "name": "trachea",
+   "synsets": [],
+   "original_x1": 28,
+   "original_y1": 2,
+   "original_x2": 36,
+   "original_y2": 20
+  }
+ ],
+ "attributes": [
+  {
+   "bbox_name": "trachea",
+   "attributes": [
+    [
+     "SYNTHETIC|placeholder"
+    ]
+   ]
+  }
+ ],
+ "relationships": []
+}

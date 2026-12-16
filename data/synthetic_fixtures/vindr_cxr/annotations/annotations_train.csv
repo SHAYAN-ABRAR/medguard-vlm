@@ -1,0 +1,10 @@
+image_id,rad_id,class_name,x_min,y_min,x_max,y_max
+synimg0001,R1,Nodule/Mass,10,10,20,20
+synimg0001,R2,No finding,,,,
+synimg0001,R3,Nodule/Mass,11,9,21,22
+synimg0002,R1,No finding,,,,
+synimg0002,R2,No finding,,,,
+synimg0002,R3,No finding,,,,
+synimg0003,R1,Cardiomegaly,-5,30,50,55
+synimg0003,R2,Cardiomegaly,20,30,50,55
+synimg0003,R3,No finding,,,,

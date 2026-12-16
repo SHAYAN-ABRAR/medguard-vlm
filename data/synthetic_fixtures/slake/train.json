@@ -1,0 +1,110 @@
+[
+ {
+  "img_id": 900,
+  "img_name": "synlab0/source.jpg",
+  "question": "Is the lung healthy? (synthetic)",
+  "answer": "No",
+  "q_lang": "en",
+  "location": "Lung",
+  "modality": "X-Ray",
+  "answer_type": "CLOSED",
+  "base_type": "vqa",
+  "content_type": "Abnormality",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 1
+ },
+ {
+  "img_id": 900,
+  "img_name": "synlab0/source.jpg",
+  "question": "Which organ is shown? (synthetic)",
+  "answer": "Lung",
+  "q_lang": "en",
+  "location": "Lung",
+  "modality": "X-Ray",
+  "answer_type": "OPEN",
+  "base_type": "vqa",
+  "content_type": "Organ",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 2
+ },
+ {
+  "img_id": 900,
+  "img_name": "synlab0/source.jpg",
+  "question": "这是什么器官？（合成）",
+  "answer": "肺",
+  "q_lang": "zh",
+  "location": "Lung",
+  "modality": "X-Ray",
+  "answer_type": "OPEN",
+  "base_type": "vqa",
+  "content_type": "Organ",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 3
+ },
+ {
+  "img_id": 901,
+  "img_name": "synlab1/source.jpg",
+  "question": "Is there a liver lesion? (synthetic)",
+  "answer": "Yes",
+  "q_lang": "en",
+  "location": "Abdomen",
+  "modality": "CT",
+  "answer_type": "CLOSED",
+  "base_type": "vqa",
+  "content_type": "Abnormality",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 4
+ },
+ {
+  "img_id": 902,
+  "img_name": "synlab2/source.jpg",
+  "question": "What modality is used? (synthetic)",
+  "answer": "X-Ray",
+  "q_lang": "en",
+  "location": "Chest",
+  "modality": "X-Ray",
+  "answer_type": "OPEN",
+  "base_type": "vqa",
+  "content_type": "Modality",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 5
+ },
+ {
+  "img_id": 902,
+  "img_name": "synlab2/source.jpg",
+  "question": "Is this image normal? (synthetic)",
+  "answer": "Yes",
+  "q_lang": "en",
+  "location": "Chest",
+  "modality": "CT",
+  "answer_type": "CLOSED",
+  "base_type": "vqa",
+  "content_type": "Abnormality",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 6
+ }
+]

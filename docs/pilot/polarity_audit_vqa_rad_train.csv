@@ -1,0 +1,827 @@
+polarity,rule,matched,n_questions,organs,question_normalized
+excluded,device_or_surgery,cholecystectomy,1,ABD,did the patient have a cholecystectomy
+excluded,device_or_surgery,line,1,CHEST,does the patient have a central line placed
+excluded,device_or_surgery,endotracheal,1,CHEST,does this patient have an endotracheal tube placed
+excluded,device_or_surgery,intubated,1,CHEST,does this xray show an intubated patient
+excluded,device_or_surgery,removed,1,ABD,has the gallbladder been removed
+excluded,device_or_surgery,et tube,1,CHEST,is the et tube properly placed
+excluded,device_or_surgery,ng tube,1,CHEST,is there an ng tube present
+excluded,device_or_surgery,intubated,2,CHEST,is this patient intubated
+excluded,general_knowledge,cilia,1,CHEST,are there cilia present at the level of alveoli
+excluded,general_knowledge,can a diagnosis of appendicitis be made,1,ABD,can a diagnosis of appendicitis be made from this image
+excluded,general_knowledge,can a diagnosis or impression be made,1,HEAD,can a diagnosis or impression be made in this plane
+excluded,general_knowledge,can ct,1,ABD,can ct be used to assess soft tissues
+excluded,general_knowledge,can the cerebral cortex be visualized,1,HEAD,can the cerebral cortex be visualized at this level
+excluded,general_knowledge,can the kidneys be visualized,1,ABD,can the kidneys be visualized in this ct scan
+excluded,general_knowledge,can the left ribs be evaluated,1,CHEST,can the left ribs be evaluated
+excluded,general_knowledge,can the liver be seen,1,ABD,can the liver be seen in this image
+excluded,general_knowledge,can the white and gray matter be differentiated,1,HEAD,can the white and gray matter be differentiated
+excluded,general_knowledge,can this,1,CHEST,can this image highlight bone fractures (if present)
+excluded,general_knowledge,can this,1,ABD,can this patient be managed with medical therapy alone
+excluded,general_knowledge,can this,1,ABD,can this plane detect an aortic aneurysm if present
+excluded,general_knowledge,can x rays be used,1,CHEST,can x rays be used to identify liver lesions
+excluded,general_knowledge,diagnose,1,CHEST,can you diagnose a pericardial effusion from this image
+excluded,general_knowledge,modality,1,CHEST,do bones appear lighter on this image's modality
+excluded,general_knowledge,etiology,1,HEAD,do the two findings have the same etiology
+excluded,general_knowledge,suspect,1,CHEST,do you suspect a physical injury
+excluded,general_knowledge,suspect,1,HEAD,do you suspect a primary brain process
+excluded,general_knowledge,cause a,1,CHEST,does a blocked alveoli cause a v/q mismatch
+excluded,general_knowledge,enough,1,CHEST,is the image enough to diagnose
+excluded,general_knowledge,adequate,1,CHEST,is there adequate inspiration
+excluded,general_knowledge,secondary,1,ABD,is there evidence of a pneumoperitoneum secondary to a perforation
+excluded,general_knowledge,secondary,1,HEAD,is there herniation of the brainstem secondary to the lesion
+excluded,general_knowledge,is this an image of,1,CHEST,is this an image of normal physiology
+excluded,general_knowledge,is this an image of,1,HEAD,is this an image of the brain
+excluded,general_knowledge,is this an image of,1,HEAD,is this an image of the cerebellum
+excluded,general_knowledge,is this an image of,1,HEAD,is this an image of the right and left temporal lobes
+excluded,general_knowledge,modality,1,CHEST,is this film taken in a pa modality
+excluded,general_knowledge,is this image of,1,CHEST,is this image of the thorax
+excluded,general_knowledge,sufficient,1,CHEST,is this image sufficient for a diagnosis
+excluded,general_knowledge,sufficient,1,CHEST,is this image sufficient to diagnose pericardial effusion
+excluded,general_knowledge,is this the brain,1,HEAD,is this the brain
+excluded,general_knowledge,will,1,ABD,will medical therapy be enough
+excluded,general_knowledge,would,1,ABD,would perform this same modality in a patient with aki
+excluded,general_knowledge,would,1,ABD,would you describe the mass as cystic
+excluded,general_knowledge,would,1,CHEST,would you expect pleural plaques on other pleural surfaces vs just the hemithoraces
+excluded,identity_question,are these ,1,ABD,are these masses encompassing the aorta
+excluded,identity_question,are these ,1,CHEST,are these small opacities in the right lung calcifications
+excluded,identity_question,is it ,1,ABD,is it contrast these hyperintensities in the intestines
+excluded,identity_question,is it ,1,CHEST,is it difficult to delineate the left costophrenic angle
+excluded,identity_question,is it ,1,ABD,is it possible to identify the right renal vein
+excluded,identity_question,is it ,1,HEAD,is it possible to see the cerebellum
+excluded,identity_question,is it ,1,HEAD,is it possible to see the cerebellum in this image
+excluded,identity_question,is this ,1,CHEST,is this a cyst in the left lung
+excluded,identity_question,is this ,1,ABD,is this a hepatic mass
+excluded,identity_question,is this ,1,CHEST,is this a kub film
+excluded,identity_question,is this ,1,CHEST,is this a mid-sagittal film
+excluded,identity_question,is this ,1,HEAD,is this a ring enhancing lesion
+excluded,identity_question,is this ,1,HEAD,is this a saggital brain section
+excluded,identity_question,is this ,1,CHEST,is this a solitary nodule
+excluded,identity_question,is this ,1,CHEST,is this a special kind of x-ray
+excluded,identity_question,is this ,1,CHEST,is this a tension pneumothorax
+excluded,identity_question,is this ,1,HEAD,is this a vascular lesion
+excluded,identity_question,is this ,1,HEAD,is this an anoxic injury
+excluded,identity_question,is this ,1,CHEST,is this an anterior posterior image
+excluded,identity_question,is this ,1,CHEST,is this an anterior-posterior image
+excluded,identity_question,is this ,1,HEAD,is this an infiltrating mass
+excluded,identity_question,is this ,1,ABD,is this confirmed appendicitis
+excluded,identity_question,is this ,1,CHEST,is this heart failure
+excluded,identity_question,is this ,1,ABD,is this in the lumbar vertebral level
+excluded,identity_question,is this ,1,CHEST,is this in the pa plane
+excluded,identity_question,is this ,1,CHEST,is this lesion loculated
+excluded,identity_question,is this ,1,HEAD,is this lesion ring enhancing
+excluded,identity_question,is this ,1,ABD,is this mass located in the liver
+excluded,identity_question,is this ,1,HEAD,is this process bilateral
+excluded,identity_question,is this ,1,ABD,is this the small bowel on this image
+excluded,modality_or_view,is the image an ct scan,1,CHEST,is the image an ct scan
+excluded,modality_or_view,is this a chest radiograph,1,CHEST,is this a chest radiograph
+excluded,modality_or_view,is this a chest x-ray,1,CHEST,is this a chest x-ray
+excluded,modality_or_view,is this a ct,3,ABD|HEAD,is this a ct image
+excluded,modality_or_view,is this a ct scan,2,ABD|CHEST,is this a ct scan
+excluded,modality_or_view,is this a mri,1,HEAD,is this a mri image
+excluded,modality_or_view,is this a mri,1,CHEST,is this a mri of the chest
+excluded,modality_or_view,is this a plain film xray,1,CHEST,is this a plain film xray
+excluded,modality_or_view,is this a study,1,ABD,is this a study of the brain
+excluded,modality_or_view,is this a study,1,CHEST,is this a study of the chest
+excluded,modality_or_view,is this an mri,3,CHEST|HEAD,is this an mri
+excluded,modality_or_view,is this an mri,1,ABD,is this an mri image
+excluded,modality_or_view,is this film,1,CHEST,is this film properly exposed
+excluded,modality_or_view,is this film taken ap,1,CHEST,is this film taken ap
+excluded,modality_or_view,is this image a ct scan,1,CHEST,is this image a ct scan
+excluded,modality_or_view,is this image best taken,1,CHEST,is this image best taken on expiration
+excluded,modality_or_view,is this image plane taken,1,ABD,is this image plane taken inferior to the liver
+excluded,modality_or_view,is this image taken,1,HEAD,is this image taken from the top slice of the brain
+excluded,modality_or_view,was this chest x ray taken in pa,1,CHEST,was this chest x ray taken in pa format
+excluded,modality_or_view,was this image taken,1,HEAD,was this image taken from a superior-most section of the brain
+excluded,modality_or_view,was this image taken via mri,1,ABD,was this image taken via mri
+excluded,modality_or_view,was this taken,1,CHEST,was this taken with good x ray penetration
+excluded,negation_without_finding,is there no,1,HEAD,is there no definitive border between the grey matter and white matter in the right temporal lobe
+excluded,normal_anatomy_or_trauma_history,physical damage,1,CHEST,did this patient sustain physical damage
+excluded,normal_anatomy_or_trauma_history,mirror image,1,CHEST,is the heart contour a mirror image of normal
+excluded,normal_anatomy_or_trauma_history,aging,1,ABD,is the patient's vertebral body indicative of normal aging
+excluded,normal_anatomy_or_trauma_history,right hemidiaphragm higher than the left,1,CHEST,is the right hemidiaphragm higher than the left
+excluded,normal_anatomy_or_trauma_history,damage,1,ABD,is there damage to the liver
+excluded,normal_structure_presence,is the spleen present,1,ABD,is the spleen present
+excluded,presupposed_attribute,besides,1,ABD,are any organs besides the intestines present in this image
+excluded,presupposed_attribute,the air fluid levels,1,ABD,are the air fluid levels located in colon
+excluded,presupposed_attribute,the cerebellar infarcts,1,HEAD,are the cerebellar infarcts hyper attenuated
+excluded,presupposed_attribute,also,1,HEAD,are the enhanced muscles also enlarged
+excluded,presupposed_attribute,the findings,4,ABD|CHEST|HEAD,are the findings normal
+excluded,presupposed_attribute,the hilar soft tissue densities,1,CHEST,are the hilar soft tissue densities symmetric
+excluded,presupposed_attribute,the lesions,1,HEAD,are the lesions in the cerebellum
+excluded,presupposed_attribute,the lesions,1,CHEST,are the lesions only in one lobe
+excluded,presupposed_attribute,the liver masses,1,ABD,are the liver masses growing around the aorta
+excluded,presupposed_attribute,the opacities,1,CHEST,are the opacities confined to one lung lobe
+excluded,presupposed_attribute,the soft tissue densities,1,CHEST,are the soft tissue densities in the left hilum equivalent in size to the soft tissue densities in the right hilum
+excluded,presupposed_attribute,other,1,HEAD,are there any other cysts in the image
+excluded,presupposed_attribute,other,1,ABD,are there any other organs visualized in this image
+excluded,presupposed_attribute,as well,1,HEAD,are there epidural or subdural bleeds as well
+excluded,presupposed_attribute,more than,1,ABD,are there more than 5 enlarged (>1 cm) lymph nodes around the stomach
+excluded,presupposed_attribute,multiple,1,CHEST,are there multiple circumferential opacities located throughout all lung fields
+excluded,presupposed_attribute,multiple,1,CHEST,are there multiple lesions in the chest of the above patient
+excluded,presupposed_attribute,multiple,1,ABD,are there multiple septations within the cyst
+excluded,presupposed_attribute,other,1,HEAD,are there other abnormalities besides the mass in the temporal horn
+excluded,presupposed_attribute,besides,1,HEAD,"besides the mass in the temporal horn, are there other enhancements in the image"
+excluded,presupposed_attribute,the problem,1,HEAD,did the problem originate in the brain
+excluded,presupposed_attribute,the masses contain calcification,1,ABD,do the masses contain calcification
+excluded,presupposed_attribute,the l sided lesion,1,HEAD,does the l sided lesion enhance
+excluded,presupposed_attribute,the lesion,1,HEAD,does the lesion above enhance
+excluded,presupposed_attribute,the lesion,1,HEAD,does the lesion demonstrate ring enhancement
+excluded,presupposed_attribute,the mass affect neighboring structure,1,HEAD,does the mass affect neighboring structure
+excluded,presupposed_attribute,the mass,1,HEAD,does the mass have a smooth appearing border
+excluded,presupposed_attribute,the pathology,1,CHEST,does the pathology involve the cv system
+excluded,presupposed_attribute,this constitute a pulmonary pathology,1,CHEST,does this constitute a pulmonary pathology
+excluded,presupposed_attribute,tension,1,CHEST,does this image show a tension pneumothorax
+excluded,presupposed_attribute,this lesion,1,HEAD,does this lesion involve the vascular system
+excluded,presupposed_attribute,multiple,1,CHEST,does this patient have multiple lesions in their chest
+excluded,presupposed_attribute,the abnormality,1,HEAD,is the abnormality hyper intense
+excluded,presupposed_attribute,the mass,1,ABD,is the aorta encompassed by the mass
+excluded,presupposed_attribute,involved,1,HEAD,is the caudate nucleus involved
+excluded,presupposed_attribute,involved,1,HEAD,is the corpus callosum involved
+excluded,presupposed_attribute,the cyst,1,ABD,is the cyst complex
+excluded,presupposed_attribute,the finding,1,HEAD,is the finding normal
+excluded,presupposed_attribute,the gyral enhancement,1,HEAD,is the gyral enhancement
+excluded,presupposed_attribute,the tumor,1,ABD,is the inferior vena cava compressed by the tumor
+excluded,presupposed_attribute,the left renal cyst,1,ABD,is the left renal cyst uniform
+excluded,presupposed_attribute,the lesion,1,HEAD,is the lesion causing significant brainstem herniation
+excluded,presupposed_attribute,the lesion,1,HEAD,is the lesion enhancing
+excluded,presupposed_attribute,the lesion,1,ABD,is the lesion in the image enhancing
+excluded,presupposed_attribute,the lesion,1,HEAD,is the lesion infiltrating
+excluded,presupposed_attribute,the lesion,1,HEAD,is the lesion ring enhancing
+excluded,presupposed_attribute,the lesion,1,HEAD,is the lesion uniform in density
+excluded,presupposed_attribute,homogenous,1,ABD,is the liver parenchyma homogenous
+excluded,presupposed_attribute,homogenous,1,ABD,is the liver parenchyma homogenous and normal
+excluded,presupposed_attribute,the mass a cyst,1,ABD,is the mass a cyst
+excluded,presupposed_attribute,the mass,2,ABD|HEAD,is the mass calcified
+excluded,presupposed_attribute,the mass,1,ABD,is the mass compressing the inferior vena cava
+excluded,presupposed_attribute,the mass,1,HEAD,is the mass compressing the mid brain on this section
+excluded,presupposed_attribute,the mass,1,ABD,is the mass contrast-enhancing
+excluded,presupposed_attribute,the mass,1,ABD,is the mass cystic
+excluded,presupposed_attribute,the mass,2,HEAD,is the mass enhancing
+excluded,presupposed_attribute,the mass,1,HEAD,is the mass hemorrhagic
+excluded,presupposed_attribute,the mass,2,ABD,is the mass heterogenous
+excluded,presupposed_attribute,the mass,1,ABD,is the mass heterogenous in consistency
+excluded,presupposed_attribute,the mass,1,ABD,is the mass homogeneous
+excluded,presupposed_attribute,the mass,1,ABD,is the mass in the pancreas enhancing
+excluded,presupposed_attribute,the mass,1,ABD,is the mass loculated
+excluded,presupposed_attribute,the mass,1,HEAD,is the mass pushing on the midbrain structures
+excluded,presupposed_attribute,the mass,1,ABD,is the mass surrounding the aorta
+excluded,presupposed_attribute,the mass,1,ABD,is the mass varied
+excluded,presupposed_attribute,the mass,1,HEAD,is the mass well-defined
+excluded,presupposed_attribute,the opacity,1,CHEST,is the opacity near the left lung apex pathologic
+excluded,presupposed_attribute,the pancreatic mass,1,ABD,is the pancreatic mass enhancing
+excluded,presupposed_attribute,this large mass,1,ABD,is the patient's kidney this large mass to the right
+excluded,presupposed_attribute,the structure,1,ABD,is the structure cystic
+excluded,presupposed_attribute,loculated,1,ABD,is there a loculated pancreatic mass
+excluded,presupposed_attribute,the lesion,1,ABD,is there air in the lesion
+excluded,presupposed_attribute,other,1,HEAD,is there any other alteration in the image
+excluded,presupposed_attribute,bilateral,1,CHEST,is there bilateral hilar enlargement
+excluded,presupposed_attribute,the lesion,1,HEAD,is there edema present near the lesion
+excluded,presupposed_attribute,the lesion,1,HEAD,is there enhancement of the lesion
+excluded,presupposed_attribute,the mass,1,ABD,is there evidence of calcification in the mass
+excluded,presupposed_attribute,these masses,1,ABD,is there fat in these masses
+excluded,presupposed_attribute,the lesion,1,HEAD,is there fluid accumulation near the lesion
+excluded,presupposed_attribute,bilateral,1,CHEST,is there increased airway wall thickening of the bilateral bases
+excluded,presupposed_attribute,involvement,1,HEAD,is there involvement of the caudate nucleus
+excluded,presupposed_attribute,involvement,1,HEAD,is there involvement of the temporal lobes
+excluded,presupposed_attribute,other,1,HEAD,is there lesion to other structures besides the medulla
+excluded,presupposed_attribute,loculation,1,CHEST,is there loculation of this lesion
+excluded,presupposed_attribute,the lesion,1,HEAD,is there mass effect from the lesion
+excluded,presupposed_attribute,that one lesion,1,CHEST,is there more that one lesion present
+excluded,presupposed_attribute,the lesion,1,HEAD,is there swelling around the lesion
+excluded,presupposed_attribute,this normal gallbladder finding,1,ABD,is this normal gallbladder finding
+excluded,presupposed_attribute,the mass,1,HEAD,is/are the mass located near/in the mid brain
+excluded,technique,filled with contrast,1,ABD,are the branches of the superior mesenteric arteries filled with contrast
+excluded,technique,good inspiratory effort,1,CHEST,are there at least 8 ribs visible for good inspiratory effort
+excluded,technique,iv contrast,2,ABD,did this patient receive iv contrast
+excluded,technique,oral contrast,1,ABD,do you always recommend using both iv and oral contrast
+excluded,technique,iv contrast,1,HEAD,does this ct use iv contrast material
+excluded,technique,noncontrast,1,HEAD,is a noncontrast ct the first imaging test for a suspected brain bleed
+excluded,technique,iv contrast,1,ABD,is iv contrast used
+excluded,technique,with contrast,1,ABD,is the appendix visualized with contrast
+excluded,technique,axial section,1,HEAD,is the cerebellum seen on this axial section
+excluded,technique,underexposed,1,CHEST,is the chest xray underexposed
+excluded,technique,enhanced by contrast,1,ABD,is the gallbladder wall enhanced by contrast
+excluded,technique,axial plane,1,HEAD,is the image above oriented in the axial plane
+excluded,technique,axial plane,1,HEAD,is the image in the axial plane
+excluded,technique,saggital plane,1,ABD,is the saggital plane
+excluded,technique,axial section,1,ABD,is the sigmoid colon visualized at this axial section
+excluded,technique,filled with contrast,1,ABD,is the small bowel filled with contrast
+excluded,technique,contrast given,1,ABD,is there contrast given
+excluded,technique,contrast material,1,ABD,is there contrast material showing air-fluid levels in the small bowel
+excluded,technique,contrast used,1,HEAD,is there contrast used
+excluded,technique,contrast used,1,ABD,is there contrast used in the above image
+excluded,technique,oral contrast,1,ABD,is there oral contrast in the colon
+excluded,technique,oral contrast,1,ABD,is there oral contrast in the patient's small bowel
+excluded,technique,oral contrast,1,ABD,is there oral contrast located in the colon
+excluded,technique,contrast enhanced,2,ABD,is this a contrast enhanced image
+excluded,technique,lateral film,1,CHEST,is this a lateral film
+excluded,technique,noncontrast,2,HEAD,is this a noncontrast ct
+excluded,technique,pa film,5,CHEST,is this a pa film
+excluded,technique,pa image,1,CHEST,is this a pa image
+excluded,technique,saggital view,1,HEAD,is this a saggital view of the brain
+excluded,technique,sagittal plane,1,HEAD,is this a sagittal plane image
+excluded,technique,standing cxr,1,CHEST,is this a standing cxr
+excluded,technique,t1,1,HEAD,is this a t1 weighted image
+excluded,technique,t2,1,HEAD,is this a t2 weighted image
+excluded,technique,transverse section,1,HEAD,is this a transverse section
+excluded,technique,ap cxr,1,CHEST,is this an ap cxr
+excluded,technique,ap image,1,CHEST,is this an ap image
+excluded,technique,axial cut,1,ABD,is this an axial cut
+excluded,technique,axial image,4,ABD|CHEST|HEAD,is this an axial image
+excluded,technique,axial plane,2,ABD,is this an axial plane
+excluded,technique,axial plane,2,ABD|HEAD,is this an axial plane image
+excluded,technique,coronal plane,1,CHEST,is this coronal plane
+excluded,technique,enhanced by iv contrast,1,ABD,is this ct scan enhanced by iv contrast
+excluded,technique,enhanced by contrast,1,ABD,is this image enhanced by contrast
+excluded,technique,transverse plane,1,HEAD,is this image in the transverse plane
+excluded,technique,saggital plane,1,HEAD,is this image of a saggital plane
+excluded,technique,underexposed,1,CHEST,is this image underexposed
+excluded,technique,coronal plane,1,ABD,is this in the coronal plane
+excluded,technique,flair,1,HEAD,is this mri taken with flair protocol
+excluded,technique,rotated,1,CHEST,is this patient rotated
+excluded,technique,axial plane,1,HEAD,is this taken in the axial plane
+excluded,technique,contrast applied,1,HEAD,was contrast applied
+excluded,technique,contrast used,2,ABD,was contrast used
+excluded,technique,contrast used,1,ABD,was contrast used in this image
+excluded,technique,contrast used,1,ABD,was contrast used to take this image
+excluded,technique,contrast used,1,ABD,was contrast used with this image
+excluded,technique,iv contrast,2,ABD,was iv contrast given to the patient
+excluded,technique,contrast phase,1,ABD,was the arterial contrast phase selected
+excluded,technique,iv contrast,1,ABD,was the patient given iv contrast
+excluded,technique,oral contrast,1,ABD,was the patient given oral contrast
+excluded,technique,positioned,1,CHEST,was the patient positioned inappropriately
+excluded,technique,supine position,1,ABD,was this image taken with patient in symmetrical supine position
+excluded,technique,motion artifact,1,HEAD,was this image taken without motion artifact
+excluded,technique,iv contrast,1,ABD,was this patient given iv contrast
+excluded,technique,pa position,1,CHEST,was this taken in pa position
+excluded,visibility,visualized,1,ABD,are abdominal fat pads prominently visualized
+excluded,visibility,present in this image,1,ABD,are adrenal glands present in this image
+excluded,visibility,visualized,1,HEAD,are any ventricles visualized on this image
+excluded,visibility,in view,1,ABD,are both kidneys in view
+excluded,visibility,visible,1,ABD,are both kidneys visible
+excluded,visibility,visualized,1,ABD,are both kidneys visualized
+excluded,visibility,recognizable,1,ABD,are sections of bowel recognizable
+excluded,visibility,located in this image,1,HEAD,are structures associated with the midbrain located in this image
+excluded,visibility,visible,1,HEAD,are the brain ventricles visible
+excluded,visibility,displayed,1,CHEST,are the heart and lungs displayed well in this film
+excluded,visibility,visible,1,ABD,are the kidneys visible in this image
+excluded,visibility,visualized,1,ABD,are the kidneys visualized
+excluded,visibility,viewed,1,HEAD,are the lateral ventricles viewed in this section
+excluded,visibility,visualized,1,ABD,are the liver splee n stomac h and esophagus all visualized in this image
+excluded,visibility,in view,1,HEAD,are the orbits in view of this image
+excluded,visibility,visible,1,HEAD,are the sulci visible in this image
+excluded,visibility,visualized,1,HEAD,are the ventricles visualized in this image
+excluded,visibility,in view,1,HEAD,are the vertebral arteries in view
+excluded,visibility,shown,1,CHEST,are there >8 ribs shown in this image
+excluded,visibility,see,1,HEAD,are you able to see the ventricles in this image
+excluded,visibility,evaluate,1,CHEST,can you evaluate the kidneys bladde r or ureters in this image
+excluded,visibility,see,1,CHEST,can you see all of the ribs on the left side
+excluded,visibility,see,1,ABD,can you see both kidneys in this image
+excluded,visibility,see,1,ABD,can you see kidneys in this image
+excluded,visibility,see,1,ABD,can you see the abdominal fat pads
+excluded,visibility,see,1,ABD,can you see the adrenals
+excluded,visibility,see,1,ABD,can you see the kidneys
+excluded,visibility,see,1,HEAD,can you see ventricles
+excluded,visibility,view,1,CHEST,can you view the colon in this image
+excluded,visibility,visualize,1,HEAD,can you visualize the 4th ventricle
+excluded,visibility,visible,1,ABD,is air visible in the bowels
+excluded,visibility,present in this image,1,HEAD,is cerebral cortex present in this image
+excluded,visibility,present in this image,1,HEAD,is the 4th ventricle present in this image
+excluded,visibility,in view,1,ABD,is the aorta in view
+excluded,visibility,visible,1,ABD,is the aorta visible in this section
+excluded,visibility,visualized,1,ABD,is the aorta visualized
+excluded,visibility,visualized,1,ABD,is the celiac trunk able to be visualized in this patient
+excluded,visibility,visualized,1,ABD,is the celiac trunk able to be visualized in this patient and is it open
+excluded,visibility,visualized,1,ABD,is the celiac trunk visualized
+excluded,visibility,in view,1,HEAD,is the cerebellum in view
+excluded,visibility,present in the image,1,HEAD,is the cerebellum present in the image
+excluded,visibility,visible,1,HEAD,is the cerebellum visible
+excluded,visibility,visualized,1,CHEST,is the diaphragm clearly visualized on both sides
+excluded,visibility,obscured,1,CHEST,is the diaphragm obscured
+excluded,visibility,visible,1,CHEST,is the heart clearly visible
+excluded,visibility,visualized,1,CHEST,is the lung parenchyma well visualized
+excluded,visibility,identified,1,HEAD,is the midbrain identified in this section
+excluded,visibility,visible,1,HEAD,is the occipital lobe visible in this image
+excluded,visibility,shown,1,CHEST,is the pulmonary system shown
+excluded,visibility,visualized,1,CHEST,is the right costophrenic angle easily visualized
+excluded,visibility,visualized,1,ABD,is the right renal vein visualized
+excluded,visibility,visualized,1,CHEST,is the stomach visualized here
+excluded,visibility,in view,1,ABD,is the transverse colon in view
+excluded,visibility,located in this image,1,HEAD,is the vertebral artery/basilar artery located in this image
+excluded,visibility,viewed,1,HEAD,is the vertebro-basilar arterial network viewed in this section
+excluded,visibility_with_normality,assessed|gray-white differentiation,1,HEAD,can gray-white differentiation be well assessed with this image
+excluded,visibility_with_normality,visualized|patent,1,ABD,is the celiac trunk visualized and patent
+excluded,visibility_with_normality,differentiated|well differentiated,1,HEAD,is the grey/white matter border well differentiated
+no_is_abnormal,explicit_negation_of_finding,free of|consolidation,1,CHEST,are there lungs free of consolidation
+no_is_abnormal,explicit_negation_of_finding,is there no evidence of|hyperattenuations,1,ABD,is there no evidence of any hypo- or hyperattenuations located in the liver
+no_is_abnormal,explicit_negation_of_finding,is there no evidence of|blunting,1,CHEST,is there no evidence of blunting of the costophrenic angles
+no_is_abnormal,normality,patent,1,ABD,are the common ileac arteries and veins patent in this section
+no_is_abnormal,normality,vasculature open,1,ABD,are the common iliac vasculature open
+no_is_abnormal,normality,sharp,1,CHEST,are the costophrenic angles sharp
+no_is_abnormal,normality,normal,1,ABD,are the kidneys normal
+no_is_abnormal,normality,normal,1,CHEST,are the lower lung fields normal
+no_is_abnormal,normality,clear,1,CHEST,are the lungs clear
+no_is_abnormal,normality,normal,1,CHEST,are the lungs normal
+no_is_abnormal,normality,normal,1,CHEST,are the lungs normal appearing
+no_is_abnormal,normality,normal,1,CHEST,are the margins of the cardiac silhouette normal
+no_is_abnormal,normality,symmetric,1,CHEST,are the patients' ribs symmetric on both sides
+no_is_abnormal,normality,normal,1,HEAD,are the ventricles normal
+no_is_abnormal,normality,symmetrical,1,HEAD,are the ventricles symmetrical
+no_is_abnormal,normality,same size,1,HEAD,are the ventricles the same size
+no_is_abnormal,normality,unaltered,1,HEAD,are the ventricles unaltered
+no_is_abnormal,normality,patent,1,HEAD,are the vertebral arteries patent in this section
+no_is_abnormal,normality,normal,1,ABD,are there normal number of kidneys
+no_is_abnormal,normality,normal,1,ABD,are these normal looking kidneys
+no_is_abnormal,normality,patent,1,HEAD,do the left and right middle cerebral arteries appear patent on this section
+no_is_abnormal,normality,normal,1,ABD,does the appendix appear normal
+no_is_abnormal,normality,normal,1,CHEST,does the heart appear normal size
+no_is_abnormal,normality,normal,1,CHEST,does the heart border appear normal
+no_is_abnormal,normality,normal,1,HEAD,does the left temporal lobe appear normal
+no_is_abnormal,normality,normal,1,HEAD,does the r vertebral artery appear normal
+no_is_abnormal,normality,normal,2,ABD,does this image show a normal gallbladder
+no_is_abnormal,normality,normal,1,HEAD,is the brain scan normal
+no_is_abnormal,normality,normal,1,CHEST,is the cardiac contour normal in shape
+no_is_abnormal,normality,trunk open,1,ABD,is the celiac trunk open
+no_is_abnormal,normality,patent,1,ABD,is the celiac trunk patent
+no_is_abnormal,normality,normal,1,CHEST,is the chest x-ray normal
+no_is_abnormal,normality,normal,1,CHEST,is the descending aortic silhouette of normal contour
+no_is_abnormal,normality,normal,1,CHEST,is the descending aortic silhouette of normal contour and size
+no_is_abnormal,normality,normal,2,CHEST,is the descending aortic silhouette of normal size
+no_is_abnormal,normality,normal,1,ABD,is the gb normal
+no_is_abnormal,normality,normal,1,CHEST,is the heart a normal size
+no_is_abnormal,normality,normal,1,CHEST,is the heart border normal
+no_is_abnormal,normality,normal,1,CHEST,is the heart size normal
+no_is_abnormal,normality,normal,2,CHEST|HEAD,is the image normal
+no_is_abnormal,normality,normal,2,CHEST,is the left hemidiaphragm normal
+no_is_abnormal,normality,normal,3,ABD,is the liver normal
+no_is_abnormal,normality,normal,1,ABD,is the liver normal in size
+no_is_abnormal,normality,normal,1,ABD,is the liver parenchyma normal
+no_is_abnormal,normality,sharp,1,CHEST,is the right costophrenic angle sharp
+no_is_abnormal,normality,normal,1,ABD,is the right kidney at its normal height in the abdomen
+no_is_abnormal,normality,normal,1,CHEST,is the right lung normal in size
+no_is_abnormal,normality,normal,1,HEAD,is the right vertebral artery normal
+no_is_abnormal,normality,normal,1,ABD,is the size of the spleen normal
+no_is_abnormal,normality,normal,1,ABD,is the spleen normal size
+no_is_abnormal,normality,is the trachea midline,5,CHEST,is the trachea midline
+no_is_abnormal,normality,normal,1,CHEST,is the trachea normal
+no_is_abnormal,normality,within normal limits,1,ABD,is the width of the abdominal aorta within normal limits
+no_is_abnormal,normality,normal,1,CHEST,is the width of the cardiac silhouette normal
+no_is_abnormal,normality,normal,1,CHEST,is there a normal contour of the heart
+no_is_abnormal,normality,good gray-white matter differentiation,1,HEAD,is there good gray-white matter differentiation
+no_is_abnormal,normality,grey-white matter differentiation,1,HEAD,is there grey-white matter differentiation
+no_is_abnormal,normality,symmetry,1,CHEST,is there symmetry of the patient's ribs on both sides
+no_is_abnormal,normality,normal,3,ABD|CHEST|HEAD,is this a normal image
+no_is_abnormal,normality,normal,1,HEAD,is this brain scan normal
+no_is_abnormal,normality,normal,3,HEAD,is this image normal
+no_is_abnormal,normality,healthy,1,CHEST,is this patient healthy
+unclassified,no_rule,,1,ABD,are feces located in the colon
+unclassified,no_rule,,1,ABD,are the branches of the superior mesenteric arteries hyper attenuated
+unclassified,no_rule,,2,ABD,are the kidneys hyper attenuated
+unclassified,no_rule,,1,ABD,are there 2 kidneys
+unclassified,no_rule,,1,ABD,are there >5 lymph nodes located near the stomach
+unclassified,no_rule,,1,ABD,did the patient ingest contrast prior to taking this image
+unclassified,no_rule,,1,ABD,do the kidneys show a high level of contrast enhancement
+unclassified,no_rule,,1,CHEST,do the lung markings extend to the periphery
+unclassified,no_rule,,1,HEAD,does the csf have high signal intensity
+unclassified,no_rule,,1,ABD,does the gi contrast hi-light the small bowel
+unclassified,no_rule,,1,HEAD,does this image display the cns
+unclassified,no_rule,,1,ABD,does this image display the contents of the abdomen
+unclassified,no_rule,,1,ABD,does this image use gi contrast
+unclassified,no_rule,,1,ABD,does this plane of section include the gastric cardia
+unclassified,no_rule,,1,CHEST,does this radiograph contain parts of the cardiovascular system
+unclassified,no_rule,,1,ABD,is air present in the bowel
+unclassified,no_rule,,1,HEAD,is the left and right mca present
+unclassified,no_rule,,1,HEAD,is the occipital lobe present
+unclassified,no_rule,,1,ABD,is the patient lying down
+unclassified,no_rule,,1,HEAD,is the plane of section transverse
+unclassified,no_rule,,1,ABD,is the stomach filled
+unclassified,no_rule,,1,HEAD,is there a unified process
+unclassified,no_rule,,2,ABD,is there air in the bowel
+unclassified,no_rule,,1,ABD,is there bone in the top of the image
+unclassified,no_rule,,1,ABD,is there contrast in the appendix
+unclassified,no_rule,,1,ABD,is there contrast in the colonic lumen
+unclassified,no_rule,,1,ABD,is there contrast in the patient's vasculature
+unclassified,no_rule,,1,HEAD,is there contrast in the vasculature
+unclassified,no_rule,,2,ABD,is there contrast in this image
+unclassified,no_rule,,1,HEAD,is there evidence of enhancement
+unclassified,no_rule,,1,ABD,is there fluid in the anterior abdominal wall
+unclassified,no_rule,,1,ABD,is there gastric fullness
+unclassified,no_rule,,1,HEAD,is there high signal intensity in the csf
+unclassified,no_rule,,1,HEAD,is there significant difference between gray and white matter here
+unclassified,no_rule,,1,ABD,is there stool in the colon
+unclassified,no_rule,,1,ABD,is there wall enhancement of the gb
+unclassified,no_rule,,1,ABD,is this patient lying supine
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,any abnormal findings in the lower lung fields
+yes_is_abnormal,finding_lexicon,hematoma,1,HEAD,any evidence of epidural or subdural hematoma
+yes_is_abnormal,finding_lexicon,degenerative,1,ABD,any observed degenerative changes in the vertebral body
+yes_is_abnormal,finding_lexicon,deviation,1,CHEST,any tracheal deviation present
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,anything abnormal in this image
+yes_is_abnormal,finding_lexicon,air fluid levels,1,ABD,are air fluid levels depicted in this image
+yes_is_abnormal,finding_lexicon,fractures,1,HEAD,are any fractures present
+yes_is_abnormal,finding_lexicon,abnormalities,1,ABD,are any intestinal abnormalities present
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,are any of the patient's ribs fractured
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,are any of the ribs fractured
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,are any ribs in the image fractured
+yes_is_abnormal,finding_lexicon,abnormally,1,CHEST,are both lungs abnormally inflated
+yes_is_abnormal,finding_lexicon,shifted,1,HEAD,are brain structures shifted across the midline
+yes_is_abnormal,finding_lexicon,calcifications,1,ABD,are calcifications present
+yes_is_abnormal,finding_lexicon,calcified,1,CHEST,are calcified lesions present in the lung fields
+yes_is_abnormal,finding_lexicon,gallstones,1,ABD,are gallstones present
+yes_is_abnormal,finding_lexicon,opacities,1,CHEST,are lung opacities noted
+yes_is_abnormal,finding_lexicon,nodular,1,CHEST,are nodular calcifications present in the lungs
+yes_is_abnormal,finding_lexicon,infiltrates,1,CHEST,are patchy infiltrates depicted
+yes_is_abnormal,finding_lexicon,infarcted,1,HEAD,are regions of the brain infarcted
+yes_is_abnormal,finding_lexicon,thickened,1,CHEST,are the airway walls thickened in the bases
+yes_is_abnormal,finding_lexicon,enlarged,1,HEAD,are the basal ganglia enlarged
+yes_is_abnormal,finding_lexicon,broken,1,CHEST,are the clavicles broken
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,are the clavicles fractured
+yes_is_abnormal,finding_lexicon,thickened,1,ABD,are the colon walls thickened
+yes_is_abnormal,finding_lexicon,atrophied,1,HEAD,are the cortexes atrophied here
+yes_is_abnormal,finding_lexicon,blunted,1,CHEST,are the costophrenic angles blunted
+yes_is_abnormal,finding_lexicon,cystic,1,ABD,are the cystic and common bile ducts dilated
+yes_is_abnormal,finding_lexicon,flattened,1,CHEST,are the hemidiaphragms flattened
+yes_is_abnormal,finding_lexicon,atrophied,1,ABD,are the kidneys atrophied
+yes_is_abnormal,finding_lexicon,abnormal,1,ABD,are the kidneys in this image abnormal
+yes_is_abnormal,finding_lexicon,compressed,1,HEAD,are the lateral ventricles compressed
+yes_is_abnormal,finding_lexicon,affected,1,CHEST,are the lungs affected
+yes_is_abnormal,finding_lexicon,hyperinflated,1,CHEST,are the lungs hyperinflated
+yes_is_abnormal,finding_lexicon,increased in size,1,CHEST,are the lungs increased in size
+yes_is_abnormal,finding_lexicon,lymph nodes enlarged,1,CHEST,are the lymph nodes enlarged
+yes_is_abnormal,finding_lexicon,enlarged,1,CHEST,are the pulmonary arteries enlarged
+yes_is_abnormal,finding_lexicon,broken,1,CHEST,are the ribs broken
+yes_is_abnormal,finding_lexicon,abnormal,1,HEAD,are the sinuses abnormal
+yes_is_abnormal,finding_lexicon,blunted,1,HEAD,are the sulci blunted
+yes_is_abnormal,finding_lexicon,enlarged,1,HEAD,are the ventricles enlarged
+yes_is_abnormal,finding_lexicon,larger than normal,1,HEAD,are the ventricles larger than normal
+yes_is_abnormal,finding_lexicon,smaller than normal,1,HEAD,are the ventricles smaller than normal
+yes_is_abnormal,finding_lexicon,thickened,1,ABD,are the walls of the colon thickened
+yes_is_abnormal,finding_lexicon,abnormal,1,ABD,are there abnormal findings
+yes_is_abnormal,finding_lexicon,abnormal,1,HEAD,are there abnormal findings on this image
+yes_is_abnormal,finding_lexicon,abnormalities,1,CHEST,are there abnormalities
+yes_is_abnormal,finding_lexicon,abnormalities,1,CHEST,are there abnormalities seen in the lungs
+yes_is_abnormal,finding_lexicon,abnormalities,1,HEAD,are there abnormalities with in the contrast between white and grey matter
+yes_is_abnormal,finding_lexicon,air fluid levels,1,ABD,are there air fluid levels
+yes_is_abnormal,finding_lexicon,air fluid levels,1,ABD,are there air fluid levels present in the small bowel
+yes_is_abnormal,finding_lexicon,air-fluid levels,1,ABD,are there air-fluid levels present on this ct radiograph
+yes_is_abnormal,finding_lexicon,abnormal,1,ABD,are there any abnormal hypodense lesions in the liver
+yes_is_abnormal,finding_lexicon,abnormalities,1,ABD,are there any abnormalities in the kidneys
+yes_is_abnormal,finding_lexicon,abnormalities,1,ABD,are there any abnormalities seen in the spleen
+yes_is_abnormal,finding_lexicon,abnormalities,1,CHEST,are there any abnormalities with the shape of the aortic arch
+yes_is_abnormal,finding_lexicon,fractures,1,CHEST,are there any bone fractures present
+yes_is_abnormal,finding_lexicon,consolidations,1,CHEST,are there any consolidations present in the lungs
+yes_is_abnormal,finding_lexicon,fractures,1,CHEST,are there any fractures in any of the ribs
+yes_is_abnormal,finding_lexicon,fractures,1,CHEST,are there any fractures in this image
+yes_is_abnormal,finding_lexicon,fractures,1,CHEST,are there any fractures present
+yes_is_abnormal,finding_lexicon,consolidations,1,CHEST,are there any pulmonary consolidations
+yes_is_abnormal,finding_lexicon,pulmonary findings,1,CHEST,are there any pulmonary findings
+yes_is_abnormal,finding_lexicon,calcifications,1,HEAD,are there calcifications in the cerebral arteries
+yes_is_abnormal,finding_lexicon,decreased lung markings,1,CHEST,are there decreased lung markings in the right upper lung field
+yes_is_abnormal,finding_lexicon,fractures,1,HEAD,are there fractures on the skull
+yes_is_abnormal,finding_lexicon,gallstones,1,ABD,are there gallstones
+yes_is_abnormal,finding_lexicon,increased interstitial markings,1,CHEST,are there increased interstitial markings
+yes_is_abnormal,finding_lexicon,infiltrates,1,CHEST,are there patchy infiltrates present
+yes_is_abnormal,finding_lexicon,effusions,1,CHEST,are there pleural effusions present
+yes_is_abnormal,finding_lexicon,fractures,4,CHEST,are there rib fractures present
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,can a pleural effusion be appreciated on the right side
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,can a pulmonary mass be appreciated
+yes_is_abnormal,finding_lexicon,aneurysm,1,ABD,can an aortic aneurysm be appreciated
+yes_is_abnormal,finding_lexicon,mass,1,ABD,can you appreciate a mass in this image
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,can you appreciate a pleural effusion
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,can you appreciate a pleural effusion anywhere
+yes_is_abnormal,finding_lexicon,shift,1,HEAD,can you appreciate a shift of the midline
+yes_is_abnormal,finding_lexicon,hemorrhage,1,HEAD,can you appreciate hemorrhage in this image
+yes_is_abnormal,finding_lexicon,inflammation,1,ABD,can you appreciate inflammation
+yes_is_abnormal,finding_lexicon,bleeding,1,ABD,can you see intraperitoneal bleeding in this ct
+yes_is_abnormal,finding_lexicon,enlarged,1,HEAD,do the enhanced muscles appear enlarged
+yes_is_abnormal,finding_lexicon,hyperinflated,2,CHEST,do the lungs appear hyperinflated
+yes_is_abnormal,finding_lexicon,enlarged,1,CHEST,do the pulmonary arteries appear enlarged
+yes_is_abnormal,finding_lexicon,blood in,1,HEAD,do the ventricles have blood in them
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,do we see diffuse cerebral edema in this mri
+yes_is_abnormal,finding_lexicon,cavitary,1,CHEST,do you see a cavitary lesion in this chest xray
+yes_is_abnormal,finding_lexicon,effusion,2,CHEST,do you see a pleural effusion
+yes_is_abnormal,finding_lexicon,hematoma,1,HEAD,do you see a subdural hematoma
+yes_is_abnormal,finding_lexicon,cardiomegaly,1,CHEST,do you see cardiomegaly
+yes_is_abnormal,finding_lexicon,dependent layering,1,HEAD,do you see dependent layering in the occipital horns of the lateral ventricles
+yes_is_abnormal,finding_lexicon,fluid in the left lung,1,CHEST,do you see fluid in the left lung
+yes_is_abnormal,finding_lexicon,interstitial,1,CHEST,doe this image depict an interstitial lung process
+yes_is_abnormal,finding_lexicon,distended,1,ABD,does the gallbladder appear distended
+yes_is_abnormal,finding_lexicon,enlarged,1,CHEST,does the heart appear enlarged
+yes_is_abnormal,finding_lexicon,enlarged,2,CHEST,does the heart look enlarged
+yes_is_abnormal,finding_lexicon,midline shift,1,HEAD,does the image show midline shift
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,does the image show pericolonic fat stranding
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,does the left humerus appear to be fractured
+yes_is_abnormal,finding_lexicon,enlarged,1,ABD,does the pancreatic head appear enlarged
+yes_is_abnormal,finding_lexicon,fractures,1,CHEST,does the patient have any bone fractures
+yes_is_abnormal,finding_lexicon,ascites,1,ABD,does the patient have ascites
+yes_is_abnormal,finding_lexicon,hydronephrosis,1,ABD,does the right kidney show signs of hydronephrosis
+yes_is_abnormal,finding_lexicon,fractured,1,HEAD,does the skull appear fractured
+yes_is_abnormal,finding_lexicon,more than half,1,CHEST,does the width of the heart exceed more than half of the thorax
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,does there seem to be a mass effect
+yes_is_abnormal,finding_lexicon,opacities,1,CHEST,does this chest x-ray show signs of diffuse opacities in both right and left lung fields
+yes_is_abnormal,finding_lexicon,pneumoperitoneum,1,CHEST,does this cxr display pneumoperitoneum
+yes_is_abnormal,finding_lexicon,hydrocephalus,1,HEAD,does this image display hydrocephalus
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,does this image show a pleural effusion
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,does this image show a pneumothorax
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,does this image show edema
+yes_is_abnormal,finding_lexicon,heart failure,1,CHEST,does this image show heart failure
+yes_is_abnormal,finding_lexicon,midline shift,1,HEAD,does this image show midline shift
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,does this patient have a pleural effusion
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,does this patient have a pneumothorax
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,does this patient have a skull fracture
+yes_is_abnormal,finding_lexicon,fractured,1,CHEST,does this patient have any fractured ribs
+yes_is_abnormal,finding_lexicon,cardiomegaly,1,CHEST,does this patient have cardiomegaly
+yes_is_abnormal,finding_lexicon,infectious,1,HEAD,does this represent infectious process
+yes_is_abnormal,finding_lexicon,abnormality,1,HEAD,does this scan represent an abnormality
+yes_is_abnormal,finding_lexicon,herniated,1,HEAD,has the brainstem herniated
+yes_is_abnormal,finding_lexicon,collapsed,1,CHEST,has the left lung collapsed
+yes_is_abnormal,finding_lexicon,perforated,1,ABD,has the small bowel perforated
+yes_is_abnormal,finding_lexicon,crossed the midline,1,HEAD,have brain structures crossed the midline of the brain
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is a clavicular fracture present
+yes_is_abnormal,finding_lexicon,cystic,1,ABD,is a cystic cavity present in the left kidney on this image
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,is a fracture present
+yes_is_abnormal,finding_lexicon,effusion,5,CHEST,is a pleural effusion present
+yes_is_abnormal,finding_lexicon,pneumothorax,2,CHEST,is a pneumothorax present
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is a pneumothorax present in this image
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is a pneumothorax present near the right lung field
+yes_is_abnormal,finding_lexicon,pneuomothorax,1,CHEST,is a pneuomothorax present
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,is a pulmonary mass present
+yes_is_abnormal,finding_lexicon,ring enhancing,1,ABD,is a ring enhancing lesion present in the right lobe of the liver
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,is a skull fracture present
+yes_is_abnormal,finding_lexicon,bleed,1,HEAD,is a subarachnoid bleed present
+yes_is_abnormal,finding_lexicon,inflamed,1,ABD,is any structure inflamed
+yes_is_abnormal,finding_lexicon,irregular,1,ABD,is anything irregular in this image
+yes_is_abnormal,finding_lexicon,wrong,1,CHEST,is anything wrong in the image
+yes_is_abnormal,finding_lexicon,wrong,1,CHEST,is anything wrong in this image
+yes_is_abnormal,finding_lexicon,distension,1,ABD,is bowel distension present
+yes_is_abnormal,finding_lexicon,cardiomegaly,2,CHEST,is cardiomegaly present
+yes_is_abnormal,finding_lexicon,cardiomegaly,1,CHEST,is cardiomegaly shown
+yes_is_abnormal,finding_lexicon,atrophy,1,HEAD,is cortical atrophy present
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is fat stranding depicted in this image
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is fat stranding present
+yes_is_abnormal,finding_lexicon,hemorrhage,1,HEAD,is hemorrhage seen
+yes_is_abnormal,finding_lexicon,hyperinflation,1,CHEST,is hyperinflation depicted
+yes_is_abnormal,finding_lexicon,inflammation,1,ABD,is inflammation present at the right conal fascia
+yes_is_abnormal,finding_lexicon,dilatation,1,ABD,is intrahepatic ductal dilatation present
+yes_is_abnormal,finding_lexicon,lymphadenopathy,1,CHEST,is lymphadenopathy present
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,is mass effect obvious
+yes_is_abnormal,finding_lexicon,lymphadenopathy,1,ABD,is mesenteric lymphadenopathy present
+yes_is_abnormal,finding_lexicon,inflammation,1,ABD,is pericholecystic inflammation present
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,is pleural effusion present
+yes_is_abnormal,finding_lexicon,subcutaneous air,2,CHEST,is subcutaneous air present
+yes_is_abnormal,finding_lexicon,subdiaphragmatic air,1,CHEST,is subdiaphragmatic air present on the left side
+yes_is_abnormal,finding_lexicon,subdiaphragmatic free air,1,CHEST,is subdiaphragmatic free air present
+yes_is_abnormal,finding_lexicon,distended,1,ABD,is the abdomen distended
+yes_is_abnormal,finding_lexicon,large in size,1,ABD,is the abdominal aorta large in size
+yes_is_abnormal,finding_lexicon,air under the left hemidiaphragm,2,CHEST,is the air under the left hemidiaphragm pathologic
+yes_is_abnormal,finding_lexicon,abnormally,1,CHEST,is the aorta abnormally wide
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,is the aortic arch shape abnormal
+yes_is_abnormal,finding_lexicon,widened,1,CHEST,is the aortic knob widened
+yes_is_abnormal,finding_lexicon,inflamed,1,ABD,is the appendix seen in this image inflamed
+yes_is_abnormal,finding_lexicon,ruptured,1,ABD,is the appendix seen in this image ruptured
+yes_is_abnormal,finding_lexicon,dilated,1,ABD,is the bowel dilated
+yes_is_abnormal,finding_lexicon,distended,1,ABD,is the bowel distended
+yes_is_abnormal,finding_lexicon,obstructed,1,ABD,is the bowel obstructed
+yes_is_abnormal,finding_lexicon,perforated,2,ABD,is the bowel perforated
+yes_is_abnormal,finding_lexicon,atrophied,1,HEAD,is the brain atrophied or shrunk
+yes_is_abnormal,finding_lexicon,ischemic,1,HEAD,is the brain tissue ischemic
+yes_is_abnormal,finding_lexicon,enlarged,3,CHEST,is the cardiac silhouette enlarged
+yes_is_abnormal,finding_lexicon,dilated,1,ABD,is the cecum dilated
+yes_is_abnormal,finding_lexicon,atrophied,1,HEAD,is the cortex atrophied
+yes_is_abnormal,finding_lexicon,blunted,1,CHEST,is the costophrenic angle blunted
+yes_is_abnormal,finding_lexicon,flattened,1,CHEST,is the diaphragm flattened on either side
+yes_is_abnormal,finding_lexicon,edematous,1,ABD,is the duodenum edematous
+yes_is_abnormal,finding_lexicon,enlarged,1,ABD,is the gall bladder enlarged
+yes_is_abnormal,finding_lexicon,distended,1,ABD,is the gallbladder distended
+yes_is_abnormal,finding_lexicon,enlarged,1,ABD,is the gallbladder enlarged
+yes_is_abnormal,finding_lexicon,large in size,1,ABD,is the gallbladder large in size
+yes_is_abnormal,finding_lexicon,thickened,1,ABD,is the gallbladder wall thickened
+yes_is_abnormal,finding_lexicon,altered,1,HEAD,is the gray-white matter junction altered
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,is the heart abnormal
+yes_is_abnormal,finding_lexicon,backwards,1,CHEST,is the heart contour backwards
+yes_is_abnormal,finding_lexicon,dilated,1,CHEST,is the heart dilated
+yes_is_abnormal,finding_lexicon,displaced,1,CHEST,is the heart displaced
+yes_is_abnormal,finding_lexicon,enlarged,12,CHEST,is the heart enlarged
+yes_is_abnormal,finding_lexicon,greater than 50,1,CHEST,is the heart greater than 50% of the chest diameter
+yes_is_abnormal,finding_lexicon,wrong,1,CHEST,is the heart in the wrong position
+yes_is_abnormal,finding_lexicon,larger than normal,1,CHEST,is the heart larger than normal
+yes_is_abnormal,finding_lexicon,abnormally,1,CHEST,is the heart shadow abnormally large
+yes_is_abnormal,finding_lexicon,abnormal,3,CHEST,is the heart size abnormal
+yes_is_abnormal,finding_lexicon,size increased,1,CHEST,is the heart size increased
+yes_is_abnormal,finding_lexicon,too big,1,CHEST,is the heart too big
+yes_is_abnormal,finding_lexicon,enlarged,1,ABD,is the jejunal wall enlarged
+yes_is_abnormal,finding_lexicon,broken,1,CHEST,is the left fifth rib broken
+yes_is_abnormal,finding_lexicon,affected,1,ABD,is the left kidney affected
+yes_is_abnormal,finding_lexicon,dilated,1,ABD,is the left renal pelvis dilated
+yes_is_abnormal,finding_lexicon,abnormal,2,ABD,is the liver abnormal
+yes_is_abnormal,finding_lexicon,cirrhotic,1,ABD,is the liver cirrhotic
+yes_is_abnormal,finding_lexicon,lacerated,1,ABD,is the liver lacerated
+yes_is_abnormal,finding_lexicon,widened,1,CHEST,is the mediastinum widened
+yes_is_abnormal,finding_lexicon,swollen,1,HEAD,is the medulla swollen
+yes_is_abnormal,finding_lexicon,calcified,1,ABD,is the pancreas calcified
+yes_is_abnormal,finding_lexicon,edematous,1,ABD,is the pancreas edematous
+yes_is_abnormal,finding_lexicon,enlarged,1,CHEST,is the patient's heart enlarged
+yes_is_abnormal,finding_lexicon,dilated,1,ABD,is the pelvis of the left kidney dilated
+yes_is_abnormal,finding_lexicon,thickened,1,ABD,is the peritoneum thickened
+yes_is_abnormal,finding_lexicon,engorged,1,ABD,is the portal vein engorged
+yes_is_abnormal,finding_lexicon,dilated,1,ABD,is the renal system dilated
+yes_is_abnormal,finding_lexicon,inflammed,1,ABD,is the right conal fascia inflammed
+yes_is_abnormal,finding_lexicon,abnormal,1,ABD,is the right kidney abnormal here
+yes_is_abnormal,finding_lexicon,size of the pancreatic head large,1,ABD,is the size of the pancreatic head large
+yes_is_abnormal,finding_lexicon,fractured,4,HEAD,is the skull fractured
+yes_is_abnormal,finding_lexicon,dilated,1,CHEST,is the stomach dilated
+yes_is_abnormal,finding_lexicon,thickened,1,ABD,is the stomach wall thickened
+yes_is_abnormal,finding_lexicon,deviated,2,CHEST,is the trachea deviated
+yes_is_abnormal,finding_lexicon,deviated,1,CHEST,is the trachea deviated from midline
+yes_is_abnormal,finding_lexicon,shifted,1,CHEST,is the trachea shifted
+yes_is_abnormal,finding_lexicon,fractured,1,ABD,is the vertebra fractured
+yes_is_abnormal,finding_lexicon,fractured,1,ABD,is the vertebrae fractured
+yes_is_abnormal,finding_lexicon,blood clot,1,HEAD,is there a blood clot
+yes_is_abnormal,finding_lexicon,obstrution,1,ABD,is there a bowel obstrution
+yes_is_abnormal,finding_lexicon,calcification,1,CHEST,is there a calcification on the upper left lobe
+yes_is_abnormal,finding_lexicon,cavitary,2,CHEST,is there a cavitary lesion
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is there a clavicle fracture shown in this radiograph
+yes_is_abnormal,finding_lexicon,cyst,1,ABD,is there a cyst in the left kidney
+yes_is_abnormal,finding_lexicon,cyst,1,ABD,is there a cyst in the right kidney
+yes_is_abnormal,finding_lexicon,fracture,2,CHEST|HEAD,is there a fracture
+yes_is_abnormal,finding_lexicon,fracture,1,ABD,is there a fracture in the vertebrae seen
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is there a fracture of the clavicle
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is there a fracture of the left humerus
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,is there a fracture of the skull
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is there a fracture on the left 5th rib
+yes_is_abnormal,finding_lexicon,lesion,1,HEAD,is there a lesion in the left temporal lobe
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,is there a lung mass
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,is there a mass
+yes_is_abnormal,finding_lexicon,mass,1,ABD,is there a mass demonstrated
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,is there a mass in the lung
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,is there a mass in the right hilum
+yes_is_abnormal,finding_lexicon,shift,1,CHEST,is there a mediastinal shift
+yes_is_abnormal,finding_lexicon,midline shift,4,CHEST|HEAD,is there a midline shift
+yes_is_abnormal,finding_lexicon,midline shift,1,HEAD,is there a midline shift of the cerebral parenchyma
+yes_is_abnormal,finding_lexicon,nodule,1,CHEST,is there a nodule in the left lung
+yes_is_abnormal,finding_lexicon,pseudocsyst,1,ABD,is there a pancreatic pseudocsyst
+yes_is_abnormal,finding_lexicon,fracture,1,ABD,is there a pelvic fracture
+yes_is_abnormal,finding_lexicon,effusion,3,CHEST,is there a pleural effusion
+yes_is_abnormal,finding_lexicon,effusion,2,CHEST,is there a pleural effusion present
+yes_is_abnormal,finding_lexicon,pneumothorax,5,CHEST,is there a pneumothorax
+yes_is_abnormal,finding_lexicon,pneumothorax,4,CHEST,is there a pneumothorax present
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is there a pneumothorax seen in the above image
+yes_is_abnormal,finding_lexicon,pseudocyst,1,ABD,is there a pseudocyst in the pancreas
+yes_is_abnormal,finding_lexicon,fracture,1,CHEST,is there a rib fracture
+yes_is_abnormal,finding_lexicon,effusion,2,CHEST,is there a right-sided pleural effusion
+yes_is_abnormal,finding_lexicon,shift,2,HEAD,is there a shift of midline structures
+yes_is_abnormal,finding_lexicon,fracture,3,HEAD,is there a skull fracture
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,is there a skull fracture pictured
+yes_is_abnormal,finding_lexicon,fracture,1,HEAD,is there a skull fracture present
+yes_is_abnormal,finding_lexicon,bleed,1,HEAD,is there a subarachnoid bleed in the image
+yes_is_abnormal,finding_lexicon,hematoma,1,HEAD,is there a subdural hematoma
+yes_is_abnormal,finding_lexicon,fracture,2,ABD,is there a vertebral fracture
+yes_is_abnormal,finding_lexicon,widened,1,CHEST,is there a widened mediastium
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,is there abnormal air present under the diaphragm
+yes_is_abnormal,finding_lexicon,acute blood,1,HEAD,is there acute blood present on this head ct
+yes_is_abnormal,finding_lexicon,air in the abdominal cavity,1,CHEST,is there air in the abdominal cavity
+yes_is_abnormal,finding_lexicon,air in the peritoneal cavity,1,ABD,is there air in the peritoneal cavity
+yes_is_abnormal,finding_lexicon,air under the diaphragm,1,CHEST,is there air under the diaphragm
+yes_is_abnormal,finding_lexicon,air-fluid levels,1,ABD,is there air-fluid levels
+yes_is_abnormal,finding_lexicon,abnormal,1,HEAD,is there an abnormal lesion
+yes_is_abnormal,finding_lexicon,abnormality,1,CHEST,is there an abnormality
+yes_is_abnormal,finding_lexicon,air fluid level,1,ABD,is there an air fluid level present
+yes_is_abnormal,finding_lexicon,aneurysm,1,ABD,is there an aortic aneurysm
+yes_is_abnormal,finding_lexicon,bleed,1,HEAD,is there an brain bleed
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,is there an effusion present on the right-side
+yes_is_abnormal,finding_lexicon,interstitial,1,CHEST,is there an interstitial lung process
+yes_is_abnormal,finding_lexicon,intussusception,1,ABD,is there an intussusception present
+yes_is_abnormal,finding_lexicon,infarction,1,HEAD,is there anoxic brain infarction
+yes_is_abnormal,finding_lexicon,bleeding,1,HEAD,is there any bleeding in this patient's brain
+yes_is_abnormal,finding_lexicon,blunting,1,CHEST,is there any blunting of the costophrenic angle(s)
+yes_is_abnormal,finding_lexicon,blunting,1,CHEST,is there any costophrenic angle blunting present
+yes_is_abnormal,finding_lexicon,hemorrhage,2,HEAD,is there any hemorrhage
+yes_is_abnormal,finding_lexicon,collection,1,CHEST,is there any inappropriate air collection in subcutaneous tissue
+yes_is_abnormal,finding_lexicon,lesion,1,ABD,is there any lesion in the left kidney
+yes_is_abnormal,finding_lexicon,lesion,1,HEAD,is there any lesion in the ventricles
+yes_is_abnormal,finding_lexicon,lesion,1,HEAD,is there any lesion to bone structures
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,is there any mass shift
+yes_is_abnormal,finding_lexicon,deviation,1,CHEST,is there any presence of tracheal deviation
+yes_is_abnormal,finding_lexicon,shift,1,HEAD,is there any shift of midline structures visible in this section
+yes_is_abnormal,finding_lexicon,shifting,1,CHEST,is there any shifting on the path of the trachea
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,is there anything abnormal about the heart size
+yes_is_abnormal,finding_lexicon,wrong,1,CHEST,is there anything wrong with the lungs
+yes_is_abnormal,finding_lexicon,ascites,1,ABD,is there ascites
+yes_is_abnormal,finding_lexicon,ascites,1,ABD,is there ascites present
+yes_is_abnormal,finding_lexicon,atrophy,1,HEAD,is there atrophy of the brain
+yes_is_abnormal,finding_lexicon,bleeding,1,HEAD,is there bleeding in the brain
+yes_is_abnormal,finding_lexicon,bleeding,1,HEAD,is there bleeding present in this patient's brain
+yes_is_abnormal,finding_lexicon,blood present,1,HEAD,is there blood present
+yes_is_abnormal,finding_lexicon,blunting,1,CHEST,is there blunting of the costovertebral angles
+yes_is_abnormal,finding_lexicon,blunting,1,CHEST,is there blunting of the left costophrenic angle
+yes_is_abnormal,finding_lexicon,blunting,1,HEAD,is there blunting of the sulci
+yes_is_abnormal,finding_lexicon,blurring,2,HEAD,is there blurring of the grey-white matter junction
+yes_is_abnormal,finding_lexicon,blurring,1,HEAD,is there blurring of the grey-white matter junctions in the right temporal lobe
+yes_is_abnormal,finding_lexicon,perforation,1,ABD,is there bowel perforation present
+yes_is_abnormal,finding_lexicon,bulging,1,HEAD,is there bulging of structures in this image
+yes_is_abnormal,finding_lexicon,calcification,1,ABD,is there calcification
+yes_is_abnormal,finding_lexicon,cardiac enlargement,1,CHEST,is there cardiac enlargement
+yes_is_abnormal,finding_lexicon,cardiomegaly,5,CHEST,is there cardiomegaly
+yes_is_abnormal,finding_lexicon,consolidation,1,CHEST,is there consolidation in the lungs
+yes_is_abnormal,finding_lexicon,atrophy,1,HEAD,is there cortical atrophy
+yes_is_abnormal,finding_lexicon,decreased aeration,1,CHEST,is there decreased aeration at the apex
+yes_is_abnormal,finding_lexicon,dependent layering,1,HEAD,is there dependent layering in the occipital horns of the lateral ventricles
+yes_is_abnormal,finding_lexicon,deviation,1,CHEST,is there deviation in the trachea
+yes_is_abnormal,finding_lexicon,dilation,1,ABD,is there dilation of the bowel
+yes_is_abnormal,finding_lexicon,aneurysmal,1,ABD,is there ectatic or aneurysmal enlargement of the abdominal aorta
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,is there edema
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,is there edema in the patient's right temporal lobe
+yes_is_abnormal,finding_lexicon,enlargement,1,ABD,is there enlargement of the abdominal aorta on this image
+yes_is_abnormal,finding_lexicon,enlargement,1,HEAD,is there enlargement of the ventricles
+yes_is_abnormal,finding_lexicon,mass,1,CHEST,is there evidence of a mass lesion at the right hilum
+yes_is_abnormal,finding_lexicon,effusion,1,CHEST,is there evidence of a pleural effusion
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is there evidence of a pneumothorax
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is there evidence of a right apical pneumothorax on this chest x-ray
+yes_is_abnormal,finding_lexicon,obstruction,1,ABD,is there evidence of a small bowel obstruction with perforated viscus on this ct
+yes_is_abnormal,finding_lexicon,air fluid levels,1,ABD,is there evidence of air fluid levels in the patient's bowel
+yes_is_abnormal,finding_lexicon,air in the peritoneum,1,ABD,is there evidence of air in the peritoneum
+yes_is_abnormal,finding_lexicon,hernia,1,ABD,is there evidence of an abdominal hernia
+yes_is_abnormal,finding_lexicon,aneurysm,1,CHEST,is there evidence of an aortic aneurysm
+yes_is_abnormal,finding_lexicon,ascites,1,ABD,is there evidence of ascites
+yes_is_abnormal,finding_lexicon,herniation,1,HEAD,is there evidence of brainstem herniation in this section
+yes_is_abnormal,finding_lexicon,calcification,1,HEAD,is there evidence of calcification
+yes_is_abnormal,finding_lexicon,calcification,1,ABD,is there evidence of calcification in the pancreas
+yes_is_abnormal,finding_lexicon,calcifications,1,HEAD,is there evidence of calcifications in the cerebral arteries
+yes_is_abnormal,finding_lexicon,cardiomegaly,1,CHEST,is there evidence of cardiomegaly
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,is there evidence of cytotoxic edema in the right temporal lobe
+yes_is_abnormal,finding_lexicon,ectopic,1,ABD,is there evidence of ectopic tissue present in surrounding organs
+yes_is_abnormal,finding_lexicon,fluid in the peritoneal cavity,1,ABD,is there evidence of fluid in the peritoneal cavity
+yes_is_abnormal,finding_lexicon,free peritoneal fluid,1,ABD,is there evidence of free peritoneal fluid
+yes_is_abnormal,finding_lexicon,edema,1,HEAD,is there evidence of grey matter edema
+yes_is_abnormal,finding_lexicon,hematoma,1,HEAD,is there evidence of hematoma
+yes_is_abnormal,finding_lexicon,hemorrhage,1,HEAD,is there evidence of hemorrhage
+yes_is_abnormal,finding_lexicon,herniation,1,ABD,is there evidence of herniation of the small bowel into the abdominal wall
+yes_is_abnormal,finding_lexicon,enlargement,1,CHEST,is there evidence of hilar enlargement
+yes_is_abnormal,finding_lexicon,inflammation,1,ABD,is there evidence of inflammation
+yes_is_abnormal,finding_lexicon,nodules,1,CHEST,is there evidence of intraparenchymal lung nodules
+yes_is_abnormal,finding_lexicon,intussusception,1,ABD,is there evidence of intussusception on the right side
+yes_is_abnormal,finding_lexicon,calcified,1,CHEST,is there evidence of large calcified lesions in the lung fields
+yes_is_abnormal,finding_lexicon,hyperinflation,1,CHEST,is there evidence of left lung field hyperinflation
+yes_is_abnormal,finding_lexicon,shift,1,CHEST,is there evidence of mediastinal shift
+yes_is_abnormal,finding_lexicon,lymphadenopathy,1,ABD,is there evidence of mesenteric lymphadenopathy
+yes_is_abnormal,finding_lexicon,metastatic,1,ABD,is there evidence of metastatic tissue on organs surrounding the liver
+yes_is_abnormal,finding_lexicon,shift,1,HEAD,is there evidence of midlight shift of structures on this mri
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there evidence of periappendiceal fluid and fat stranding
+yes_is_abnormal,finding_lexicon,pneumoperitoneum,2,ABD,is there evidence of pneumoperitoneum
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is there evidence of pneumothorax
+yes_is_abnormal,finding_lexicon,congestion,1,ABD,is there evidence of portal venous congestion
+yes_is_abnormal,finding_lexicon,subcutaneous air,1,CHEST,is there evidence of subcutaneous air collection
+yes_is_abnormal,finding_lexicon,fat stranding,2,ABD,is there fat stranding
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there fat stranding around the appendix
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there fat stranding present
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there fat stranding shown in this image
+yes_is_abnormal,finding_lexicon,fluid in the left lung,1,CHEST,is there fluid in the left lung
+yes_is_abnormal,finding_lexicon,fluid in the lungs,1,CHEST,is there fluid in the lungs
+yes_is_abnormal,finding_lexicon,free air,3,CHEST,is there free air under the diaphragm
+yes_is_abnormal,finding_lexicon,free air,1,CHEST,is there free air under the left diaphragm
+yes_is_abnormal,finding_lexicon,pathology,1,ABD,is there gall bladder pathology
+yes_is_abnormal,finding_lexicon,hemorrhage,2,HEAD,is there hemorrhage
+yes_is_abnormal,finding_lexicon,adenopathy,1,CHEST,is there hilar adenopathy
+yes_is_abnormal,finding_lexicon,lymphadenopathy,1,CHEST,is there hilar lymphadenopathy
+yes_is_abnormal,finding_lexicon,hydronephrosis,1,ABD,is there hydronephrosis
+yes_is_abnormal,finding_lexicon,hyperinflation,1,CHEST,is there hyperinflation of the lung(s)
+yes_is_abnormal,finding_lexicon,increased lung markings,1,CHEST,is there increased lung markings near the hilum
+yes_is_abnormal,finding_lexicon,infiltrate,1,HEAD,is there infiltrate in the sinuses
+yes_is_abnormal,finding_lexicon,inflammation,1,ABD,is there inflammation
+yes_is_abnormal,finding_lexicon,dilatation,1,ABD,is there intrahepatic ductal dilatation
+yes_is_abnormal,finding_lexicon,hemorrhage,1,ABD,is there intraperitoneal hemorrhage present in this image
+yes_is_abnormal,finding_lexicon,leakage,1,ABD,is there leakage of contrast
+yes_is_abnormal,finding_lexicon,lymphadenopathy,1,CHEST,is there lymphadenopathy
+yes_is_abnormal,finding_lexicon,mass,3,HEAD,is there mass effect
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,is there mass effect seen on this image
+yes_is_abnormal,finding_lexicon,mass,1,HEAD,is there mass shift pathology
+yes_is_abnormal,finding_lexicon,midline shift,1,HEAD,is there midline shift
+yes_is_abnormal,finding_lexicon,midline shift,1,HEAD,is there midline shift in this image
+yes_is_abnormal,finding_lexicon,pathology,1,ABD,is there pathology of the gallbladder
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there pericolic fat stranding
+yes_is_abnormal,finding_lexicon,fat stranding,1,ABD,is there perinephric fat stranding
+yes_is_abnormal,finding_lexicon,thickening,1,CHEST,is there pleural thickening in the r lung
+yes_is_abnormal,finding_lexicon,pneumoperitoneum,1,CHEST,is there pneumoperitoneum
+yes_is_abnormal,finding_lexicon,pneumothorax,1,CHEST,is there pneumothorax
+yes_is_abnormal,finding_lexicon,blunting,1,CHEST,is there presence of any costophrenic angle blunting
+yes_is_abnormal,finding_lexicon,effusions,1,CHEST,is there presence of pleural effusions in this patient
+yes_is_abnormal,finding_lexicon,restricted diffusion,2,HEAD,is there restricted diffusion
+yes_is_abnormal,finding_lexicon,elevation,1,CHEST,is there right hemidiaphragm elevation
+yes_is_abnormal,finding_lexicon,ring-enhancement,2,HEAD,is there ring-enhancement
+yes_is_abnormal,finding_lexicon,shifting,1,HEAD,is there shifting of structures across the middle
+yes_is_abnormal,finding_lexicon,perforated,1,ABD,is there sign of perforated bowel
+yes_is_abnormal,finding_lexicon,deviation,1,HEAD,is there structural deviation from the midline
+yes_is_abnormal,finding_lexicon,swelling,1,HEAD,is there swelling of the choroid fissure
+yes_is_abnormal,finding_lexicon,swelling,1,HEAD,is there swelling of the grey matter
+yes_is_abnormal,finding_lexicon,thickening,1,ABD,is there thickening of the gastric wall
+yes_is_abnormal,finding_lexicon,thickening,1,ABD,is there thickening of the jejunum
+yes_is_abnormal,finding_lexicon,thickening,1,ABD,is there thickening of the peritoneum
+yes_is_abnormal,finding_lexicon,tortuosity,1,CHEST,is there tortuosity of the descending aorta
+yes_is_abnormal,finding_lexicon,deviation,3,CHEST,is there tracheal deviation
+yes_is_abnormal,finding_lexicon,enlargement,1,HEAD,is there ventricular enlargement
+yes_is_abnormal,finding_lexicon,abnormal,1,CHEST,is this an abnormal film
+yes_is_abnormal,finding_lexicon,abnormal,3,HEAD,is this image abnormal
+yes_is_abnormal,finding_lexicon,abnormal,1,HEAD,is this picture abnormal
+yes_is_abnormal,finding_lexicon,dissection,1,CHEST,is this xray suggestive of aortic dissection
+yes_is_abnormal,finding_lexicon,deviation,1,CHEST,is tracheal deviation present
+yes_is_abnormal,finding_lexicon,abnormality,1,ABD,notice any abnormality in the kidneys

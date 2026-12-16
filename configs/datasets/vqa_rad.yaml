@@ -1,0 +1,69 @@
+name: vqa_rad
+display_name: VQA-RAD
+group: A
+access_category: public_open
+config_status: verified_open
+version: "OSF project 89kps; data files dated 2018-06-13, Readme 2018-06-28 (no formal version number published)"
+tasks: [vqa]
+description: >
+  Clinician-generated visual questions and answers about radiology images
+  (head CT/MRI, chest X-ray, abdominal CT) drawn from MedPix.
+license:
+  name: CC0 1.0 Universal
+  url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+  verified_from: https://api.osf.io/v2/nodes/89kps/?embed=license
+  verified_on: "2026-12-14"
+  conditions: >
+    Public-domain dedication on the OSF project. No legal attribution
+    requirement, but scholarly citation of Lau et al. (2018) is expected.
+    Images originate from MedPix; MedPix terms were not separately reviewed.
+source:
+  provider: osf
+  landing_page: https://osf.io/89kps/
+  probe_url: https://api.osf.io/v2/nodes/89kps/
+  osf_node: 89kps
+  include:
+    - "VQA_RAD Dataset Public.json"
+    - "VQA_RAD Image Folder/*"
+    - "Readme.docx"
+  checksums: "OSF API publishes per-file MD5 and SHA-256; every file is verified after download"
+  # OSF rate-limits anonymous per-file downloads (HTTP 429 observed 2026-12-14);
+  # the image folder is fetched as one zip and each member verified by SHA-256.
+  osf_zip_folders: ["VQA_RAD Image Folder"]
+citations:
+  - text: >
+      Lau JJ, Gayen S, Ben Abacha A, Demner-Fushman D. A dataset of clinically
+      generated visual questions and answers about radiology images.
+      Scientific Data. 2018;5:180251.
+    doi: 10.1038/sdata.2018.251
+    verification: agent_primary_source (Sci Data article page + Crossref, 2026-12-14 research review)
+size:
+  download_bytes: 18731608    # JSON 1,419,295 + 315 images 16,521,615 + Readme 790,698 (OSF API, 2026-12-14)
+  n_images: 315
+  verified: true
+splits:
+  official: true
+  description: >
+    No separate split files. The JSON field `phrase_type` marks test questions
+    (values beginning with "test_"); all others form the training set. There is
+    no official validation split. Images are shared between train and test
+    questions (checked by validate_datasets.py).
+identifiers:
+  patient_id: false
+  study_id: false
+  image_id: true
+  notes: >
+    No patient identifiers are distributed, so patient-level separation cannot
+    be verified; image-level grouping is the finest available unit.
+modality_metadata:
+  per_sample_modality: false
+  per_sample_region: true          # JSON field image_organ (HEAD / CHEST / ABD)
+  chest_xray_identification: >
+    Not reliable from metadata alone. Chest images are identified via
+    image_organ == CHEST and corroborated with answers to the dataset's own
+    MODALITY questions where they exist; the provenance of every modality
+    assignment is recorded in modality_provenance.
+depends_on: []
+notes:
+  - "Smallest Group A dataset; acquired first."
+  - "Known pretraining-contamination risk: several medical VLMs report training on VQA-RAD (see docs/PRETRAINING_CONTAMINATION_REGISTER.md)."

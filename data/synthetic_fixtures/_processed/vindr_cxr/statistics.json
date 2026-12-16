@@ -1,0 +1,37 @@
+{
+  "n_samples": 5,
+  "by_task": {
+    "localization": 5
+  },
+  "by_split": {
+    "test": 2,
+    "train": 3
+  },
+  "by_source_split": {
+    "test": 2,
+    "train": 3
+  },
+  "by_modality": {
+    "X-ray": 5
+  },
+  "by_region": {
+    "chest": 5
+  },
+  "n_distinct_images": 5,
+  "n_patients": null,
+  "n_studies": null,
+  "localization_images": 5,
+  "n_boxes": 5,
+  "images_annotated_empty": 2,
+  "box_labels_top10": {
+    "Nodule/Mass": 2,
+    "Cardiomegaly": 2,
+    "Pleural effusion": 1
+  },
+  "fields_always_missing": [
+    "clinical_claims",
+    "patient_id",
+    "reference_report",
+    "study_id"
+  ]
+}

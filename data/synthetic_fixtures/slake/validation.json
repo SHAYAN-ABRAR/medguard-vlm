@@ -1,0 +1,20 @@
+[
+ {
+  "img_id": 903,
+  "img_name": "synlab3/source.jpg",
+  "question": "Is this a brain image? (synthetic)",
+  "answer": "Yes",
+  "q_lang": "en",
+  "location": "Brain",
+  "modality": "MRI",
+  "answer_type": "CLOSED",
+  "base_type": "vqa",
+  "content_type": "Organ",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 7
+ }
+]

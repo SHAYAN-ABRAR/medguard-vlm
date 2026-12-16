@@ -1,0 +1,54 @@
+# Independent visual verifiers (B3) and clinical claim extractors.
+# Similarity/classifier scores from these models are NOT calibrated diagnostic
+# probabilities. Facts: 2026-12-14 research review (agent_primary_source).
+verifiers:
+  - name: torchxrayvision
+    display_name: TorchXRayVision DenseNet classifiers
+    install: "pip install torchxrayvision"
+    license: "code Apache-2.0; weights CC-BY-4.0"
+    install_burden: low
+    text_input: false
+    training_data: [NIH ChestX-ray14, CheXpert, MIMIC-CXR, PadChest, RSNA, others]
+    status: CANDIDATE_NOT_INSTALLED
+    notes: "Pathology classifier (no text tower); maps extracted findings to label scores."
+  - name: biovil_t
+    display_name: BioViL-T (microsoft/BiomedVLP-BioViL-T)
+    hf_repo: microsoft/BiomedVLP-BioViL-T
+    license: MIT (research use)
+    install_burden: medium
+    text_input: true
+    training_data: [PubMed, MIMIC-III notes, MIMIC-CXR]
+    status: CANDIDATE_NOT_INSTALLED
+    notes: "Needs hi-ml-multimodal 0.2.2 (archived repo, unpinned deps); text model needs trust_remote_code. Phrase grounding + image-text similarity."
+  - name: chexzero
+    display_name: CheXzero
+    source: https://github.com/rajpurkarlab/CheXzero
+    license: MIT (weights on Google Drive)
+    install_burden: high
+    text_input: true
+    training_data: [MIMIC-CXR images + report impressions]
+    status: NOT_SELECTED
+    notes: "Pins torch 1.10.2 / transformers 4.19 / numpy 1.19.5 (cannot run on sm_120 without re-pinning)."
+  - name: cheXficient
+    display_name: CheXficient
+    hf_repo: StanfordAIMI/CheXficient
+    license: MIT
+    install_burden: low
+    text_input: true
+    training_data: [MIMIC-CXR, CheXpert, ReXGradient-160K, NIH-14, VinDr-CXR]
+    status: CANDIDATE_NOT_INSTALLED
+    notes: "2026 CLIP-style model; trust_remote_code; Windows support unverified."
+  - name: medsiglip_448
+    display_name: MedSigLIP-448
+    hf_repo: google/medsiglip-448
+    license: HAI-DEF terms of use (gated)
+    status: NOT_INDEPENDENT_OF_MEDGEMMA
+    notes: "Shares MedGemma's image encoder - not an independent verifier for MedGemma."
+extractors:
+  - name: radgraph
+    display_name: RadGraph (pip package)
+    install: "pip install radgraph   # 0.1.18; torch>=2.1, transformers>=4.39"
+    weights: "StanfordAIMI/RRG_scorers on HF (MIT, ungated): radgraph 0.43 GB, radgraph-xl 0.42 GB, modern-radgraph-xl 0.58 GB"
+    license: MIT (checkpoints); original RadGraph dataset on PhysioNet is credentialed
+    status: CANDIDATE_NOT_INSTALLED
+    notes: "Entity/relation extraction from report text; extraction quality must be evaluated separately from hallucination detection."

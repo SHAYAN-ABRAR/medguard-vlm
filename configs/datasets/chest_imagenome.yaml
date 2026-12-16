@@ -1,0 +1,63 @@
+name: chest_imagenome
+display_name: Chest ImaGenome v1.0.0
+group: B
+access_category: credentialed
+config_status: blocked_pending_authorization
+version: "1.0.0 (PhysioNet, published 2021-07-13; DOI 10.13026/wv01-y230)"
+tasks: [localization, classification]
+description: >
+  Scene graphs for 242,072 frontal MIMIC-CXR images: anatomical objects with
+  bounding boxes, attributes and relations (automatically derived "silver"
+  set) plus a manually validated "gold" subset (500 patients).
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0 (+ DUA)
+  url: https://physionet.org/about/licenses/physionet-credentialed-health-data-license-150/
+  verified_from: https://physionet.org/content/chest-imagenome/1.0.0/
+  verified_on: "2026-12-14"
+  verification: agent_primary_source
+  conditions: "See medvh.yaml."
+access_requirements:
+  credentialed_user: true
+  training: CITI "Data or Specimens Only Research"
+  signed_dua: true
+source:
+  provider: physionet
+  landing_page: https://physionet.org/content/chest-imagenome/1.0.0/
+  slug: chest-imagenome
+  version: "1.0.0"
+  expected_total_bytes: 6436570666
+  layout: >
+    silver_dataset/scene_graph.zip (one <dicom_id>_SceneGraph.json per frontal
+    image; keys image_id, viewpoint, patient_id, study_id, gender, age_decile,
+    reason_for_exam, StudyOrder, StudyDateTime, objects, attributes,
+    relationships), silver_dataset/splits/ (train/valid/test CSVs; exact names
+    unverified; images_to_avoid.csv with dicom_id, study_id),
+    gold_dataset/ (bbox_coordinate_annotations_*.csv, gold_attributes_relations_*.txt,
+    gold_bbox_scaling_factors_original_to_224x224.csv, ...), utils/, analysis/.
+citations:
+  - text: >
+      Wu J, Agu N, Lourentzou I, Sharma A, Paguio J, Yao JS, Dee EC, Mitchell W,
+      Kashyap S, Giovannini A, Celi LA, Syeda-Mahmood T, Moradi M. Chest ImaGenome
+      Dataset (version 1.0.0). PhysioNet (2021).
+    doi: 10.13026/wv01-y230
+    verification: agent_primary_source
+  - text: "Wu J, et al. Chest ImaGenome Dataset for Clinical Reasoning. arXiv:2108.00316 (2021)."
+    arxiv: "2108.00316"
+    verification: agent_primary_source (venue unverified)
+size:
+  download_bytes: 6436570666
+  verified: true
+splits:
+  official: true
+  description: "Patient-level train/valid/test; exclude images_to_avoid.csv (gold-set patients) from training."
+identifiers:
+  patient_id: true
+  study_id: true
+  image_id: true
+modality_metadata:
+  per_sample_modality: true
+  chest_xray_identification: "All frontal chest radiographs (from MIMIC-CXR)."
+depends_on: [mimic_cxr_jpg]
+notes:
+  - "Contains no image pixels: requires MIMIC-CXR(-JPG) images for the same dicom_ids."
+  - "Contamination risk: MedGemma 1/1.5 and RadVLM report Chest ImaGenome in training."

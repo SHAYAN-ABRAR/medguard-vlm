@@ -1,0 +1,29 @@
+{
+  "n_samples": 5,
+  "by_task": {
+    "classification": 5
+  },
+  "by_split": {
+    "test": 1,
+    "train": 3,
+    "validation": 1
+  },
+  "by_source_split": {
+    "test": 1,
+    "train": 3,
+    "validate": 1
+  },
+  "by_modality": {
+    "X-ray": 5
+  },
+  "by_region": {
+    "chest": 5
+  },
+  "n_distinct_images": 5,
+  "n_patients": 3,
+  "n_studies": 4,
+  "fields_always_missing": [
+    "bounding_boxes",
+    "reference_report"
+  ]
+}

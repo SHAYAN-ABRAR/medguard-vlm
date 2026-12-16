@@ -1,0 +1,60 @@
+{
+ "dataset": "slake",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 10,
+ "injected": [
+  "synlab1 is used by a train and a test record (image-level split overlap)",
+  "synlab2 records disagree on modality (X-Ray vs CT)",
+  "synlab0 detection box 'Heart' extends beyond the 64 px image width",
+  "synlab0/mask.png must not count as an unreferenced image"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "corrupted_images": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "exact_duplicate_images_sha256": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "split_overlap_by_image": {
+   "status": "WARN",
+   "count": 1,
+   "why": "synlab1"
+  },
+  "patient_level_separation": {
+   "status": "LIMITATION",
+   "count": null,
+   "why": ""
+  },
+  "annotation_validity": {
+   "status": "WARN",
+   "count": 1,
+   "why": "x_max beyond image width"
+  },
+  "unreferenced_image_files": {
+   "status": "PASS",
+   "count": 0,
+   "why": "mask.png excluded"
+  },
+  "modality_consistency": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "synlab2 X-Ray vs CT"
+  }
+ }
+}

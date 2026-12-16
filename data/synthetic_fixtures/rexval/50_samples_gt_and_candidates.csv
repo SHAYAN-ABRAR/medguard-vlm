@@ -1,0 +1,4 @@
+study_id,gt_report,bleu,bertscore,s_emb,radgraph
+syn-study-00,SYNTHETIC ground-truth report 0: placeholder text.,SYNTHETIC candidate report 0-bleu: placeholder text.,SYNTHETIC candidate report 0-bertscore: placeholder text.,SYNTHETIC candidate report 0-s_emb: placeholder text.,SYNTHETIC candidate report 0-radgraph: placeholder text.
+syn-study-01,SYNTHETIC ground-truth report 1: placeholder text.,SYNTHETIC candidate report 1-bleu: placeholder text.,SYNTHETIC candidate report 1-bertscore: placeholder text.,SYNTHETIC candidate report 1-s_emb: placeholder text.,
+syn-study-02,SYNTHETIC ground-truth report 2: placeholder text.,SYNTHETIC candidate report 2-bleu: placeholder text.,SYNTHETIC candidate report 2-bertscore: placeholder text.,SYNTHETIC candidate report 2-s_emb: placeholder text.,SYNTHETIC candidate report 2-radgraph: placeholder text.

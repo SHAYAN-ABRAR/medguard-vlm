@@ -1,0 +1,30 @@
+# B1 - confidence filtering. Three different "confidences" are kept apart.
+id: B1
+name: Confidence filtering
+status: partially_implemented        # 2 of 3 variants run in the pilot
+variants:
+  token_probability:
+    definition: >
+      Log-odds of the abnormal answer vs the normal answer from the first-token
+      logits of one greedy look (z1). Uncalibrated.
+    status: implemented_and_run_in_pilot
+    note: >
+      Ranks claims exactly as the calibrated variant does, because the Platt map fitted on
+      the calibration half has a positive slope (a = 0.268), so selective risk is identical;
+      only calibration metrics (ECE, Brier) differ.
+  verbalized_confidence:
+    definition: The model states a confidence in words or numbers when asked.
+    status: not_implemented
+    note: Needs a prompt protocol and a parser; must not be mixed with token probabilities.
+  calibrated_correctness_probability:
+    definition: >
+      Platt map P1(z1) fitted on the calibration partition, giving an estimated probability
+      that the claim is supported.
+    status: implemented_and_run_in_pilot
+    implementation:
+      pilot_method_id: A_calibrated_confidence
+      code: [src/calibration/platt.py, src/adaptive_inference/policies.py]
+budget_calls_per_claim: 1
+caveat: >
+  A calibrated probability is calibrated only for the data and model it was fitted on.
+  The pilot fits on VQA-RAD train-split calibration questions.

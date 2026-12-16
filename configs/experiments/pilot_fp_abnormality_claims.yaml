@@ -1,0 +1,144 @@
+# PRE-SPECIFIED pilot configuration (exploratory, NOT confirmatory).
+# Frozen before any model output on pilot data was produced. Human-readable
+# rationale: docs/PILOT_PROTOCOL.md. Any change after the first pilot run must
+# bump `protocol_version`, be listed in the protocol's amendment log, and the
+# earlier results must be kept and reported.
+name: pilot_fp_abnormality_claims
+protocol_version: "1.0.1"   # 1.0.1: YAML quoting fix only (see protocol amendment log)
+frozen_on: "2026-12-16"
+phase: pilot
+novelty_claim: none   # researcher instruction: no novelty claim until this comparison has been run
+
+error_type:
+  id: unsupported_abnormality_claim
+  definition: >
+    The model asserts an abnormality (answers a closed yes/no question with the
+    answer that asserts an abnormal finding) and the independent reference
+    answer does not support it (reference gives the normal answer).
+
+data:
+  dataset: vqa_rad
+  official_split_used: train          # official TEST split is never read by pilot code
+  question_filter:
+    answer_type: closed
+    reference_answer_in: ["yes", "no"]
+  polarity_rules:
+    module: src.claim_extraction.abnormality_polarity
+    rules_version: "2026-12-16.2"
+    usable: [yes_is_abnormal, no_is_abnormal]   # excluded/unclassified questions are dropped
+  organs: [CHEST, ABD, HEAD]          # primary population: all organs
+  subgroup_secondary: CHEST           # pre-specified descriptive subgroup
+  partitions:
+    group_key: case_group             # MedPix case URL union-find groups (no image straddles partitions)
+    seed: 20261214
+    fractions: {calibration: 0.5, pilot_eval: 0.5}
+  labels:
+    source: VQA-RAD reference answers (clinician-generated; Lau et al. 2018)
+    independence: >
+      Labels are dataset reference answers written by clinicians, independent of
+      the evaluated model. They are not per-claim radiologist adjudications.
+
+pipeline_test:
+  dataset: slake
+  role: pipeline_test_only            # results are never evidence (researcher decision 2026-12-16)
+  official_split_used: train
+  filter: {q_lang: en, modality: X-Ray}
+  n_questions: 24
+  seed: 20261216
+
+model:
+  name: qwen3_vl_2b_instruct
+  hf_repo: Qwen/Qwen3-VL-2B-Instruct
+  revision: 89644892e4d85e24eaac8bacfd4f463576704203
+  precision: bf16
+  attn_implementation: sdpa
+  decoding: greedy                    # do_sample false; deterministic
+  max_new_tokens: 8
+  candidate_answers: ["yes", "no"]      # first-step log-probabilities (logsumexp over surface forms)
+
+looks:
+  # A "look" = one greedy forward pass of the same model with a pre-specified
+  # prompt and input resolution. L1 is the initial answer; L2/L3 are re-checks.
+  - id: L1
+    prompt_template: "{question}\nAnswer with one word: yes or no."
+    image_side: 768
+    image_resize: cap                 # shrink only, never upsample
+  - id: L2
+    prompt_template: "Look carefully at the image before answering.\nQuestion: {question}\nReply with only 'yes' or 'no'."
+    image_side: 1024
+    image_resize: exact               # longest side exactly 1024 (upsampling allowed)
+  - id: L3
+    prompt_template: "You are reviewing a radiology image.\n{question}\nRespond with yes or no only."
+    image_side: 512
+    image_resize: exact
+
+claims:
+  definition: >
+    A claim exists for a usable question when the canonicalised L1 answer equals
+    the polarity's abnormal answer. L2 and L3 are run for every claim (and only
+    for claims). Questions whose L1 answer is not yes/no produce no claim (counted).
+  look_score: >
+    z = lp(abnormal answer) - lp(normal answer) from the first generated step
+    (log-odds of asserting the abnormality, restricted to yes/no).
+  label: supported if the reference answer equals the abnormal answer, else unsupported (= error).
+
+calibration:
+  method: platt                        # Platt (1999) with target smoothing; Newton-Raphson
+  fit_on: calibration-partition claims
+  maps:
+    P1: "z1"
+    P2: "mean(z1, z2)"
+    P3: "mean(z1, z2, z3)"
+  sensitivity: policy_aware            # P1/P3 refit on the calibration claims the policy keeps/rechecks
+
+methods:
+  - id: B0_unfiltered
+    budget_calls_per_claim: 1
+    description: keep every claim (no selection); reference error rate
+  - id: A_calibrated_confidence        # master-prompt baseline B1 (token probability, Platt-calibrated)
+    budget_calls_per_claim: 1
+    score: P1(z1)
+  - id: B_fixed_second_look
+    budget_calls_per_claim: 2
+    score: P2(mean(z1, z2)) for every claim
+  - id: C_adaptive_recheck
+    budget_calls_per_claim: 2           # exactly n + 2*floor(n/2) calls for n claims (never more than B)
+    score: >
+      s1 = P1(z1) for all claims; recheck the floor(n/2) claims with the highest
+      binary entropy of s1 (ties: sha256 of item id) using L2+L3 and score them
+      P3(mean(z1,z2,z3)); the others keep s1.
+  - id: R_random_recheck               # control: same budget as C, random allocation
+    budget_calls_per_claim: 2
+    n_allocations: 1000
+    seed: 20261216
+  - id: F_full_recheck                 # reference: all three looks for every claim
+    budget_calls_per_claim: 3
+    score: P3(mean(z1, z2, z3))
+
+evaluation:
+  population: pilot_eval-partition claims
+  coverages: [0.5, 0.7, 0.9]
+  primary_coverage: 0.7
+  primary_comparison: C_adaptive_recheck minus B_fixed_second_look (selective risk at coverage 0.7)
+  secondary_comparisons:
+    - C_adaptive_recheck minus A_calibrated_confidence
+    - B_fixed_second_look minus A_calibrated_confidence
+    - C_adaptive_recheck minus R_random_recheck
+    - F_full_recheck minus C_adaptive_recheck
+  selective_risk: >
+    Claims sorted by score (descending); exactly coverage*n claims kept, with
+    fractional inclusion at the boundary and expected risk over ties.
+  metrics: [selective_risk@coverage, AURC, AUROC, ECE_10bin_equal_width, Brier]
+  cost: [calls_per_claim, prompt_tokens_per_claim, generated_tokens_per_claim,
+         latency_generate_s_per_claim, latency_end_to_end_s_per_claim, peak_gpu_memory_mb]
+  bootstrap:
+    type: cluster (case groups), calibration and pilot_eval resampled independently
+    refit_calibrators: true
+    n_replicates: 2000
+    random_allocations_per_replicate: 100
+    ci: percentile 95%
+    seed: 20261216
+  decision_rule: >
+    Exploratory. A difference is called "in favour" only if its 95% CI excludes
+    0; otherwise "inconclusive". No p-values, no multiplicity adjustment; every
+    pre-specified comparison is reported whatever its direction.

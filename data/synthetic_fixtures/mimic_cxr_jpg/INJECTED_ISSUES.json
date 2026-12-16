@@ -1,0 +1,51 @@
+{
+ "dataset": "mimic_cxr_jpg",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 5,
+ "expected_n_samples_with_reports": 10,
+ "reports_dir": "mimic-cxr-reports",
+ "injected": [
+  "subject 99000002 has a train study and a test study (patient-level split overlap)",
+  "syn-d0005 image missing",
+  "syn-d0006 has no labels, so without reports its image is unreferenced"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "syn-d0005"
+  },
+  "split_overlap_by_patient_id": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "subject 99000002"
+  },
+  "split_overlap_by_study_id": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "unreferenced_image_files": {
+   "status": "WARN",
+   "count": 1,
+   "why": "syn-d0006 without reports"
+  },
+  "modality_consistency": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "image_report_consistency": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": "reports_dir not passed"
+  }
+ }
+}

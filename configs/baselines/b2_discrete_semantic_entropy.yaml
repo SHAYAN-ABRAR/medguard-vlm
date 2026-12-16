@@ -1,0 +1,33 @@
+# B2 - discrete semantic entropy (sampling-based; black-box).
+id: B2
+name: Discrete semantic entropy
+definition: >
+  Sample N answers per question, cluster them by meaning, and score the entropy of
+  the cluster frequencies (Farquhar et al., Nature 2024, discrete variant).
+budgets_samples_per_question: [2, 3, 5, 10, 15]     # nested prefixes of one 15-sample sequence
+sampling: {temperature: 1.0}                        # as in Wienholt et al.; to be pre-registered before any run
+clustering:
+  closed_yes_no: >
+    By committed polarity (canonical_yes_no). Non-committal answers form one "unparsed"
+    cluster (default) or singletons (sensitivity analysis).
+  open_ended: >
+    Greedy bidirectional-entailment clustering with an injected judge, which must be a
+    LOCAL model. Exact-match clustering is a test default only and must not be reported
+    as semantic entropy.
+log_base: e                                         # base changes the scale, not the ranking
+status: implemented_unit_tested_not_run
+implementation:
+  code: src/uncertainty/semantic_entropy.py
+  tests: tests/test_semantic_entropy.py
+differences_from_published:
+  - "Wienholt et al. clustered with the same hosted GPT-4o / GPT-4.1 model as entailment judge; this project allows local judges only."
+  - "Wienholt et al. filtered questions by entropy thresholds (0.3 and 0.6 = 1/4 and 1/2 of log10(15)); this project compares at matched coverage, so no threshold is transferred."
+  - "Claim-level use: entropy is blind to a claim contradicted by every sample; claim_agreement is a documented variant and must be labelled as such."
+budget_note: >
+  Budget k costs k sampled generations plus the greedy look that produced the claim.
+  Matched-budget comparisons with the pilot methods (1-3 calls per claim) are possible
+  at k = 2 or 3 only.
+reference_implementation:
+  url: https://github.com/TruhnLab/VisionSemanticEntropy
+  license: none found (no LICENSE file on 2026-12-16), so the code is not reused here
+  calls_hosted_apis: true

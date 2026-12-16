@@ -1,0 +1,20 @@
+[
+ {
+  "img_id": 901,
+  "img_name": "synlab1/source.jpg",
+  "question": "Where is the lesion? (synthetic)",
+  "answer": "Liver",
+  "q_lang": "en",
+  "location": "Abdomen",
+  "modality": "CT",
+  "answer_type": "OPEN",
+  "base_type": "vqa",
+  "content_type": "Position",
+  "triple": [
+   "vhead",
+   "_",
+   "_"
+  ],
+  "qid": 8
+ }
+]

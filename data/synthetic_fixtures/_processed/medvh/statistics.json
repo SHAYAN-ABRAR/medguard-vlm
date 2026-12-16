@@ -1,0 +1,43 @@
+{
+  "n_samples": 4,
+  "by_task": {
+    "vqa": 4
+  },
+  "by_split": {
+    "test": 4
+  },
+  "by_source_split": {
+    "test": 4
+  },
+  "by_modality": {
+    "<missing>": 4
+  },
+  "by_region": {
+    "<missing>": 4
+  },
+  "n_distinct_images": 4,
+  "n_patients": null,
+  "n_studies": null,
+  "vqa_answer_type": {
+    "multiple_choice": 4
+  },
+  "vqa_yes_no_questions": 0,
+  "vqa_yes_fraction": null,
+  "question_length_words": {
+    "mean": 6.0,
+    "median": 6.0
+  },
+  "questions_per_image": {
+    "mean": 1.0,
+    "max": 1
+  },
+  "fields_always_missing": [
+    "anatomical_region",
+    "bounding_boxes",
+    "clinical_claims",
+    "modality",
+    "patient_id",
+    "reference_report",
+    "study_id"
+  ]
+}

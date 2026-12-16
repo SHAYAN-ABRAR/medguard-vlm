@@ -1,0 +1,15 @@
+# B4 - fixed evidence fusion: one logistic regression over several evidence signals.
+id: B4
+name: Fixed evidence fusion
+definition: >
+  Fit one logistic regression on the development (calibration) split that combines
+  evidence signals for every claim: token log-odds, re-look agreement, semantic
+  entropy, verifier scores. Fixed means every claim pays for every signal.
+status: not_implemented
+partial_precursor: >
+  Pilot method B_fixed_second_look (P2(mean(z1, z2))) fuses two looks of the same model
+  with fixed weights. It is a fixed second look, not multi-source evidence fusion.
+dependencies: [B2, B3]
+rules:
+  - "Fit only on the development split; the evaluation split is never used for fitting or feature selection."
+  - "Report the fitted coefficients and their bootstrap spread."

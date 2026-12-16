@@ -1,0 +1,66 @@
+# B5 - published methods. Verified 2026-12-16 from primary pages (URLs below).
+# Rule: nothing is labelled "reproduced" unless the authors' method runs as published.
+# A simplified approximation must be named "<method>-inspired reimplementation".
+id: B5
+name: Published methods
+status: not_reproduced
+methods:
+  ReXTrust:
+    citation: >
+      Hardy R, Kim SE, Ro DH, Rajpurkar P. ReXTrust: A Model for Fine-Grained Hallucination
+      Detection in AI-Generated Radiology Reports. Proceedings of The First AAAI Bridge Program
+      on AI for Medicine and Healthcare, PMLR 281:173-182, 2025. arXiv:2412.15264.
+    url: https://proceedings.mlr.press/v281/hardy25a.html
+    authenticity: verified (PMLR page)
+    access_type: white-box (trained self-attention module over the VLM's hidden states)
+    task: finding-level hallucination risk in generated radiology reports
+    data: a subset of MIMIC-CXR (credentialed; BLOCKED_PENDING_AUTHORIZATION here)
+    code: no official code linked on the PMLR page or found by search (2026-12-16)
+    license: paper copyright "The authors and PMLR"; no code license applicable
+    reproducibility: >
+      Not reproducible as published: needs MIMIC-CXR, finding-level hallucination
+      labels, and a white-box report generator; no code.
+  CoEV:
+    citation: >
+      Zhou N, Zou K, Liu M, He L, Zhu J, Zhang Y, Chen H, Fu H. Hallucination Detection and
+      Correction in Medical VLMs via Counter-Evidence Verification. arXiv:2606.18609 (v1,
+      17 Jun 2026); arXiv comment "MICCAI 2026 Accept. Submission Version".
+    url: https://arxiv.org/abs/2606.18609
+    repository: https://github.com/Zhounan1222/CoEV
+    authenticity: verified (arXiv preprint; the camera-ready MICCAI version was not checked)
+    access_type: black-box generation plus re-generation on images with the claimed region masked
+    data: VQA-RAD and MIMIC-VQA (Med-VQA); MIMIC-CXR and IU-Xray (report generation); hallucination labels from the GREEN model
+    code: >
+      Not released. The repository holds only a one-line README (1 commit, 15 Jun 2026) and no
+      license; the abstract says "Code will be released upon acceptance".
+    reproducibility: >
+      Not reproducible as published. The region localizer, the persistence check and the
+      continuous detection score are not specified in the paper.
+    relevance: >
+      Closest published idea to "more informative looks" (re-asking on a modified image).
+      Any region-masking or cropping method developed here must be compared against it before
+      any claim of novelty.
+    paper_inconsistencies_noted: ["abstract ROC-AUC gain 3.9 vs 3.1 points in the text", "InternVL listed as 2B in one table and 8B in others"]
+  Wienholt_DSE:
+    citation: >
+      Wienholt P, Caselitz S, Siepmann R, Bruners P, Bressem K, Kuhl C, Kather JN, Nebelung S,
+      Truhn D. Hallucination filtering in radiology vision-language models using discrete
+      semantic entropy. Eur Radiol 2026. doi:10.1007/s00330-026-12384-z; arXiv:2510.09256 (CC BY 4.0).
+    url: https://doi.org/10.1007/s00330-026-12384-z
+    authenticity: verified (arXiv abstract page, journal reference "Eur Radiol (2026)"; the Springer page needs a login)
+    method: see B2 (15 samples at T=1.0; mutual-entailment clustering by the same GPT model; log10 entropy)
+    data: VQA-Med 2019 test (500 pairs) and RadDataset (206 images)
+    code: https://github.com/TruhnLab/VisionSemanticEntropy (no LICENSE file; calls OpenAI/Azure APIs)
+    reproducibility: >
+      Published pipeline uses hosted GPT models, which this project does not use. A local-model
+      adaptation is B2 and must be labelled an adaptation.
+  MedVH:
+    citation: >
+      Gu Z, Chen J, Liu F, Yin C, Zhang P. MedVH: Toward Systematic Evaluation of Hallucination
+      for Large Vision Language Models in the Medical Context. Advanced Intelligent Systems
+      2026;8(1):2500255. doi:10.1002/aisy.202500255. Data: PhysioNet v1.0.1, doi:10.13026/0qtp-3d10.
+    type: benchmark (data and evaluation protocol), not a detection method
+    note: >
+      The master prompt listed the PMLR "hardy25a" URL next to MedVH; that URL is the ReXTrust paper.
+      MedVH citations come from configs/datasets/medvh.yaml (PhysioNet and Crossref).
+    access: credentialed PhysioNet (BLOCKED_PENDING_AUTHORIZATION here)

@@ -1,0 +1,47 @@
+{
+ "image_id": "syn-d0001",
+ "patient_id": 99000001,
+ "study_id": 99100001,
+ "viewpoint": "PA",
+ "objects": [
+  {
+   "object_id": "right lung",
+   "bbox_name": "right lung",
+   "name": "right lung",
+   "synsets": [],
+   "original_x1": 5,
+   "original_y1": 5,
+   "original_x2": 30,
+   "original_y2": 60
+  },
+  {
+   "object_id": "left lung",
+   "bbox_name": "left lung",
+   "name": "left lung",
+   "synsets": [],
+   "original_x1": 34,
+   "original_y1": 5,
+   "original_x2": 60,
+   "original_y2": 60
+  }
+ ],
+ "attributes": [
+  {
+   "bbox_name": "right lung",
+   "attributes": [
+    [
+     "SYNTHETIC|placeholder"
+    ]
+   ]
+  },
+  {
+   "bbox_name": "left lung",
+   "attributes": [
+    [
+     "SYNTHETIC|placeholder"
+    ]
+   ]
+  }
+ ],
+ "relationships": []
+}

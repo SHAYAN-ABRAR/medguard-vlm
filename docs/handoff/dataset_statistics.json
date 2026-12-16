@@ -1,0 +1,244 @@
+{
+  "note": "Aggregate statistics only (public datasets).",
+  "datasets": {
+    "pmc_vqa": {
+      "n_samples": 228948,
+      "by_task": {
+        "vqa": 228948
+      },
+      "by_split": {
+        "test": 52000,
+        "train": 176948
+      },
+      "by_source_split": {
+        "test": 50000,
+        "test_clean": 2000,
+        "train": 176948
+      },
+      "by_modality": {
+        "<missing>": 228948
+      },
+      "by_region": {
+        "<missing>": 228948
+      },
+      "n_distinct_images": 149075,
+      "n_patients": null,
+      "n_studies": null,
+      "vqa_answer_type": {
+        "multiple_choice": 228948
+      },
+      "vqa_yes_no_questions": 1352,
+      "vqa_yes_fraction": 0.1694,
+      "question_length_words": {
+        "mean": 9.97,
+        "median": 10.0
+      },
+      "questions_per_image": {
+        "mean": 1.54,
+        "max": 10
+      },
+      "fields_always_missing": [
+        "anatomical_region",
+        "bounding_boxes",
+        "clinical_claims",
+        "modality",
+        "patient_id",
+        "reference_report",
+        "study_id"
+      ]
+    },
+    "slake": {
+      "n_samples": 14670,
+      "by_task": {
+        "localization": 642,
+        "vqa": 14028
+      },
+      "by_split": {
+        "test": 2106,
+        "train": 10149,
+        "unassigned": 298,
+        "validation": 2117
+      },
+      "by_source_split": {
+        "test": 2106,
+        "test,train": 142,
+        "test,validation": 26,
+        "train": 10149,
+        "train,validation": 130,
+        "validation": 2117
+      },
+      "by_modality": {
+        "CT": 6921,
+        "MRI": 3356,
+        "X-Ray": 4393
+      },
+      "by_region": {
+        "Abdomen": 4417,
+        "Brain": 721,
+        "Brain_Face": 423,
+        "Brain_Tissue": 2169,
+        "Chest_heart": 206,
+        "Chest_lung": 381,
+        "Chest_mediastinal": 68,
+        "Lung": 5221,
+        "Neck": 432,
+        "Pelvic Cavity": 632
+      },
+      "n_distinct_images": 642,
+      "n_patients": null,
+      "n_studies": null,
+      "vqa_answer_type": {
+        "closed": 5561,
+        "open": 8467
+      },
+      "vqa_language": {
+        "en": 7033,
+        "zh": 6995
+      },
+      "vqa_yes_no_questions": 2394,
+      "vqa_yes_fraction": 0.51,
+      "question_length_words": {
+        "mean": 4.52,
+        "median": 4.0
+      },
+      "questions_per_image": {
+        "mean": 21.85,
+        "max": 41
+      },
+      "question_type_top10": {
+        "Organ": 3560,
+        "Position": 2426,
+        "Abnormality": 1995,
+        "KG": 1740,
+        "Modality": 1522,
+        "Size": 892,
+        "Plane": 740,
+        "Quantity": 635,
+        "Color": 397,
+        "Shape": 121
+      },
+      "localization_images": 642,
+      "n_boxes": 1622,
+      "images_annotated_empty": 62,
+      "box_labels_top10": {
+        "Brain Edema": 183,
+        "Liver": 175,
+        "Brain Non-enhancing Tumor": 147,
+        "Brain Enhancing Tumor": 107,
+        "Small Bowel": 101,
+        "Spinal Cord": 98,
+        "Colon": 59,
+        "Spleen": 53,
+        "Liver Cancer": 53,
+        "Left Kidney": 50
+      },
+      "fields_always_missing": [
+        "clinical_claims",
+        "patient_id",
+        "reference_report",
+        "study_id"
+      ],
+      "subset_cxr_vqa_en": {
+        "n": 2122,
+        "by_split": {
+          "train": 1423,
+          "validation": 338,
+          "test": 361,
+          "unassigned": 0
+        },
+        "n_images": 179
+      }
+    },
+    "vqa_rad": {
+      "n_samples": 2248,
+      "by_task": {
+        "vqa": 2248
+      },
+      "by_split": {
+        "test": 451,
+        "train": 1797
+      },
+      "by_source_split": {
+        "freeform": 1206,
+        "para": 591,
+        "test_freeform": 308,
+        "test_para": 143
+      },
+      "by_modality": {
+        "<missing>": 2016,
+        "X-ray": 232
+      },
+      "by_region": {
+        "abdomen": 739,
+        "chest": 794,
+        "head": 715
+      },
+      "n_distinct_images": 314,
+      "n_patients": null,
+      "n_studies": null,
+      "vqa_answer_type": {
+        "closed": 1299,
+        "open": 949
+      },
+      "vqa_yes_no_questions": 1193,
+      "vqa_yes_fraction": 0.492,
+      "question_length_words": {
+        "mean": 6.81,
+        "median": 6.0
+      },
+      "questions_per_image": {
+        "mean": 7.16,
+        "max": 13
+      },
+      "question_type_top10": {
+        "PRES": 800,
+        "POS": 316,
+        "ABN": 202,
+        "OTHER": 194,
+        "MODALITY": 185,
+        "SIZE": 171,
+        "PLANE": 120,
+        "ATTRIB": 87,
+        "ORGAN": 59,
+        "COLOR": 52
+      },
+      "fields_always_missing": [
+        "bounding_boxes",
+        "clinical_claims",
+        "patient_id",
+        "reference_report",
+        "study_id"
+      ],
+      "subset_cxr_vqa": {
+        "n": 770,
+        "by_split": {
+          "train": 598,
+          "validation": 0,
+          "test": 172,
+          "unassigned": 0
+        },
+        "n_images": 104
+      },
+      "subset_cxr_vqa_strict": {
+        "n": 232,
+        "by_split": {
+          "train": 182,
+          "validation": 0,
+          "test": 50,
+          "unassigned": 0
+        },
+        "n_images": 29
+      },
+      "pilot_partitions": {
+        "questions": {
+          "calibration": 181,
+          "pilot_eval": 170
+        },
+        "case_groups": {
+          "calibration": 48,
+          "pilot_eval": 49
+        }
+      }
+    }
+  }
+}

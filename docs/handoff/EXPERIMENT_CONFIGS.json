@@ -1,0 +1,694 @@
+{
+  "generated_at_utc": "2026-12-16T04:34:51+00:00",
+  "generated_by": "one-off export (Claude Code, 2026-12-16) from configs/, experiments/registry.csv and results/; aggregate configuration only",
+  "contains_sample_level_data": false,
+  "experiments": [
+    {
+      "experiment_id": "20261216T035233Z_pilot_fp_abnormality_claims__slake_pipeline_test__mock_2427bc",
+      "name": "pilot_fp_abnormality_claims__slake_pipeline_test__mock",
+      "phase": "debug",
+      "status": "completed",
+      "started_at_utc": "2026-12-16T03:52:33+00:00",
+      "finished_at_utc": "2026-12-16T03:52:37+00:00",
+      "runtime_s": "3.838",
+      "dataset": "slake",
+      "dataset_version": "",
+      "split_used": "train (official)",
+      "model": "mock-vlm",
+      "model_revision": "",
+      "seed": "0",
+      "n_warnings": "0",
+      "n_failures": "0",
+      "evidence_level": "pipeline test only - NOT EVIDENCE (SLAKE pinned for local plumbing checks)"
+    },
+    {
+      "experiment_id": "20261216T035247Z_pilot_fp_abnormality_claims__slake_pipeline_test_6ae35a",
+      "name": "pilot_fp_abnormality_claims__slake_pipeline_test",
+      "phase": "debug",
+      "status": "partial",
+      "started_at_utc": "2026-12-16T03:52:47+00:00",
+      "finished_at_utc": "2026-12-16T03:53:12+00:00",
+      "runtime_s": "24.62",
+      "dataset": "slake",
+      "dataset_version": "",
+      "split_used": "train (official)",
+      "model": "qwen3_vl_2b_instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "seed": "0",
+      "n_warnings": "1",
+      "n_failures": "24",
+      "evidence_level": "pipeline test only - NOT EVIDENCE (SLAKE pinned for local plumbing checks)",
+      "note": "Failed: unquoted YAML 'yes' parsed as boolean; fixed by protocol amendment 1.0.1 (docs/PILOT_PROTOCOL.md section 14). Kept on purpose."
+    },
+    {
+      "experiment_id": "20261216T035336Z_pilot_fp_abnormality_claims__slake_pipeline_test_14a356",
+      "name": "pilot_fp_abnormality_claims__slake_pipeline_test",
+      "phase": "debug",
+      "status": "completed",
+      "started_at_utc": "2026-12-16T03:53:36+00:00",
+      "finished_at_utc": "2026-12-16T03:54:19+00:00",
+      "runtime_s": "43.709",
+      "dataset": "slake",
+      "dataset_version": "",
+      "split_used": "train (official)",
+      "model": "qwen3_vl_2b_instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "seed": "0",
+      "n_warnings": "0",
+      "n_failures": "0",
+      "evidence_level": "pipeline test only - NOT EVIDENCE (SLAKE pinned for local plumbing checks)"
+    },
+    {
+      "experiment_id": "20261216T035443Z_pilot_fp_abnormality_claims__vqa_rad_41d492",
+      "name": "pilot_fp_abnormality_claims__vqa_rad",
+      "phase": "pilot",
+      "status": "completed",
+      "started_at_utc": "2026-12-16T03:54:44+00:00",
+      "finished_at_utc": "2026-12-16T04:00:32+00:00",
+      "runtime_s": "348.299",
+      "dataset": "vqa_rad",
+      "dataset_version": "",
+      "split_used": "train (official)",
+      "model": "qwen3_vl_2b_instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "seed": "0",
+      "n_warnings": "0",
+      "n_failures": "0",
+      "evidence_level": "pilot (exploratory, pre-specified analysis; not confirmatory)",
+      "integrity": {
+        "experiment_config": {
+          "path": "configs/experiments/pilot_fp_abnormality_claims.yaml",
+          "sha256_at_run": "4c9e590925a1edc8f7b4635b1c655195806e0eee0911e4624d30abf04083f45f",
+          "sha256_now": "4c9e590925a1edc8f7b4635b1c655195806e0eee0911e4624d30abf04083f45f"
+        },
+        "protocol": {
+          "path": "docs/PILOT_PROTOCOL.md",
+          "version": "1.0.1",
+          "sha256_at_run": "df6c406d8c76ae7fd57b99cef8dbcca35b1e7a67eadceeb0e8114b9bb099c3ef",
+          "sha256_now": "df6c406d8c76ae7fd57b99cef8dbcca35b1e7a67eadceeb0e8114b9bb099c3ef"
+        },
+        "question_pool": {
+          "path": "data/manifests/pilot_fp_question_pool_vqa_rad.jsonl (git-ignored)",
+          "sha256_at_run": "95ec56c5ad42ccbeaf4cca402b8a4d7a2d46f6dd9fde8120fc71e22f04b1a80a",
+          "sha256_now": "95ec56c5ad42ccbeaf4cca402b8a4d7a2d46f6dd9fde8120fc71e22f04b1a80a"
+        },
+        "unchanged_since_run": true
+      },
+      "outputs": {
+        "results_dir": "results/pilot/20261216T035443Z_pilot_fp_abnormality_claims__vqa_rad_41d492/",
+        "figures_dir": "figures/pilot/20261216T035443Z_pilot_fp_abnormality_claims__vqa_rad_41d492/",
+        "write_up": "docs/pilot/PILOT_RESULTS.md",
+        "sample_level_outputs": "experiments/runs/20261216T035443Z_pilot_fp_abnormality_claims__vqa_rad_41d492/ (git-ignored)"
+      }
+    }
+  ],
+  "pilot_experiment_config": {
+    "name": "pilot_fp_abnormality_claims",
+    "protocol_version": "1.0.1",
+    "frozen_on": "2026-12-16",
+    "phase": "pilot",
+    "novelty_claim": "none",
+    "error_type": {
+      "id": "unsupported_abnormality_claim",
+      "definition": "The model asserts an abnormality (answers a closed yes/no question with the answer that asserts an abnormal finding) and the independent reference answer does not support it (reference gives the normal answer).\n"
+    },
+    "data": {
+      "dataset": "vqa_rad",
+      "official_split_used": "train",
+      "question_filter": {
+        "answer_type": "closed",
+        "reference_answer_in": [
+          "yes",
+          "no"
+        ]
+      },
+      "polarity_rules": {
+        "module": "src.claim_extraction.abnormality_polarity",
+        "rules_version": "2026-12-16.2",
+        "usable": [
+          "yes_is_abnormal",
+          "no_is_abnormal"
+        ]
+      },
+      "organs": [
+        "CHEST",
+        "ABD",
+        "HEAD"
+      ],
+      "subgroup_secondary": "CHEST",
+      "partitions": {
+        "group_key": "case_group",
+        "seed": 20261214,
+        "fractions": {
+          "calibration": 0.5,
+          "pilot_eval": 0.5
+        }
+      },
+      "labels": {
+        "source": "VQA-RAD reference answers (clinician-generated; Lau et al. 2018)",
+        "independence": "Labels are dataset reference answers written by clinicians, independent of the evaluated model. They are not per-claim radiologist adjudications.\n"
+      }
+    },
+    "pipeline_test": {
+      "dataset": "slake",
+      "role": "pipeline_test_only",
+      "official_split_used": "train",
+      "filter": {
+        "q_lang": "en",
+        "modality": "X-Ray"
+      },
+      "n_questions": 24,
+      "seed": 20261216
+    },
+    "model": {
+      "name": "qwen3_vl_2b_instruct",
+      "hf_repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "precision": "bf16",
+      "attn_implementation": "sdpa",
+      "decoding": "greedy",
+      "max_new_tokens": 8,
+      "candidate_answers": [
+        "yes",
+        "no"
+      ]
+    },
+    "looks": [
+      {
+        "id": "L1",
+        "prompt_template": "{question}\nAnswer with one word: yes or no.",
+        "image_side": 768,
+        "image_resize": "cap"
+      },
+      {
+        "id": "L2",
+        "prompt_template": "Look carefully at the image before answering.\nQuestion: {question}\nReply with only 'yes' or 'no'.",
+        "image_side": 1024,
+        "image_resize": "exact"
+      },
+      {
+        "id": "L3",
+        "prompt_template": "You are reviewing a radiology image.\n{question}\nRespond with yes or no only.",
+        "image_side": 512,
+        "image_resize": "exact"
+      }
+    ],
+    "claims": {
+      "definition": "A claim exists for a usable question when the canonicalised L1 answer equals the polarity's abnormal answer. L2 and L3 are run for every claim (and only for claims). Questions whose L1 answer is not yes/no produce no claim (counted).\n",
+      "look_score": "z = lp(abnormal answer) - lp(normal answer) from the first generated step (log-odds of asserting the abnormality, restricted to yes/no).\n",
+      "label": "supported if the reference answer equals the abnormal answer, else unsupported (= error)."
+    },
+    "calibration": {
+      "method": "platt",
+      "fit_on": "calibration-partition claims",
+      "maps": {
+        "P1": "z1",
+        "P2": "mean(z1, z2)",
+        "P3": "mean(z1, z2, z3)"
+      },
+      "sensitivity": "policy_aware"
+    },
+    "methods": [
+      {
+        "id": "B0_unfiltered",
+        "budget_calls_per_claim": 1,
+        "description": "keep every claim (no selection); reference error rate"
+      },
+      {
+        "id": "A_calibrated_confidence",
+        "budget_calls_per_claim": 1,
+        "score": "P1(z1)"
+      },
+      {
+        "id": "B_fixed_second_look",
+        "budget_calls_per_claim": 2,
+        "score": "P2(mean(z1, z2)) for every claim"
+      },
+      {
+        "id": "C_adaptive_recheck",
+        "budget_calls_per_claim": 2,
+        "score": "s1 = P1(z1) for all claims; recheck the floor(n/2) claims with the highest binary entropy of s1 (ties: sha256 of item id) using L2+L3 and score them P3(mean(z1,z2,z3)); the others keep s1.\n"
+      },
+      {
+        "id": "R_random_recheck",
+        "budget_calls_per_claim": 2,
+        "n_allocations": 1000,
+        "seed": 20261216
+      },
+      {
+        "id": "F_full_recheck",
+        "budget_calls_per_claim": 3,
+        "score": "P3(mean(z1, z2, z3))"
+      }
+    ],
+    "evaluation": {
+      "population": "pilot_eval-partition claims",
+      "coverages": [
+        0.5,
+        0.7,
+        0.9
+      ],
+      "primary_coverage": 0.7,
+      "primary_comparison": "C_adaptive_recheck minus B_fixed_second_look (selective risk at coverage 0.7)",
+      "secondary_comparisons": [
+        "C_adaptive_recheck minus A_calibrated_confidence",
+        "B_fixed_second_look minus A_calibrated_confidence",
+        "C_adaptive_recheck minus R_random_recheck",
+        "F_full_recheck minus C_adaptive_recheck"
+      ],
+      "selective_risk": "Claims sorted by score (descending); exactly coverage*n claims kept, with fractional inclusion at the boundary and expected risk over ties.\n",
+      "metrics": [
+        "selective_risk@coverage",
+        "AURC",
+        "AUROC",
+        "ECE_10bin_equal_width",
+        "Brier"
+      ],
+      "cost": [
+        "calls_per_claim",
+        "prompt_tokens_per_claim",
+        "generated_tokens_per_claim",
+        "latency_generate_s_per_claim",
+        "latency_end_to_end_s_per_claim",
+        "peak_gpu_memory_mb"
+      ],
+      "bootstrap": {
+        "type": "cluster (case groups), calibration and pilot_eval resampled independently",
+        "refit_calibrators": true,
+        "n_replicates": 2000,
+        "random_allocations_per_replicate": 100,
+        "ci": "percentile 95%",
+        "seed": 20261216
+      },
+      "decision_rule": "Exploratory. A difference is called \"in favour\" only if its 95% CI excludes 0; otherwise \"inconclusive\". No p-values, no multiplicity adjustment; every pre-specified comparison is reported whatever its direction.\n"
+    }
+  },
+  "models": {
+    "qwen3_vl_2b_instruct": {
+      "name": "qwen3_vl_2b_instruct",
+      "display_name": "Qwen3-VL-2B-Instruct",
+      "role": "general_vlm",
+      "selected_for_pilot": true,
+      "selection_rationale": "Only strong ungated candidate that runs unquantized (bf16, ~4.3 GB weights) within 8 GB VRAM, so token log-probabilities and hidden states are not distorted by quantization; native transformers class (no remote code); Instruct variant emits no reasoning trace.\n",
+      "hf_repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "loader": "hf_image_text_to_text",
+      "license": {
+        "name": "Apache-2.0",
+        "verified_from": "https://huggingface.co/api/models/Qwen/Qwen3-VL-2B-Instruct",
+        "verification": "direct (HF API license tag, 2026-12-14)"
+      },
+      "gated": false,
+      "access_status": "AVAILABLE_UNGATED",
+      "params_billion": 2.13,
+      "disk_bytes": 4266648961,
+      "vram_gb_estimate": {
+        "bf16": 4.3,
+        "int8": 2.5,
+        "nf4": 1.6
+      },
+      "default_precision": "bf16",
+      "quantization_supported": [
+        "none",
+        "int8",
+        "nf4"
+      ],
+      "min_transformers": "4.57.0",
+      "trust_remote_code": false,
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "intended_tasks": [
+        "general VQA",
+        "OCR",
+        "grounding",
+        "agents"
+      ],
+      "exposes": {
+        "token_logprobs": true,
+        "hidden_states": true
+      },
+      "training_data": {
+        "disclosed": false,
+        "medical_datasets_reported": [],
+        "notes": "Training datasets not disclosed; contamination with VQA-RAD/SLAKE cannot be ruled out (UNVERIFIED)."
+      },
+      "image_input": {
+        "patch_size": 16,
+        "merge_size": 2,
+        "measured_peak_gpu_memory_mb_bf16": 4150
+      },
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+        "https://github.com/QwenLM/Qwen3-VL"
+      ]
+    },
+    "medgemma_1_5_4b_it": {
+      "name": "medgemma_1_5_4b_it",
+      "display_name": "MedGemma 1.5 4B-it",
+      "role": "medical_vlm",
+      "selected_for_pilot": true,
+      "selection_rationale": "Recommended medical VLM: native transformers support (>= 4.50), the most complete training-data documentation of the candidates (needed for the contamination register), fits 8 GB in int8 (~5 GB) or NF4 (~3.2 GB).\n",
+      "hf_repo": "google/medgemma-1.5-4b-it",
+      "revision": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+      "loader": "hf_image_text_to_text",
+      "license": {
+        "name": "Health AI Developer Foundations (HAI-DEF) terms of use",
+        "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+        "verification": "agent_primary_source + direct (HF API gated=auto, 2026-12-14)"
+      },
+      "gated": "auto",
+      "access_status": "BLOCKED_PENDING_AUTHORIZATION",
+      "authorization_steps": "The researcher must (1) log in to huggingface.co, (2) open the model page and acknowledge the HAI-DEF terms (approval is automatic), (3) run `hf auth login` locally in their own terminal. Never paste the token into a chat assistant.\n",
+      "params_billion": 4.3,
+      "disk_bytes": 8600000000,
+      "vram_gb_estimate": {
+        "bf16": 8.6,
+        "int8": 5.0,
+        "nf4": 3.2
+      },
+      "default_precision": "int8",
+      "quantization_supported": [
+        "int8",
+        "nf4"
+      ],
+      "min_transformers": "4.50.0",
+      "trust_remote_code": false,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "intended_tasks": [
+        "medical VQA",
+        "report generation",
+        "CXR classification",
+        "longitudinal CXR",
+        "anatomical boxes"
+      ],
+      "exposes": {
+        "token_logprobs": true,
+        "hidden_states": true
+      },
+      "training_data": {
+        "disclosed": true,
+        "medical_datasets_reported": [
+          "MIMIC-CXR",
+          "Chest ImaGenome",
+          "SLAKE",
+          "VQA-RAD (RL, 1,391 examples)",
+          "PMC-OA",
+          "CXR-IND1",
+          "ChestX-ray14 (listed; use unverified)",
+          "CheXpert (listed; used for OOD eval)"
+        ],
+        "notes": "MedGemma technical report evaluated VQA-RAD on Google's own re-split to avoid train/test image contamination. Any VQA-RAD/SLAKE result for this model is contamination-affected.\n"
+      },
+      "sources": [
+        "https://huggingface.co/google/medgemma-1.5-4b-it",
+        "https://arxiv.org/html/2507.05201",
+        "https://arxiv.org/html/2604.05081"
+      ]
+    }
+  },
+  "datasets_pinned": {
+    "vqa_rad": {
+      "version": "OSF project 89kps; data files dated 2018-06-13, Readme 2018-06-28 (no formal version number published)",
+      "license": "CC0 1.0 Universal",
+      "provider": "osf",
+      "landing_page": "https://osf.io/89kps/",
+      "repo_id": null,
+      "revision": null,
+      "project_role": "research data"
+    },
+    "slake": {
+      "version": "SLAKE 1.0 (official page dated 2021-01-31; authors note a later clean-up); HF revision a9083ce6c34ac3ffb17671a605962924d8a8f9e9",
+      "license": "CC BY 4.0 (declared on the authors' Hugging Face dataset card)",
+      "provider": "huggingface",
+      "landing_page": "https://www.med-vqa.com/slake/",
+      "repo_id": "BoKelvin/SLAKE",
+      "revision": "a9083ce6c34ac3ffb17671a605962924d8a8f9e9",
+      "project_role": "pipeline_test_only"
+    },
+    "pmc_vqa": {
+      "version": "version-1 (227k QA / 149k images) + version-2 (non-compound images); HF revision b56ae594f794867893143b337b4118a835794647",
+      "license": "CC BY-SA (version not stated by the authors)",
+      "provider": "huggingface",
+      "landing_page": "https://github.com/xiaoman-zhang/PMC-VQA",
+      "repo_id": "RadGenome/PMC-VQA",
+      "revision": "b56ae594f794867893143b337b4118a835794647",
+      "project_role": "research data"
+    }
+  },
+  "baselines": {
+    "b0_unverified_vlm": {
+      "id": "B0",
+      "name": "Unverified VLM",
+      "definition": "Keep every claim. Selective risk equals the base error rate at every coverage; it is the floor that any filter must beat.\n",
+      "status": "implemented_and_run_in_pilot",
+      "implementation": {
+        "pilot_method_id": "B0_unfiltered",
+        "code": "src/adaptive_inference/policies.py"
+      },
+      "pilot_result_pointer": "docs/pilot/PILOT_RESULTS.md",
+      "budget_calls_per_claim": 1
+    },
+    "b1_confidence_filtering": {
+      "id": "B1",
+      "name": "Confidence filtering",
+      "status": "partially_implemented",
+      "variants": {
+        "token_probability": {
+          "definition": "Log-odds of the abnormal answer vs the normal answer from the first-token logits of one greedy look (z1). Uncalibrated.\n",
+          "status": "implemented_and_run_in_pilot",
+          "note": "Ranks claims exactly as the calibrated variant does, because the Platt map fitted on the calibration half has a positive slope (a = 0.268), so selective risk is identical; only calibration metrics (ECE, Brier) differ.\n"
+        },
+        "verbalized_confidence": {
+          "definition": "The model states a confidence in words or numbers when asked.",
+          "status": "not_implemented",
+          "note": "Needs a prompt protocol and a parser; must not be mixed with token probabilities."
+        },
+        "calibrated_correctness_probability": {
+          "definition": "Platt map P1(z1) fitted on the calibration partition, giving an estimated probability that the claim is supported.\n",
+          "status": "implemented_and_run_in_pilot",
+          "implementation": {
+            "pilot_method_id": "A_calibrated_confidence",
+            "code": [
+              "src/calibration/platt.py",
+              "src/adaptive_inference/policies.py"
+            ]
+          }
+        }
+      },
+      "budget_calls_per_claim": 1,
+      "caveat": "A calibrated probability is calibrated only for the data and model it was fitted on. The pilot fits on VQA-RAD train-split calibration questions.\n"
+    },
+    "b2_discrete_semantic_entropy": {
+      "id": "B2",
+      "name": "Discrete semantic entropy",
+      "definition": "Sample N answers per question, cluster them by meaning, and score the entropy of the cluster frequencies (Farquhar et al., Nature 2024, discrete variant).\n",
+      "budgets_samples_per_question": [
+        2,
+        3,
+        5,
+        10,
+        15
+      ],
+      "sampling": {
+        "temperature": 1.0
+      },
+      "clustering": {
+        "closed_yes_no": "By committed polarity (canonical_yes_no). Non-committal answers form one \"unparsed\" cluster (default) or singletons (sensitivity analysis).\n",
+        "open_ended": "Greedy bidirectional-entailment clustering with an injected judge, which must be a LOCAL model. Exact-match clustering is a test default only and must not be reported as semantic entropy.\n"
+      },
+      "log_base": "e",
+      "status": "implemented_unit_tested_not_run",
+      "implementation": {
+        "code": "src/uncertainty/semantic_entropy.py",
+        "tests": "tests/test_semantic_entropy.py"
+      },
+      "differences_from_published": [
+        "Wienholt et al. clustered with the same hosted GPT-4o / GPT-4.1 model as entailment judge; this project allows local judges only.",
+        "Wienholt et al. filtered questions by entropy thresholds (0.3 and 0.6 = 1/4 and 1/2 of log10(15)); this project compares at matched coverage, so no threshold is transferred.",
+        "Claim-level use: entropy is blind to a claim contradicted by every sample; claim_agreement is a documented variant and must be labelled as such."
+      ],
+      "budget_note": "Budget k costs k sampled generations plus the greedy look that produced the claim. Matched-budget comparisons with the pilot methods (1-3 calls per claim) are possible at k = 2 or 3 only.\n",
+      "reference_implementation": {
+        "url": "https://github.com/TruhnLab/VisionSemanticEntropy",
+        "license": "none found (no LICENSE file on 2026-12-16), so the code is not reused here",
+        "calls_hosted_apis": true
+      }
+    },
+    "b3_independent_visual_verification": {
+      "id": "B3",
+      "name": "Independent visual verification",
+      "definition": "Check each extracted finding against the image with a model independent of the generating VLM (pathology classifier or image-text similarity model).\n",
+      "status": "not_implemented",
+      "candidates_pointer": "configs/models/verifiers_and_extractors.yaml",
+      "rules": [
+        "Similarity or classifier scores are NOT calibrated diagnostic probabilities; calibrate on a development split before treating them as probabilities.",
+        "A verifier that shares the generator's image encoder (e.g. MedSigLIP with MedGemma) is not independent.",
+        "Record each verifier's training data: overlap with evaluation data is contamination (docs/PRETRAINING_CONTAMINATION_REGISTER.md)."
+      ],
+      "blockers": [
+        "Most candidates pin old torch/transformers versions or need trust_remote_code; see the model compatibility report.",
+        "Chest-X-ray verifiers cover chest findings only; the pilot data span several organs."
+      ]
+    },
+    "b4_fixed_evidence_fusion": {
+      "id": "B4",
+      "name": "Fixed evidence fusion",
+      "definition": "Fit one logistic regression on the development (calibration) split that combines evidence signals for every claim: token log-odds, re-look agreement, semantic entropy, verifier scores. Fixed means every claim pays for every signal.\n",
+      "status": "not_implemented",
+      "partial_precursor": "Pilot method B_fixed_second_look (P2(mean(z1, z2))) fuses two looks of the same model with fixed weights. It is a fixed second look, not multi-source evidence fusion.\n",
+      "dependencies": [
+        "B2",
+        "B3"
+      ],
+      "rules": [
+        "Fit only on the development split; the evaluation split is never used for fitting or feature selection.",
+        "Report the fitted coefficients and their bootstrap spread."
+      ]
+    },
+    "b5_published_methods": {
+      "id": "B5",
+      "name": "Published methods",
+      "status": "not_reproduced",
+      "methods": {
+        "ReXTrust": {
+          "citation": "Hardy R, Kim SE, Ro DH, Rajpurkar P. ReXTrust: A Model for Fine-Grained Hallucination Detection in AI-Generated Radiology Reports. Proceedings of The First AAAI Bridge Program on AI for Medicine and Healthcare, PMLR 281:173-182, 2025. arXiv:2412.15264.\n",
+          "url": "https://proceedings.mlr.press/v281/hardy25a.html",
+          "authenticity": "verified (PMLR page)",
+          "access_type": "white-box (trained self-attention module over the VLM's hidden states)",
+          "task": "finding-level hallucination risk in generated radiology reports",
+          "data": "a subset of MIMIC-CXR (credentialed; BLOCKED_PENDING_AUTHORIZATION here)",
+          "code": "no official code linked on the PMLR page or found by search (2026-12-16)",
+          "license": "paper copyright \"The authors and PMLR\"; no code license applicable",
+          "reproducibility": "Not reproducible as published: needs MIMIC-CXR, finding-level hallucination labels, and a white-box report generator; no code.\n"
+        },
+        "CoEV": {
+          "citation": "Zhou N, Zou K, Liu M, He L, Zhu J, Zhang Y, Chen H, Fu H. Hallucination Detection and Correction in Medical VLMs via Counter-Evidence Verification. arXiv:2606.18609 (v1, 17 Jun 2026); arXiv comment \"MICCAI 2026 Accept. Submission Version\".\n",
+          "url": "https://arxiv.org/abs/2606.18609",
+          "repository": "https://github.com/Zhounan1222/CoEV",
+          "authenticity": "verified (arXiv preprint; the camera-ready MICCAI version was not checked)",
+          "access_type": "black-box generation plus re-generation on images with the claimed region masked",
+          "data": "VQA-RAD and MIMIC-VQA (Med-VQA); MIMIC-CXR and IU-Xray (report generation); hallucination labels from the GREEN model",
+          "code": "Not released. The repository holds only a one-line README (1 commit, 15 Jun 2026) and no license; the abstract says \"Code will be released upon acceptance\".\n",
+          "reproducibility": "Not reproducible as published. The region localizer, the persistence check and the continuous detection score are not specified in the paper.\n",
+          "relevance": "Closest published idea to \"more informative looks\" (re-asking on a modified image). Any region-masking or cropping method developed here must be compared against it before any claim of novelty.\n",
+          "paper_inconsistencies_noted": [
+            "abstract ROC-AUC gain 3.9 vs 3.1 points in the text",
+            "InternVL listed as 2B in one table and 8B in others"
+          ]
+        },
+        "Wienholt_DSE": {
+          "citation": "Wienholt P, Caselitz S, Siepmann R, Bruners P, Bressem K, Kuhl C, Kather JN, Nebelung S, Truhn D. Hallucination filtering in radiology vision-language models using discrete semantic entropy. Eur Radiol 2026. doi:10.1007/s00330-026-12384-z; arXiv:2510.09256 (CC BY 4.0).\n",
+          "url": "https://doi.org/10.1007/s00330-026-12384-z",
+          "authenticity": "verified (arXiv abstract page, journal reference \"Eur Radiol (2026)\"; the Springer page needs a login)",
+          "method": "see B2 (15 samples at T=1.0; mutual-entailment clustering by the same GPT model; log10 entropy)",
+          "data": "VQA-Med 2019 test (500 pairs) and RadDataset (206 images)",
+          "code": "https://github.com/TruhnLab/VisionSemanticEntropy (no LICENSE file; calls OpenAI/Azure APIs)",
+          "reproducibility": "Published pipeline uses hosted GPT models, which this project does not use. A local-model adaptation is B2 and must be labelled an adaptation.\n"
+        },
+        "MedVH": {
+          "citation": "Gu Z, Chen J, Liu F, Yin C, Zhang P. MedVH: Toward Systematic Evaluation of Hallucination for Large Vision Language Models in the Medical Context. Advanced Intelligent Systems 2026;8(1):2500255. doi:10.1002/aisy.202500255. Data: PhysioNet v1.0.1, doi:10.13026/0qtp-3d10.\n",
+          "type": "benchmark (data and evaluation protocol), not a detection method",
+          "note": "The master prompt listed the PMLR \"hardy25a\" URL next to MedVH; that URL is the ReXTrust paper. MedVH citations come from configs/datasets/medvh.yaml (PhysioNet and Crossref).\n",
+          "access": "credentialed PhysioNet (BLOCKED_PENDING_AUTHORIZATION here)"
+        }
+      }
+    }
+  },
+  "environment": {
+    "system": {
+      "os": "Windows",
+      "os_release": "11",
+      "os_version": "10.0.26300",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "python_version": "3.12.13",
+      "python_executable": "D:\\MedGuard VLM\\.venv\\Scripts\\python.exe",
+      "cpu_physical_cores": 10,
+      "cpu_logical_cores": 16,
+      "ram_total_gb": 16.79,
+      "ram_available_gb": 3.39,
+      "disks": [
+        {
+          "mount": "C:\\",
+          "fstype": "NTFS",
+          "total_gb": 328.0,
+          "free_gb": 37.0
+        },
+        {
+          "mount": "D:\\",
+          "fstype": "NTFS",
+          "total_gb": 157.3,
+          "free_gb": 22.7
+        },
+        {
+          "mount": "G:\\",
+          "fstype": "NTFS",
+          "total_gb": 536.9,
+          "free_gb": 111.1
+        }
+      ],
+      "repo_drive_free_gb": 22.7,
+      "wsl_installed": false
+    },
+    "gpu": {
+      "nvidia_smi": [
+        {
+          "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+          "driver_version": "610.91",
+          "memory_total_mib": "8151",
+          "compute_capability": "12.0"
+        }
+      ],
+      "nvidia_smi_header": "NVIDIA-SMI 610.91 KMD Version: 610.91 CUDA UMD Version: 13.3",
+      "torch_version": "2.14.1+cu130",
+      "torch_cuda_build": "13.0",
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": "12.0",
+      "total_memory_gb": 8.55,
+      "free_memory_gb_at_check": 7.39,
+      "arch_list": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ],
+      "sm_supported_by_build": true,
+      "bf16_supported": true,
+      "cudnn_version": 92400
+    },
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.27.1",
+      "accelerate": "1.16.0",
+      "huggingface_hub": "2.7.0",
+      "bitsandbytes": "0.51.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "pillow": "13.0.0",
+      "imagehash": "5.0.3",
+      "pydicom": "3.0.2",
+      "pyyaml": "6.0.4",
+      "requests": "2.34.2",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "psutil": "7.2.2"
+    },
+    "captured_at_utc": "2026-12-16T04:05:10+00:00",
+    "lockfile": "requirements-lock.txt"
+  }
+}

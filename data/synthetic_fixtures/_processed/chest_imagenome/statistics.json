@@ -1,0 +1,38 @@
+{
+  "n_samples": 4,
+  "by_task": {
+    "localization": 4
+  },
+  "by_split": {
+    "test": 1,
+    "train": 2,
+    "validation": 1
+  },
+  "by_source_split": {
+    "test": 1,
+    "train": 2,
+    "valid": 1
+  },
+  "by_modality": {
+    "X-ray": 4
+  },
+  "by_region": {
+    "chest": 4
+  },
+  "n_distinct_images": 4,
+  "n_patients": 3,
+  "n_studies": 4,
+  "localization_images": 4,
+  "n_boxes": 5,
+  "images_annotated_empty": 0,
+  "box_labels_top10": {
+    "left lung": 2,
+    "right lung": 1,
+    "cardiac silhouette": 1,
+    "trachea": 1
+  },
+  "fields_always_missing": [
+    "clinical_claims",
+    "reference_report"
+  ]
+}

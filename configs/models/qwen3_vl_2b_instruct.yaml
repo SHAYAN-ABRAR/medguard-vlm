@@ -1,0 +1,45 @@
+name: qwen3_vl_2b_instruct
+display_name: Qwen3-VL-2B-Instruct
+role: general_vlm
+selected_for_pilot: true
+selection_rationale: >
+  Only strong ungated candidate that runs unquantized (bf16, ~4.3 GB weights)
+  within 8 GB VRAM, so token log-probabilities and hidden states are not
+  distorted by quantization; native transformers class (no remote code);
+  Instruct variant emits no reasoning trace.
+hf_repo: Qwen/Qwen3-VL-2B-Instruct
+revision: 89644892e4d85e24eaac8bacfd4f463576704203
+loader: hf_image_text_to_text
+license:
+  name: Apache-2.0
+  verified_from: https://huggingface.co/api/models/Qwen/Qwen3-VL-2B-Instruct
+  verification: direct (HF API license tag, 2026-12-14)
+gated: false
+access_status: AVAILABLE_UNGATED
+params_billion: 2.13
+disk_bytes: 4266648961        # direct (HF API sibling sizes)
+vram_gb_estimate: {bf16: 4.3, int8: 2.5, nf4: 1.6}   # weights only; add 1-2 GB for activations/KV cache
+default_precision: bf16
+quantization_supported: [none, int8, nf4]
+min_transformers: "4.57.0"
+trust_remote_code: false
+input_modalities: [image, video, text]
+intended_tasks: [general VQA, OCR, grounding, agents]
+exposes: {token_logprobs: true, hidden_states: true}
+training_data:
+  disclosed: false
+  medical_datasets_reported: []
+  notes: "Training datasets not disclosed; contamination with VQA-RAD/SLAKE cannot be ruled out (UNVERIFIED)."
+image_input:
+  # The processor defaults are NOT overridden. The wrapper resizes images itself
+  # (GenerationConfig.max_image_side + image_resize "cap"|"exact").
+  # Qwen3-VL: patch 16, merge 2 => one visual token per 32x32 px. Measured
+  # locally (2026-12-16): 448px -> 196 tokens, 512 -> 256, 768 -> 576,
+  # 1024 -> 1024, 1280 -> 1600. Processor default limits: 65,536 to
+  # 16,777,216 pixels (preprocessor_config.json at the pinned revision).
+  patch_size: 16
+  merge_size: 2
+  measured_peak_gpu_memory_mb_bf16: 4150   # 480x503 image, 1 call, max_new_tokens 8
+sources:
+  - https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct
+  - https://github.com/QwenLM/Qwen3-VL

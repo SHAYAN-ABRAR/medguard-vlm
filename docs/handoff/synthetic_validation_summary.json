@@ -1,0 +1,332 @@
+{
+  "generated": "2026-12-16T04:13:26+00:00",
+  "summary": {
+    "synthetic_chest_imagenome": {
+      "schema_validity": "FAIL",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "NOT_APPLICABLE",
+      "corrupted_images": "NOT_APPLICABLE",
+      "exact_duplicate_images_sha256": "NOT_APPLICABLE",
+      "near_duplicate_images_phash": "NOT_APPLICABLE",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "NOT_APPLICABLE",
+      "split_overlap_by_patient_id": "FAIL",
+      "split_overlap_by_study_id": "PASS",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "NOT_APPLICABLE",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_medvh": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "FAIL",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "PASS",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "PASS",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "PASS",
+      "unreferenced_image_files": "WARN",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_mimic_cxr_jpg": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "FAIL",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "PASS",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "PASS",
+      "split_overlap_by_patient_id": "FAIL",
+      "split_overlap_by_study_id": "PASS",
+      "annotation_validity": "PASS",
+      "unreferenced_image_files": "WARN",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_pmc_vqa": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "FAIL",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "PASS",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "PASS",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "PASS",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_rexval": {
+      "schema_validity": "FAIL",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "NOT_APPLICABLE",
+      "corrupted_images": "NOT_APPLICABLE",
+      "exact_duplicate_images_sha256": "NOT_APPLICABLE",
+      "near_duplicate_images_phash": "NOT_APPLICABLE",
+      "split_overlap_by_image": "NOT_APPLICABLE",
+      "split_overlap_by_sha256": "NOT_APPLICABLE",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "PASS",
+      "unreferenced_image_files": "NOT_APPLICABLE",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "PASS"
+    },
+    "synthetic_slake": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "PASS",
+      "corrupted_images": "PASS",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "PASS",
+      "split_overlap_by_image": "WARN",
+      "split_overlap_by_sha256": "WARN",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "PASS",
+      "modality_consistency": "FAIL",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_vindr_cxr": {
+      "schema_validity": "FAIL",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "FAIL",
+      "corrupted_images": "NOT_APPLICABLE",
+      "exact_duplicate_images_sha256": "PASS",
+      "near_duplicate_images_phash": "NOT_APPLICABLE",
+      "split_overlap_by_image": "PASS",
+      "split_overlap_by_sha256": "PASS",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "PASS",
+      "modality_consistency": "PASS",
+      "image_report_consistency": "NOT_APPLICABLE"
+    },
+    "synthetic_vqa_rad": {
+      "schema_validity": "PASS",
+      "duplicate_sample_ids": "PASS",
+      "missing_image_files": "FAIL",
+      "corrupted_images": "FAIL",
+      "exact_duplicate_images_sha256": "WARN",
+      "near_duplicate_images_phash": "WARN",
+      "split_overlap_by_image": "WARN",
+      "split_overlap_by_sha256": "WARN",
+      "patient_level_separation": "LIMITATION",
+      "split_overlap_by_study_id": "NOT_APPLICABLE",
+      "split_overlap_by_case_group": "WARN",
+      "annotation_validity": "WARN",
+      "unreferenced_image_files": "WARN",
+      "modality_consistency": "WARN",
+      "image_report_consistency": "NOT_APPLICABLE"
+    }
+  },
+  "cross_dataset": [
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_medvh",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_mimic_cxr_jpg",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_pmc_vqa",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_rexval",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_chest_imagenome|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_mimic_cxr_jpg",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_pmc_vqa",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_rexval",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_medvh|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_mimic_cxr_jpg|synthetic_pmc_vqa",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_mimic_cxr_jpg|synthetic_rexval",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_mimic_cxr_jpg|synthetic_slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_mimic_cxr_jpg|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_mimic_cxr_jpg|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_pmc_vqa|synthetic_rexval",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_pmc_vqa|synthetic_slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_pmc_vqa|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_pmc_vqa|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_rexval|synthetic_slake",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_rexval|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_rexval|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_slake|synthetic_vindr_cxr",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_slake|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    },
+    {
+      "check": "cross_dataset_overlap:synthetic_vindr_cxr|synthetic_vqa_rad",
+      "status": "PASS",
+      "count": 0,
+      "detail": "0 identical images (SHA-256); 0 pHash pairs <= 4 bits",
+      "examples": ""
+    }
+  ]
+}

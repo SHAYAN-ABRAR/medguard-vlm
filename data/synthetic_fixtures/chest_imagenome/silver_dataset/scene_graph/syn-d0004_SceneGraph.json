@@ -1,0 +1,29 @@
+{
+ "image_id": "syn-d0004",
+ "patient_id": 99000002,
+ "study_id": 99100003,
+ "viewpoint": "PA",
+ "objects": [
+  {
+   "object_id": "cardiac silhouette",
+   "bbox_name": "cardiac silhouette",
+   "name": "cardiac silhouette",
+   "synsets": [],
+   "original_x1": 40,
+   "original_y1": 30,
+   "original_x2": 20,
+   "original_y2": 55
+  }
+ ],
+ "attributes": [
+  {
+   "bbox_name": "cardiac silhouette",
+   "attributes": [
+    [
+     "SYNTHETIC|placeholder"
+    ]
+   ]
+  }
+ ],
+ "relationships": []
+}

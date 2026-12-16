@@ -1,0 +1,82 @@
+# Candidate models evaluated but NOT selected for the first pilot.
+# Facts from the 2026-12-14 research review of model cards/papers
+# (verification: agent_primary_source unless noted). Re-verify before use.
+candidates:
+  - name: medgemma_4b_it
+    display_name: MedGemma 4B-it (v1)
+    role: medical_vlm
+    hf_repo: google/medgemma-4b-it
+    revision: 290cda5eeccbee130f987c4ad74a59ae6f196408
+    license: HAI-DEF terms of use
+    gated: auto                      # direct (HF API)
+    access_status: BLOCKED_PENDING_AUTHORIZATION
+    disk_gb: 8.6
+    fits_8gb: "int8 / NF4"
+    notes: "Comparator for SLAKE-style questions (v1.5 is less optimized for SLAKE format)."
+    training_data: [MIMIC-CXR, Chest ImaGenome, SLAKE, VQA-RAD, PMC-OA]
+  - name: qwen3_vl_4b_instruct
+    display_name: Qwen3-VL-4B-Instruct
+    role: general_vlm
+    hf_repo: Qwen/Qwen3-VL-4B-Instruct
+    license: Apache-2.0
+    gated: false
+    access_status: AVAILABLE_UNGATED
+    disk_gb: 8.88
+    fits_8gb: "int8 (~4.8 GB) / NF4 (~2.8 GB)"
+    notes: "Step-up general model if 2B is too weak; quantization alters log-probs."
+  - name: qwen2_5_vl_3b_instruct
+    display_name: Qwen2.5-VL-3B-Instruct
+    role: general_vlm
+    hf_repo: Qwen/Qwen2.5-VL-3B-Instruct
+    license: Qwen Research License (non-commercial)
+    gated: false
+    access_status: NOT_SELECTED
+    disk_gb: 7.51
+    notes: "Rejected: research-only license and no bf16 headroom on 8 GB."
+  - name: chexone
+    display_name: CheXOne (Stanford AIMI)
+    role: medical_vlm
+    hf_repo: StanfordAIMI/CheXOne
+    license: CC BY-NC 4.0
+    gated: false
+    access_status: AVAILABLE_UNGATED
+    disk_gb: 8.13
+    fits_8gb: "int8 / NF4 (Qwen2.5-VL-3B architecture, native class)"
+    training_data: [MIMIC-CXR, CheXpert Plus, VQA-RAD, SLAKE, PMC-VQA, ReXVQA, ROCO]
+    notes: "Ungated chest-X-ray model on modern transformers; non-commercial; heavily contaminated w.r.t. VQA-RAD/SLAKE/PMC-VQA. Requires researcher decision."
+  - name: chexagent_2_3b
+    display_name: CheXagent-2-3b
+    role: medical_vlm
+    hf_repo: StanfordAIMI/CheXagent-2-3b
+    license: "Ambiguous: HF tag MIT vs GitHub CC BY-NC-ND 4.0 (research only)"
+    gated: false
+    access_status: NOT_SELECTED
+    disk_gb: 12.56
+    notes: "trust_remote_code; card pins python 3.10 / torch 2.7.1 / transformers 4.40 -> separate venv; trained on VQA-RAD, SLAKE, PMC-VQA, ReXVal, VinDr-CXR, MIMIC-CXR and more."
+  - name: llava_med_v1_5_mistral_7b
+    display_name: LLaVA-Med v1.5 (Mistral-7B)
+    role: medical_vlm
+    hf_repo: microsoft/llava-med-v1.5-mistral-7b
+    license: "Research use only (Microsoft Research license for code; data CC BY-NC 4.0); HF tag Apache-2.0"
+    gated: false
+    access_status: NOT_SELECTED
+    disk_gb: 15.13
+    notes: "Custom llava_mistral class; repo pins transformers 4.36.2, scikit-learn 1.2.2, sentencepiece 0.1.99, bitsandbytes 0.41 (no py3.12/Windows wheels); NF4 only on 8 GB."
+  - name: radvlm
+    display_name: RadVLM
+    role: medical_vlm
+    hf_repo: null
+    license: PhysioNet Credentialed Health Data License 1.5.0 (weights on PhysioNet)
+    gated: credentialed
+    access_status: BLOCKED_PENDING_AUTHORIZATION
+    disk_gb: 16.06
+    notes: "LLaVA-OneVision-7B based; trained on MIMIC-CXR, CheXpert, VinDr-CXR, Chest ImaGenome, MS-CXR, PadChest-GR."
+  - name: medgemma_2_e4b_it
+    display_name: MedGemma 2 E4B-it
+    role: medical_vlm
+    hf_repo: google/medgemma-2-E4B-it
+    license: HAI-DEF terms of use
+    gated: auto
+    access_status: NOT_SELECTED
+    disk_gb: 15.99
+    notes: "Released 2026-12-03; ~8B incl. per-layer embeddings - likely exceeds 8 GB even at NF4 (UNVERIFIED)."

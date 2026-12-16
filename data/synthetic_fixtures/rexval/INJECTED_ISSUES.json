@@ -1,0 +1,39 @@
+{
+ "dataset": "rexval",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 11,
+ "injected": [
+  "study 1 'radgraph' candidate is blank (no sample)",
+  "study 1 's_emb' has no ratings (sample lacks error_annotations)",
+  "a rating row refers to study_number 7, which does not exist"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "missing error_annotations"
+  },
+  "image_report_consistency": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "patient_level_separation": {
+   "status": "LIMITATION",
+   "count": null,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": ""
+  },
+  "corrupted_images": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": ""
+  }
+ }
+}

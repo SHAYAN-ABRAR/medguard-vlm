@@ -1,0 +1,66 @@
+name: vindr_cxr
+display_name: VinDr-CXR v1.0.0
+group: B
+access_category: credentialed
+config_status: blocked_pending_authorization
+version: "1.0.0 (PhysioNet, published 2021-06-22; DOI 10.13026/3akn-b287)"
+tasks: [localization, classification]
+description: >
+  18,000 adult chest radiographs (DICOM) with radiologist bounding boxes for 22
+  local findings and 6 global labels; train read by 3 radiologists each, test
+  by consensus of 5.
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0 (+ DUA)
+  url: https://physionet.org/about/licenses/physionet-credentialed-health-data-license-150/
+  verified_from: https://physionet.org/content/vindr-cxr/1.0.0/
+  verified_on: "2026-12-14"
+  verification: agent_primary_source
+  conditions: "See medvh.yaml."
+access_requirements:
+  credentialed_user: true
+  training: CITI "Data or Specimens Only Research"
+  signed_dua: true
+source:
+  provider: physionet
+  landing_page: https://physionet.org/content/vindr-cxr/1.0.0/
+  slug: vindr-cxr
+  version: "1.0.0"
+  expected_total_bytes: 205970857003
+  layout: >
+    train/ (15,000 .dicom), test/ (3,000 .dicom), annotations/
+    annotations_train.csv (image_id, rad_id, class_name, x_min, y_min, x_max, y_max),
+    image_labels_train.csv (image_id, rad_ID, label columns), annotations_test.csv
+    and image_labels_test.csv (same without reader ID). Folder capitalization
+    differs between sources (Train/ vs train/); the adapter is case-tolerant.
+citations:
+  - text: >
+      Nguyen HQ, Pham HH, tuan linh l, Dao M, khanh l. VinDr-CXR: An open dataset of
+      chest X-rays with radiologist annotations (version 1.0.0). PhysioNet (2021).
+    doi: 10.13026/3akn-b287
+    verification: >
+      agent_primary_source; author names reproduced exactly as garbled on the
+      PhysioNet page - take the corrected list from the Sci Data article before citing.
+  - text: >
+      Nguyen HQ, Lam K, Le LT, et al. VinDr-CXR: An open dataset of chest X-rays with
+      radiologist's annotations. Scientific Data 9:429 (2022). [first authors as
+      listed by the research review; verify the full author list via the DOI]
+    doi: 10.1038/s41597-022-01498-w
+    verification: agent_primary_source (Crossref)
+size:
+  download_bytes: 205970857003
+  verified: true
+splits:
+  official: true
+  description: "train 15,000 (3 readers each) / test 3,000 (5-reader consensus); no validation split."
+identifiers:
+  patient_id: false
+  study_id: false
+  image_id: true
+  notes: "Patient IDs were removed by the providers; patient-level separation cannot be verified."
+modality_metadata:
+  per_sample_modality: true
+  chest_xray_identification: "All images are adult chest radiographs."
+depends_on: []
+notes:
+  - "206 GB of DICOM exceeds practical local storage; plan a subset (e.g. test split annotations + selected images)."
+  - "Contamination risk: RadVLM, CheXagent and several verifiers report VinDr-CXR in training."

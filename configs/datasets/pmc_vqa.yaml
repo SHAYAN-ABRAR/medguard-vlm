@@ -1,0 +1,64 @@
+name: pmc_vqa
+display_name: PMC-VQA
+group: A
+access_category: public_open
+config_status: verified_open
+version: "version-1 (227k QA / 149k images) + version-2 (non-compound images); HF revision b56ae594f794867893143b337b4118a835794647"
+tasks: [vqa]
+description: >
+  Large multiple-choice medical VQA dataset generated from PubMed Central
+  Open Access figures and captions. Mixed modalities, mostly radiology.
+license:
+  name: CC BY-SA (version not stated by the authors)
+  url: https://github.com/xiaoman-zhang/PMC-VQA
+  verified_from: https://huggingface.co/datasets/RadGenome/PMC-VQA (README)
+  verified_on: "2026-12-14"
+  verification: agent_primary_source; HF metadata has no license tag (direct check)
+  conditions: >
+    Attribution + ShareAlike. Source figures come from the PMC Open Access
+    commercial-use subset (CC0 / CC BY). The GitHub code is MIT (code only).
+source:
+  provider: huggingface
+  landing_page: https://github.com/xiaoman-zhang/PMC-VQA
+  probe_url: https://huggingface.co/api/datasets/RadGenome/PMC-VQA
+  repo_id: RadGenome/PMC-VQA      # xmcmic/PMC-VQA redirects here (first author's org)
+  repo_type: dataset
+  revision: b56ae594f794867893143b337b4118a835794647
+  # Default profile = question tables only (~49 MB). Images (~21.2 GB) need
+  # researcher approval: --profile full --approve-large-download
+  allow_patterns: ["train.csv", "test.csv", "test_clean.csv"]
+  profiles:
+    metadata: ["train.csv", "test.csv", "test_clean.csv"]
+    full: ["train.csv", "test.csv", "test_clean.csv", "train_2.csv", "test_2.csv", "images.zip", "images_2.zip"]
+  extract_patterns: ["images.zip", "images_2.zip"]
+  checksums: "Git-LFS SHA-256 for large files; test_clean.csv only git SHA-1"
+citations:
+  - text: >
+      Zhang X, Wu C, Zhao Z, Lin W, Zhang Y, Wang Y, Xie W. PMC-VQA: Visual
+      Instruction Tuning for Medical Visual Question Answering. arXiv:2305.10415 (2023).
+    arxiv: "2305.10415"
+    verification: agent_primary_source (citation requested in the GitHub README); journal venue unverified
+size:
+  download_bytes_metadata_profile: 49211254
+  download_bytes_full: 21765744805
+  verified: true
+splits:
+  official: true
+  description: >
+    226,946 questions / 149,075 images. Random 50,000-pair test set with no
+    image shared with train; 2,000 manually checked questions in test_clean.csv;
+    no validation split.
+identifiers:
+  patient_id: false
+  study_id: false
+  image_id: true      # Figure_path encodes PMC article + figure
+modality_metadata:
+  per_sample_modality: false
+  per_sample_region: false
+  chest_xray_identification: >
+    Not possible from metadata. Any CXR subset would require an image-based
+    modality classifier or manual review and must be labelled as such.
+depends_on: []
+notes:
+  - "Full image download (~21.2 GB) requires researcher approval and disk planning."
+  - "Contamination risk: CheXagent and CheXOne report PMC-VQA in training data; PMC-OA overlap plausible for MedGemma."

@@ -1,0 +1,5 @@
+Figure_path,Question,Answer,Choice A,Choice B,Choice C,Choice D,Answer_label
+SYN0000001_F1.jpg,What imaging modality is shown? (synthetic),CT,A:MRI,B:CT,C:X-ray,D:Ultrasound,B
+SYN0000002_F1.jpg,What imaging modality is shown? (synthetic),CT,A:MRI,B:CT,C:X-ray,D:Ultrasound,B
+SYN0000002_F2.jpg,What imaging modality is shown? (synthetic),CT,A:MRI,B:CT,C:X-ray,D:Ultrasound,E
+SYN0000003_F1.jpg,What imaging modality is shown? (synthetic),CT,A:MRI,B:CT,C:X-ray,D:Ultrasound,B

@@ -1,0 +1,74 @@
+name: mimic_cxr_jpg
+display_name: MIMIC-CXR-JPG v2.1.0
+group: B
+access_category: credentialed
+config_status: blocked_pending_authorization
+version: "2.1.0 (PhysioNet, published 2024-03-12; DOI 10.13026/jsn5-t979)"
+tasks: [classification, report_generation]
+description: >
+  377,110 chest radiograph JPGs with structured labels derived from 227,827
+  free-text reports (reports themselves are in MIMIC-CXR, a separate project).
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0 (+ DUA 1.5.0)
+  url: https://physionet.org/about/licenses/physionet-credentialed-health-data-license-150/
+  verified_from: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+  verified_on: "2026-12-14"
+  verification: agent_primary_source; anonymous file access returns HTTP 403 (direct check)
+  conditions: >
+    See medvh.yaml; additionally, credentialed data must never be sent to
+    hosted LLM/VLM APIs or chat assistants.
+access_requirements:
+  credentialed_user: true
+  training: CITI "Data or Specimens Only Research"
+  signed_dua: true
+source:
+  provider: physionet
+  landing_page: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+  slug: mimic-cxr-jpg
+  version: "2.1.0"
+  expected_total_bytes: 612352535731
+  layout: >
+    files/p10..p19/p<subject_id>/s<study_id>/<dicom_id>.jpg plus
+    mimic-cxr-2.0.0-metadata.csv.gz (dicom_id, PerformedProcedureStepDescription,
+    ViewPosition, Rows, Columns, StudyDate, StudyTime, ProcedureCodeSequence_CodeMeaning,
+    ViewCodeSequence_CodeMeaning, PatientOrientationCodeSequence_CodeMeaning;
+    whether subject_id/study_id are also present is unverified),
+    mimic-cxr-2.0.0-split.csv.gz (dicom_id, study_id, subject_id, split),
+    mimic-cxr-2.0.0-chexpert.csv.gz and -negbio.csv.gz (subject_id, study_id
+    + 14 labels with values 1.0/0.0/-1.0/blank), mimic-cxr-2.1.0-test-set-labeled.csv.
+  subset_strategy: >
+    The full release (612 GB) exceeds all free space on this machine (~172 GB
+    across C:, D:, G:). Plan: download metadata CSVs first, then only the
+    images of selected studies (e.g. a patient-level sample of the official
+    validate split) via wget -i <file list>.
+citations:
+  - text: >
+      Johnson A, Lungren M, Peng Y, Lu Z, Mark R, Berkowitz S, Horng S.
+      MIMIC-CXR-JPG - chest radiographs with structured labels (version 2.1.0).
+      PhysioNet (2024).
+    doi: 10.13026/jsn5-t979
+    verification: agent_primary_source
+  - text: >
+      "MIMIC-CXR-JPG, a large publicly available database of labeled chest
+      radiographs." arXiv:1901.07042 (2019). [Author list intentionally omitted:
+      the PhysioNet page and arXiv list different authors/titles - copy the
+      author list from arXiv before citing.]
+    arxiv: "1901.07042"
+    verification: UNVERIFIED author list (title per research review of arXiv)
+size:
+  download_bytes: 612352535731
+  verified: true
+splits:
+  official: true
+  description: "train / validate / test in mimic-cxr-2.0.0-split.csv.gz (patient-level per release documentation; verify locally)."
+identifiers:
+  patient_id: true     # subject_id
+  study_id: true
+  image_id: true       # dicom_id
+modality_metadata:
+  per_sample_modality: true    # all chest radiographs; ViewPosition distinguishes PA/AP/LATERAL
+  chest_xray_identification: "All images are chest radiographs; filter frontal views via ViewPosition."
+depends_on: [mimic_cxr_reports]
+notes:
+  - "Report text lives in MIMIC-CXR (separate credentialed project, v2.1.0); needed for report-generation tasks."
+  - "Status BLOCKED_PENDING_AUTHORIZATION until the researcher confirms credentialed access."

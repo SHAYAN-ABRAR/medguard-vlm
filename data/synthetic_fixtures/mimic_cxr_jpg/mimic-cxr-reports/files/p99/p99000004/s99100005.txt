@@ -1,0 +1,3 @@
+SYNTHETIC FIXTURE REPORT for study 99100005. Not a real patient.
+FINDINGS: placeholder text.
+IMPRESSION: placeholder text.

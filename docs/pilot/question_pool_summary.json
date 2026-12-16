@@ -1,0 +1,75 @@
+{
+  "experiment_config": "configs/experiments/pilot_fp_abnormality_claims.yaml",
+  "experiment_config_sha256": "3de5330e16536c4fc3158a3195e1ab591f8fefae7b0b78f95a0d74ef28320531",
+  "vqa_rad": {
+    "dataset": "vqa_rad",
+    "official_split_used": "train",
+    "rules_version": "2026-12-16.2",
+    "n_train_questions": 1797,
+    "n_closed_yes_no": 943,
+    "polarity_counts": {
+      "yes_is_abnormal": 487,
+      "no_is_abnormal": 76,
+      "excluded": 340,
+      "unclassified": 40
+    },
+    "rule_counts": {
+      "yes_is_abnormal/finding_lexicon": 487,
+      "no_is_abnormal/normality": 73,
+      "excluded/modality_or_view": 27,
+      "excluded/identity_question": 30,
+      "excluded/general_knowledge": 36,
+      "excluded/technique": 78,
+      "unclassified/no_rule": 40,
+      "excluded/presupposed_attribute": 95,
+      "excluded/visibility": 55,
+      "excluded/normal_anatomy_or_trauma_history": 5,
+      "excluded/negation_without_finding": 1,
+      "no_is_abnormal/explicit_negation_of_finding": 3,
+      "excluded/visibility_with_normality": 3,
+      "excluded/device_or_surgery": 9,
+      "excluded/normal_structure_presence": 1
+    },
+    "n_usable": 563,
+    "partitions": {
+      "calibration": {
+        "n_questions": 262,
+        "n_case_groups": 112,
+        "by_organ": {
+          "CHEST": 124,
+          "HEAD": 59,
+          "ABD": 79
+        },
+        "by_polarity": {
+          "no_is_abnormal": 30,
+          "yes_is_abnormal": 232
+        },
+        "reference_abnormal": 102
+      },
+      "pilot_eval": {
+        "n_questions": 301,
+        "n_case_groups": 116,
+        "by_organ": {
+          "HEAD": 81,
+          "CHEST": 143,
+          "ABD": 77
+        },
+        "by_polarity": {
+          "yes_is_abnormal": 255,
+          "no_is_abnormal": 46
+        },
+        "reference_abnormal": 122
+      }
+    },
+    "case_groups_straddling_partitions": 0,
+    "pool_sha256": "95ec56c5ad42ccbeaf4cca402b8a4d7a2d46f6dd9fde8120fc71e22f04b1a80a"
+  },
+  "slake_pipeline_test": {
+    "dataset": "slake",
+    "role": "pipeline_test_only",
+    "n_candidates": 281,
+    "n_items": 24,
+    "note": "partition assignment alternates by sorted id; image grouping NOT enforced (plumbing test)",
+    "pool_sha256": "fc148f33f00ea1d608553ce80130b7cdd6d514cf790a22812a71f7ab0896fb7f"
+  }
+}

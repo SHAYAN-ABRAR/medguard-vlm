@@ -1,0 +1,15 @@
+# B3 - independent visual verification of each claim by a separate image model.
+id: B3
+name: Independent visual verification
+definition: >
+  Check each extracted finding against the image with a model independent of the
+  generating VLM (pathology classifier or image-text similarity model).
+status: not_implemented
+candidates_pointer: configs/models/verifiers_and_extractors.yaml
+rules:
+  - "Similarity or classifier scores are NOT calibrated diagnostic probabilities; calibrate on a development split before treating them as probabilities."
+  - "A verifier that shares the generator's image encoder (e.g. MedSigLIP with MedGemma) is not independent."
+  - "Record each verifier's training data: overlap with evaluation data is contamination (docs/PRETRAINING_CONTAMINATION_REGISTER.md)."
+blockers:
+  - "Most candidates pin old torch/transformers versions or need trust_remote_code; see the model compatibility report."
+  - "Chest-X-ray verifiers cover chest findings only; the pilot data span several organs."

@@ -1,0 +1,26 @@
+{
+  "n_samples": 11,
+  "by_task": {
+    "report_evaluation": 11
+  },
+  "by_split": {
+    "unassigned": 11
+  },
+  "by_source_split": {
+    "<missing>": 11
+  },
+  "by_modality": {
+    "X-ray": 11
+  },
+  "by_region": {
+    "chest": 11
+  },
+  "n_distinct_images": 0,
+  "n_patients": null,
+  "n_studies": 3,
+  "fields_always_missing": [
+    "bounding_boxes",
+    "clinical_claims",
+    "patient_id"
+  ]
+}

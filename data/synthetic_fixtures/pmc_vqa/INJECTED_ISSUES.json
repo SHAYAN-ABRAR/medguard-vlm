@@ -1,0 +1,43 @@
+{
+ "dataset": "pmc_vqa",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 7,
+ "injected": [
+  "train row 3 has Answer_label 'E' (not A-D)",
+  "SYN0000009_F2.jpg referenced but absent"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "SYN0000009_F2.jpg"
+  },
+  "split_overlap_by_image": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "patient_level_separation": {
+   "status": "LIMITATION",
+   "count": null,
+   "why": ""
+  },
+  "annotation_validity": {
+   "status": "WARN",
+   "count": 1,
+   "why": "malformed answer label"
+  },
+  "unreferenced_image_files": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/raw/restricted/**)",
+      "Read(./data/processed/restricted/**)",
+      "Read(./docs/local_only/**)",
+      "Read(./results/restricted/**)",
+      "Read(./.env)",
+      "Read(//**/data/raw/restricted/**)",
+      "Read(//**/data/processed/restricted/**)",
+      "Read(//**/docs/local_only/**)",
+      "Read(//**/results/restricted/**)",
+      "Read(~/.netrc)",
+      "Read(~/_netrc)",
+      "Read(~/.cache/huggingface/token)",
+      "Read(~/.cache/huggingface/stored_tokens)",
+      "Read(//**/physionet/credentials.json)",
+      "Edit(./data/raw/restricted/**)",
+      "Edit(./data/processed/restricted/**)",
+      "Edit(./.env)"
+    ]
+  },
+  "env": {
+    "MEDGUARD_AUTHORIZED_RESTRICTED_ENV": "0",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
+  }
+}

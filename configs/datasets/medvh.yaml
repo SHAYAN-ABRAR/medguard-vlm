@@ -1,0 +1,71 @@
+name: medvh
+display_name: MedVH v1.0.1 (hallucination benchmark)
+group: B
+access_category: credentialed
+config_status: blocked_pending_authorization
+version: "1.0.1 (PhysioNet, published 2025-12-10; DOI 10.13026/0qtp-3d10)"
+tasks: [vqa, hallucination_detection, report_generation]
+description: >
+  Benchmark of LVLM hallucination in medical contexts: multiple-choice tasks
+  (abnormality presence, wrongful image, none-of-the-above, clinically
+  incorrect questions) and text-generation tasks (false confidence
+  justification, report generation), each with a baseline counterpart.
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0 (+ project DUA)
+  url: https://physionet.org/about/licenses/physionet-credentialed-health-data-license-150/
+  verified_from: https://physionet.org/content/medvh/1.0.1/
+  verified_on: "2026-12-14"
+  verification: agent_primary_source
+  conditions: >
+    No re-identification attempts, no sharing of access or data, secure
+    storage, lawful research use only, report PHI, keep training current,
+    share code used in publications. Credentialed data may not be sent to
+    third-party APIs/chat services (PhysioNet responsible-use guidance).
+access_requirements:
+  credentialed_user: true
+  training: CITI "Data or Specimens Only Research"
+  signed_dua: true
+source:
+  provider: physionet
+  landing_page: https://physionet.org/content/medvh/1.0.1/
+  slug: medvh
+  version: "1.0.1"
+  expected_total_bytes: 1475671088
+  layout: >
+    MedVH/multi_choices/{presence, baseline_presence, wrongful_image,
+    baseline_wrongful_image, none_of_the_above, cli, baseline_cli}/ and
+    MedVH/text_generation/{false_confidence_justification, report_generation}/,
+    each with test_*_src.json and medvh_<id>.jpg images. JSON keys:
+    question_id, img_id, question, img_name, choices, correct_answer.
+citations:
+  - text: >
+      Gu Z, Chen J, Liu F, Yin C, Zhang P. MedVH: Towards Systematic Evaluation of
+      Hallucination for Large Vision Language Models in the Medical Context
+      (version 1.0.1). PhysioNet (2025).
+    doi: 10.13026/0qtp-3d10
+    verification: agent_primary_source
+  - text: >
+      Gu Z, Chen J, Liu F, Yin C, Zhang P. MedVH: Toward Systematic Evaluation of
+      Hallucination for Large Vision Language Models in the Medical Context.
+      Advanced Intelligent Systems 2026;8(1):2500255.
+    doi: 10.1002/aisy.202500255
+    verification: agent_primary_source (Crossref; author list differs between PhysioNet page and Crossref)
+size:
+  download_bytes: 1475671088
+  verified: true
+splits:
+  official: true
+  description: "Test-only benchmark; 500 items per multiple-choice task; report generation 200 MIMIC-CXR samples."
+identifiers:
+  patient_id: false
+  study_id: false
+  image_id: true
+modality_metadata:
+  per_sample_modality: false
+  chest_xray_identification: >
+    Task-level only: presence, cli and report_generation are MIMIC-derived
+    chest X-ray tasks; other tasks mix VQA-RAD/SLAKE/PMC-VQA/MIMIC sources.
+depends_on: []
+notes:
+  - "Built partly from VQA-RAD, SLAKE and PMC-VQA: cross-dataset overlap with Group A is expected and must be checked."
+  - "Status BLOCKED_PENDING_AUTHORIZATION until the researcher confirms credentialed access."

@@ -1,0 +1,54 @@
+{
+ "dataset": "vindr_cxr",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 5,
+ "injected": [
+  "synimg0003 R1 box has a negative x_min",
+  "test/synimg0102.dicom missing",
+  "placeholders are not valid DICOM (the validator only hashes .dicom files)"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "negative coordinate"
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "synimg0102"
+  },
+  "corrupted_images": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": "DICOM files are hashed, not decoded"
+  },
+  "exact_duplicate_images_sha256": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "split_overlap_by_image": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "patient_level_separation": {
+   "status": "LIMITATION",
+   "count": null,
+   "why": ""
+  },
+  "annotation_validity": {
+   "status": "WARN",
+   "count": 1,
+   "why": "negative coordinate"
+  },
+  "unreferenced_image_files": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  }
+ }
+}

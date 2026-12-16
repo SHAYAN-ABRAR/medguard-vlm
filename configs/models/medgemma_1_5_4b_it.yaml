@@ -1,0 +1,42 @@
+name: medgemma_1_5_4b_it
+display_name: MedGemma 1.5 4B-it
+role: medical_vlm
+selected_for_pilot: true
+selection_rationale: >
+  Recommended medical VLM: native transformers support (>= 4.50), the most
+  complete training-data documentation of the candidates (needed for the
+  contamination register), fits 8 GB in int8 (~5 GB) or NF4 (~3.2 GB).
+hf_repo: google/medgemma-1.5-4b-it
+revision: 91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b
+loader: hf_image_text_to_text
+license:
+  name: Health AI Developer Foundations (HAI-DEF) terms of use
+  url: https://developers.google.com/health-ai-developer-foundations/terms
+  verification: agent_primary_source + direct (HF API gated=auto, 2026-12-14)
+gated: auto
+access_status: BLOCKED_PENDING_AUTHORIZATION
+authorization_steps: >
+  The researcher must (1) log in to huggingface.co, (2) open the model page and
+  acknowledge the HAI-DEF terms (approval is automatic), (3) run `hf auth login`
+  locally in their own terminal. Never paste the token into a chat assistant.
+params_billion: 4.30
+disk_bytes: 8600000000        # ~8.60 GB bf16 (agent_primary_source)
+vram_gb_estimate: {bf16: 8.6, int8: 5.0, nf4: 3.2}
+default_precision: int8
+quantization_supported: [int8, nf4]
+min_transformers: "4.50.0"
+trust_remote_code: false
+input_modalities: [image, text]
+intended_tasks: [medical VQA, report generation, CXR classification, longitudinal CXR, anatomical boxes]
+exposes: {token_logprobs: true, hidden_states: true}
+training_data:
+  disclosed: true
+  medical_datasets_reported: [MIMIC-CXR, Chest ImaGenome, SLAKE, "VQA-RAD (RL, 1,391 examples)", PMC-OA, CXR-IND1, ChestX-ray14 (listed; use unverified), CheXpert (listed; used for OOD eval)]
+  notes: >
+    MedGemma technical report evaluated VQA-RAD on Google's own re-split to
+    avoid train/test image contamination. Any VQA-RAD/SLAKE result for this
+    model is contamination-affected.
+sources:
+  - https://huggingface.co/google/medgemma-1.5-4b-it
+  - https://arxiv.org/html/2507.05201
+  - https://arxiv.org/html/2604.05081

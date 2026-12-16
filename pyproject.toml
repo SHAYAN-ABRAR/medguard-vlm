@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medguard-vlm"
+version = "0.1.0"
+description = "Research prototype for budget-adaptive, evidence-grounded hallucination detection with calibrated selective prediction in medical vision-language models. Not a clinical tool."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Shayan Abrar (principal researcher)" }]
+# NOTE: no software license has been chosen yet; this is a decision for the
+# principal researcher (see docs/handoff/RESEARCH_HANDOFF.md). Dataset and
+# model licenses are tracked separately in configs/datasets and configs/models.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "pyyaml>=6.0",
+    "pillow>=10.3",
+    "imagehash>=4.3",
+    "requests>=2.31",
+    "tqdm>=4.66",
+    "psutil>=5.9",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# PyTorch itself must be installed from the official PyTorch index that matches
+# the local GPU (see README.md); it is intentionally not pinned here.
+models = [
+    "transformers>=4.57",
+    "accelerate>=1.0",
+    "huggingface_hub>=0.34",
+    "safetensors>=0.4",
+    "bitsandbytes>=0.45",
+]
+restricted = ["pydicom>=2.4"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*", "baselines", "baselines.*", "evaluation", "evaluation.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -m 'not gpu and not network'"
+markers = [
+    "gpu: requires a CUDA GPU and downloaded model weights",
+    "network: requires internet access",
+    "slow: long-running test",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

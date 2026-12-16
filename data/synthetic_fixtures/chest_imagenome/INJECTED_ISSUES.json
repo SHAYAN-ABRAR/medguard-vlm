@@ -1,0 +1,45 @@
+{
+ "dataset": "chest_imagenome",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 4,
+ "injected": [
+  "syn-d0003 'right lung' lacks original_x2 (adapter counts a schema mismatch and drops the box)",
+  "syn-d0004 box has x1 > x2",
+  "patient 99000002 appears in train (syn-d0003) and test (syn-d0004)",
+  "syn-d0003 is listed in images_to_avoid.csv"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "non-positive width"
+  },
+  "split_overlap_by_patient_id": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "patient 99000002"
+  },
+  "missing_image_files": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": "pixels live in MIMIC-CXR-JPG"
+  },
+  "corrupted_images": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": "no local images"
+  },
+  "exact_duplicate_images_sha256": {
+   "status": "NOT_APPLICABLE",
+   "count": null,
+   "why": "no local images"
+  },
+  "annotation_validity": {
+   "status": "WARN",
+   "count": 1,
+   "why": "non-positive width"
+  }
+ }
+}
