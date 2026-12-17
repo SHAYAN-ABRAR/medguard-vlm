@@ -4,7 +4,7 @@ Every failure, deviation and methodological problem found in Sprint 3, including
 
 | # | What happened | Impact | Resolution | Status |
 |---|---|---|---|---|
-| 1 | **Security audit: the GitHub repository is public**, though it was created private | Pilot code, docs, aggregate results and the pilot tag have been publicly readable since 2026-12-16. No secrets or restricted data in them | Push withheld; visibility not changed by Claude Code. RESEARCH_HANDOFF_V2.md corrected | **Open: researcher decision** |
+| 1 | **Security audit: the GitHub repository is public**, though it was created private | Pilot code, docs, aggregate results and the pilot tag have been publicly readable since 2026-12-16. No secrets or restricted data in them | Push withheld until the researcher decided; visibility not changed by Claude Code. RESEARCH_HANDOFF_V2.md corrected | **Resolved 2026-12-18:** the researcher chose to push with the repository public |
 | 2 | Qwen3-VL-4B download failed at 12 MB with a CDN request error ("CAS Client Error … error sending request") | Delay only | Retried with up to 3 attempts; completed files are skipped on resume | Fixed (see experiment log) |
 | 3 | The PhysioNet metadata agent stopped: its API connection failed (DNS lookup error, the same network outage) | Delay only | Resumed after the network recovered | See DATASET_READINESS_REPORT.md §5 |
 | 4 | `uv pip freeze` overwrote the three-line header of `requirements-lock.txt` | Provenance comment lost | Header restored with the new date | Fixed |

@@ -30,3 +30,7 @@
 2. confirm that public visibility is intended, for example so that ChatGPT can read it, then push.
 
 The two Sprint 2 commits and the Sprint 3 commits wait until then. Making it private is reversible. Forks of a public repository would stay public, but there are none.
+
+## Resolution (2026-12-18)
+
+After being told the repository is public, the researcher instructed: "push it". Visibility was left unchanged (public). Before the push, the two Sprint 3 commits went through the same content checks. They contain no credentials, e-mail addresses, local user paths, item identifiers or binaries. The Sprint 2 and Sprint 3 commits were then pushed to `main`.

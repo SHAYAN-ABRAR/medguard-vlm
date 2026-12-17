@@ -100,7 +100,7 @@ Machine-readable metrics are in `results/sprint3/`.
 
 ## Decisions requiring your approval
 
-1. **Repository visibility, then the push.** Make the repository private, or confirm that public is intended. After that, push Sprint 2 (`d491599`, `0a468ac`) and Sprint 3 (`884cb4e` and the final Sprint 3 commit).
+1. **Repository visibility, then the push.** *Resolved 2026-12-18:* the researcher instructed "push it". The repository stays public, and the Sprint 2 and 3 commits were pushed.
 2. **Direction after the gate.** One of:
    - (a) reconsider or pivot the methodology;
    - (b) narrow it to cross-model verification: test "2B + 4B verifier vs 4B alone" at matched compute, scored per question, on fresh data;
