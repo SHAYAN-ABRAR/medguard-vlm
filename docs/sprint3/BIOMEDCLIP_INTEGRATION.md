@@ -55,3 +55,56 @@ BiomedCLIP is used here as an **independent image-text compatibility signal**, n
 - VQA-RAD prompts lack the modality.
 - Finding terms lose their organ ("Is the heart enlarged?" → "enlargement").
 - Normality questions get only a generic "abnormality" prompt.
+
+## 5. Results (exploratory development data)
+
+**Can the margin tell reference-abnormal from reference-normal questions at all?** AUROC over all usable questions:
+
+| Prompt scoring | VQA-RAD dev (262) | SLAKE dev_a (284) | Pooled exploration (546) | SLAKE dev_b (266) |
+|---|---|---|---|---|
+| **Ensemble, primary** | 0.617 [0.519, 0.717] | 0.667 [0.590, 0.741] | 0.613 [0.548, 0.682] | 0.645 [0.567, 0.729] |
+| Negation family | 0.647 [0.553, 0.738] | 0.642 [0.565, 0.711] | 0.620 [0.558, 0.685] | 0.613 [0.530, 0.694] |
+| Normal-reference family | 0.690 [0.594, 0.771] | 0.652 [0.576, 0.726] | 0.628 [0.568, 0.694] | 0.667 [0.581, 0.753] |
+| Bare family | **0.425** [0.339, 0.521] | 0.626 [0.529, 0.714] | 0.542 [0.477, 0.601] | 0.613 [0.504, 0.725] |
+
+**By modality** (ensemble, all questions):
+
+| Modality | SLAKE dev_a | SLAKE dev_b |
+|---|---|---|
+| X-ray | 0.554 (n = 173) | 0.468 (n = 167) |
+| CT | 0.729 (47) | 0.898 (46) |
+| MRI | 0.907 (64) | 0.835 (53) |
+
+VQA-RAD, where the modality is not stated, gives 0.616 (262). The weakness on X-rays and the better results on CT and MRI appear in **both** SLAKE partitions, but the CT and MRI strata are small. X-rays are the largest group and the most relevant modality here.
+
+**Raw similarities.** Pooled mean cosine similarities are 0.27–0.36. Positive and negative texts differ by only −0.012 to +0.005 on average, and a typical margin is about ±0.02. Raw similarity is not a probability of disease, and nothing here should be read as one.
+
+**Prompt sensitivity.**
+- The negation and normal-reference families rank questions alike (Spearman 0.81–0.86). The bare family ranks differently (0.26–0.49).
+- The bare family's results swing with the dataset: below chance on VQA-RAD (0.425), and 0.61–0.63 on SLAKE.
+- The ensemble protects against choosing a family on these results. It is not the best family anywhere.
+
+**Synonym sensitivity.**
+- Swapping in a synonym moves the margin by about half its typical size: the mean within-question SD is 0.012, against a mean absolute margin of 0.024.
+- On the generic "abnormality" questions the synonyms beat the base term:
+
+  | Term | Pooled exploration (280 questions) | SLAKE dev_b (212) |
+  |---|---|---|
+  | "abnormality" (base term) | 0.586 | 0.636 |
+  | "abnormal finding" | 0.613 | 0.693 |
+  | "disease" | 0.637 | 0.724 |
+  | "pathology" | 0.682 | 0.727 |
+
+- On tiny strata of 10–17 questions, synonyms swing widely. For example, "pleural effusion" gives 0.23, "fluid in the pleural space" 0.54 and "effusion" 0.39.
+- Prompt wording is therefore a large, uncontrolled source of variation. Choosing synonyms on these results would be tuning on development data, so none were chosen.
+
+**Agreement with the primary VLM** (all questions):
+
+| | Exploration | Replication |
+|---|---|---|
+| Spearman between the margin and 2B log-odds | 0.19 | 0.35 |
+| Same sign | 52% | 67% |
+
+A positive margin is not calibrated, so sign agreement is only indicative.
+
+**As evidence for the 2B's claims**, BiomedCLIP adds nothing beyond the 2B's own confidence. See INDEPENDENT_EVIDENCE_RESULTS.md (E2 and E3) and EVIDENCE_COMPLEMENTARITY_ANALYSIS.md. Two things look better on small subsets: the high-confidence claims (CONFIDENT_UNSUPPORTED_CLAIMS.md) and CT/MRI. Both are hypotheses, not findings.
