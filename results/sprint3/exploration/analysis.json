@@ -1,0 +1,3283 @@
+{
+  "runs": {
+    "qwen2b": "20261217T170631Z_sprint3_qwen2b_bf16__vqa_rad_dev+slake_dev_a+slake_dev_b_ee641f",
+    "qwen4b": "20261217T175006Z_sprint3_qwen4b_int8__vqa_rad_dev+slake_dev_a+slake_dev_b_584321",
+    "biomedclip": "20261217T172924Z_sprint3_biomedclip__vqa_rad_dev+slake_dev_a+slake_dev_b_b500b7",
+    "quantization": [
+      "20261217T174658Z_sprint3_qwen4b_nf4__vqa_rad_dev__quant_feasibility_cc6b26",
+      "20261217T174758Z_sprint3_qwen4b_int8__vqa_rad_dev__quant_feasibility_7a1245"
+    ]
+  },
+  "settings": {
+    "coverage": 0.7,
+    "folds": 5,
+    "fold_repeats": 10,
+    "n_rep": 1000,
+    "configs": {
+      "E0": [
+        "z2"
+      ],
+      "E1": [
+        "z4"
+      ],
+      "E2": [
+        "clip"
+      ],
+      "E3": [
+        "z2",
+        "clip"
+      ],
+      "E4": [
+        "z2",
+        "z4"
+      ],
+      "E5": [
+        "z2",
+        "z4",
+        "clip"
+      ],
+      "E6": [
+        "se"
+      ],
+      "E7": [
+        "fixed2"
+      ]
+    }
+  },
+  "pools": {
+    "vqa_rad_dev": {
+      "models": {
+        "n_questions": 262,
+        "n_reference_abnormal": 102,
+        "paired_all_questions": {
+          "acc2": [
+            0.6183,
+            0.5433,
+            0.6878
+          ],
+          "acc4": [
+            0.7099,
+            0.6425,
+            0.7795
+          ],
+          "auc2": [
+            0.7031,
+            0.6191,
+            0.7828
+          ],
+          "auc4": [
+            0.768,
+            0.6888,
+            0.8423
+          ],
+          "acc4-acc2": [
+            0.0916,
+            -0.0001,
+            0.1875
+          ],
+          "auc4-auc2": [
+            0.065,
+            -0.0159,
+            0.1469
+          ]
+        },
+        "claim_agreement": 0.5878,
+        "own_claims_2b": {
+          "n_claims": 164,
+          "n_errors": 81,
+          "unsupported_rate": 0.4939,
+          "auc_error": [
+            0.6051,
+            0.5039,
+            0.7047
+          ]
+        },
+        "own_claims_4b": {
+          "n_claims": 68,
+          "n_errors": 21,
+          "unsupported_rate": 0.3088,
+          "auc_error": [
+            0.7356,
+            0.5697,
+            0.9108
+          ]
+        },
+        "shared_claims": {
+          "n_claims": 62,
+          "n_errors": 18,
+          "unsupported_rate": 0.2903,
+          "auc_2b": [
+            0.5189,
+            0.3477,
+            0.7101
+          ],
+          "auc_4b": [
+            0.7311,
+            0.5416,
+            0.9269
+          ],
+          "auc_4b-2b": [
+            0.2121,
+            0.0207,
+            0.4292
+          ]
+        },
+        "token_confidence_2b": {
+          "yes_no_mass_median": 0.9999,
+          "yes_no_mass_p05": 0.9998,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 4
+        },
+        "token_confidence_4b": {
+          "yes_no_mass_median": 1.0,
+          "yes_no_mass_p05": 1.0,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 3
+        }
+      },
+      "configs": {
+        "n_claims": 164,
+        "n_errors": 81,
+        "n_groups": 84,
+        "claims_dropped_missing": 0,
+        "metrics": {
+          "E0.auroc": [
+            0.5343,
+            0.4293,
+            0.6408
+          ],
+          "E0.auprc": [
+            0.5035,
+            0.3922,
+            0.6468
+          ],
+          "E0.logloss": [
+            0.6988,
+            0.6608,
+            0.7391
+          ],
+          "E0.brier": [
+            0.2525,
+            0.2343,
+            0.2718
+          ],
+          "E0.risk70": [
+            0.4965,
+            0.3794,
+            0.6123
+          ],
+          "E1.auroc": [
+            0.6934,
+            0.5824,
+            0.7984
+          ],
+          "E1-E0.auroc": [
+            0.1592,
+            0.0404,
+            0.2768
+          ],
+          "E1.auprc": [
+            0.6686,
+            0.5325,
+            0.7979
+          ],
+          "E1-E0.auprc": [
+            0.1651,
+            0.0498,
+            0.264
+          ],
+          "E1.logloss": [
+            0.638,
+            0.5585,
+            0.7329
+          ],
+          "E1-E0.logloss": [
+            -0.0608,
+            -0.1356,
+            0.0163
+          ],
+          "E1.brier": [
+            0.2224,
+            0.1882,
+            0.261
+          ],
+          "E1-E0.brier": [
+            -0.0301,
+            -0.062,
+            0.002
+          ],
+          "E1.risk70": [
+            0.4355,
+            0.3106,
+            0.5464
+          ],
+          "E1-E0.risk70": [
+            -0.061,
+            -0.1347,
+            0.0
+          ],
+          "E2.auroc": [
+            0.5618,
+            0.4398,
+            0.6833
+          ],
+          "E2-E0.auroc": [
+            0.0275,
+            -0.1382,
+            0.1853
+          ],
+          "E2.auprc": [
+            0.5937,
+            0.4575,
+            0.7475
+          ],
+          "E2-E0.auprc": [
+            0.0902,
+            -0.0498,
+            0.2342
+          ],
+          "E2.logloss": [
+            0.6963,
+            0.6474,
+            0.7449
+          ],
+          "E2-E0.logloss": [
+            -0.0024,
+            -0.0666,
+            0.0607
+          ],
+          "E2.brier": [
+            0.2509,
+            0.2275,
+            0.2742
+          ],
+          "E2-E0.brier": [
+            -0.0016,
+            -0.032,
+            0.0284
+          ],
+          "E2.risk70": [
+            0.453,
+            0.332,
+            0.5888
+          ],
+          "E2-E0.risk70": [
+            -0.0436,
+            -0.1235,
+            0.0418
+          ],
+          "E3.auroc": [
+            0.5944,
+            0.483,
+            0.7007
+          ],
+          "E3-E0.auroc": [
+            0.0601,
+            -0.0376,
+            0.1595
+          ],
+          "E3.auprc": [
+            0.5848,
+            0.4615,
+            0.7283
+          ],
+          "E3-E0.auprc": [
+            0.0813,
+            -0.0176,
+            0.1847
+          ],
+          "E3.logloss": [
+            0.6894,
+            0.6351,
+            0.752
+          ],
+          "E3-E0.logloss": [
+            -0.0094,
+            -0.0578,
+            0.0377
+          ],
+          "E3.brier": [
+            0.2471,
+            0.2216,
+            0.2759
+          ],
+          "E3-E0.brier": [
+            -0.0054,
+            -0.0276,
+            0.0163
+          ],
+          "E3.risk70": [
+            0.453,
+            0.3311,
+            0.5777
+          ],
+          "E3-E0.risk70": [
+            -0.0436,
+            -0.1016,
+            0.0112
+          ],
+          "E4.auroc": [
+            0.6925,
+            0.5784,
+            0.7925
+          ],
+          "E4-E0.auroc": [
+            0.1583,
+            0.0577,
+            0.2583
+          ],
+          "E4.auprc": [
+            0.6652,
+            0.52,
+            0.7969
+          ],
+          "E4-E0.auprc": [
+            0.1618,
+            0.0564,
+            0.2584
+          ],
+          "E4.logloss": [
+            0.6439,
+            0.561,
+            0.749
+          ],
+          "E4-E0.logloss": [
+            -0.0549,
+            -0.1267,
+            0.0219
+          ],
+          "E4.brier": [
+            0.2237,
+            0.1898,
+            0.2642
+          ],
+          "E4-E0.brier": [
+            -0.0288,
+            -0.0588,
+            0.001
+          ],
+          "E4.risk70": [
+            0.4077,
+            0.2902,
+            0.5362
+          ],
+          "E4-E0.risk70": [
+            -0.0889,
+            -0.1444,
+            -0.0278
+          ],
+          "E5.auroc": [
+            0.6903,
+            0.574,
+            0.7952
+          ],
+          "E5-E0.auroc": [
+            0.156,
+            0.0529,
+            0.2602
+          ],
+          "E5.auprc": [
+            0.6728,
+            0.5364,
+            0.8028
+          ],
+          "E5-E0.auprc": [
+            0.1693,
+            0.0635,
+            0.2659
+          ],
+          "E5.logloss": [
+            0.6476,
+            0.5596,
+            0.7611
+          ],
+          "E5-E0.logloss": [
+            -0.0511,
+            -0.1263,
+            0.0368
+          ],
+          "E5.brier": [
+            0.2254,
+            0.1885,
+            0.2703
+          ],
+          "E5-E0.brier": [
+            -0.0272,
+            -0.058,
+            0.0068
+          ],
+          "E5.risk70": [
+            0.4094,
+            0.2912,
+            0.5378
+          ],
+          "E5-E0.risk70": [
+            -0.0871,
+            -0.1413,
+            -0.0278
+          ],
+          "E6.auroc": [
+            0.4507,
+            0.3643,
+            0.5513
+          ],
+          "E6-E0.auroc": [
+            -0.0836,
+            -0.1333,
+            -0.0379
+          ],
+          "E6.auprc": [
+            0.4492,
+            0.3503,
+            0.601
+          ],
+          "E6-E0.auprc": [
+            -0.0543,
+            -0.0975,
+            -0.0115
+          ],
+          "E6.logloss": [
+            0.7106,
+            0.69,
+            0.7322
+          ],
+          "E6-E0.logloss": [
+            0.0118,
+            -0.0121,
+            0.0352
+          ],
+          "E6.brier": [
+            0.2585,
+            0.2484,
+            0.2691
+          ],
+          "E6-E0.brier": [
+            0.006,
+            -0.0049,
+            0.0168
+          ],
+          "E6.risk70": [
+            0.5296,
+            0.4121,
+            0.645
+          ],
+          "E6-E0.risk70": [
+            0.0331,
+            -0.0186,
+            0.0719
+          ],
+          "E7.auroc": [
+            0.5148,
+            0.4005,
+            0.6247
+          ],
+          "E7-E0.auroc": [
+            -0.0195,
+            -0.0646,
+            0.0249
+          ],
+          "E7.auprc": [
+            0.4862,
+            0.3753,
+            0.6445
+          ],
+          "E7-E0.auprc": [
+            -0.0173,
+            -0.0638,
+            0.0447
+          ],
+          "E7.logloss": [
+            0.7089,
+            0.671,
+            0.7554
+          ],
+          "E7-E0.logloss": [
+            0.0101,
+            -0.0046,
+            0.0259
+          ],
+          "E7.brier": [
+            0.2571,
+            0.2392,
+            0.279
+          ],
+          "E7-E0.brier": [
+            0.0046,
+            -0.0025,
+            0.0123
+          ],
+          "E7.risk70": [
+            0.5052,
+            0.3856,
+            0.6178
+          ],
+          "E7-E0.risk70": [
+            0.0087,
+            -0.031,
+            0.0411
+          ]
+        }
+      },
+      "complement": {
+        "n_claims": 164,
+        "n_errors": 81,
+        "single_source_error_detection": {
+          "z2.auroc": [
+            0.6051,
+            0.5039,
+            0.7047
+          ],
+          "z2.auprc": [
+            0.6015,
+            0.479,
+            0.7347
+          ],
+          "z4.auroc": [
+            0.7171,
+            0.6105,
+            0.8154
+          ],
+          "z4.auprc": [
+            0.6966,
+            0.5666,
+            0.8178
+          ],
+          "clip.auroc": [
+            0.6149,
+            0.4982,
+            0.729
+          ],
+          "clip.auprc": [
+            0.654,
+            0.5176,
+            0.7881
+          ],
+          "se.auroc": [
+            0.5724,
+            0.4807,
+            0.6669
+          ],
+          "se.auprc": [
+            0.5675,
+            0.4584,
+            0.6984
+          ],
+          "zL2.auroc": [
+            0.5747,
+            0.4527,
+            0.6901
+          ],
+          "zL2.auprc": [
+            0.5445,
+            0.4221,
+            0.7052
+          ],
+          "zL3.auroc": [
+            0.5938,
+            0.492,
+            0.6967
+          ],
+          "zL3.auprc": [
+            0.563,
+            0.439,
+            0.718
+          ],
+          "fixed2.auroc": [
+            0.5957,
+            0.4767,
+            0.7015
+          ],
+          "fixed2.auprc": [
+            0.5676,
+            0.4476,
+            0.7257
+          ]
+        },
+        "spearman": {
+          "z2~z4": 0.3487,
+          "z2~clip": 0.1208,
+          "z2~se": 0.8545,
+          "z4~clip": 0.2585,
+          "z4~se": 0.2625,
+          "clip~se": 0.1469
+        },
+        "overlap_at_70pct_kept": [
+          {
+            "a": "z2",
+            "b": "z4",
+            "n": 164,
+            "pearson": 0.336102201102823,
+            "spearman": 0.34870839171303025,
+            "disagreement": 0.34146341463414637,
+            "errors_rejected_by_both": 0.1728395061728395,
+            "errors_rejected_only_by_a": 0.1728395061728395,
+            "errors_rejected_only_by_b": 0.2222222222222222,
+            "error_rate_kept_by_both": 0.40229885057471265,
+            "error_rate_rejected_by_both": 0.6666666666666666,
+            "error_rate_only_a_rejects": 0.5,
+            "error_rate_only_b_rejects": 0.6428571428571429
+          },
+          {
+            "a": "z2",
+            "b": "clip",
+            "n": 164,
+            "pearson": 0.10581580358170672,
+            "spearman": 0.12083271270607086,
+            "disagreement": 0.3902439024390244,
+            "errors_rejected_by_both": 0.12345679012345678,
+            "errors_rejected_only_by_a": 0.2222222222222222,
+            "errors_rejected_only_by_b": 0.24691358024691357,
+            "error_rate_kept_by_both": 0.39759036144578314,
+            "error_rate_rejected_by_both": 0.5882352941176471,
+            "error_rate_only_a_rejects": 0.5625,
+            "error_rate_only_b_rejects": 0.625
+          },
+          {
+            "a": "z2",
+            "b": "se",
+            "n": 164,
+            "pearson": 0.812285651929144,
+            "spearman": 0.8545043776927197,
+            "disagreement": 0.13414634146341464,
+            "errors_rejected_by_both": 0.2839506172839506,
+            "errors_rejected_only_by_a": 0.06172839506172839,
+            "errors_rejected_only_by_b": 0.06172839506172839,
+            "error_rate_kept_by_both": 0.46153846153846156,
+            "error_rate_rejected_by_both": 0.6052631578947368,
+            "error_rate_only_a_rejects": 0.45454545454545453,
+            "error_rate_only_b_rejects": 0.45454545454545453
+          },
+          {
+            "a": "z4",
+            "b": "clip",
+            "n": 164,
+            "pearson": 0.2626091700475925,
+            "spearman": 0.25848319078697746,
+            "disagreement": 0.4146341463414634,
+            "errors_rejected_by_both": 0.16049382716049382,
+            "errors_rejected_only_by_a": 0.2345679012345679,
+            "errors_rejected_only_by_b": 0.20987654320987653,
+            "error_rate_kept_by_both": 0.3950617283950617,
+            "error_rate_rejected_by_both": 0.8666666666666667,
+            "error_rate_only_a_rejects": 0.5588235294117647,
+            "error_rate_only_b_rejects": 0.5
+          },
+          {
+            "a": "z4",
+            "b": "se",
+            "n": 164,
+            "pearson": 0.2323975551448775,
+            "spearman": 0.2625312705296571,
+            "disagreement": 0.3780487804878049,
+            "errors_rejected_by_both": 0.13580246913580246,
+            "errors_rejected_only_by_a": 0.25925925925925924,
+            "errors_rejected_only_by_b": 0.20987654320987653,
+            "error_rate_kept_by_both": 0.38095238095238093,
+            "error_rate_rejected_by_both": 0.6111111111111112,
+            "error_rate_only_a_rejects": 0.6774193548387096,
+            "error_rate_only_b_rejects": 0.5483870967741935
+          },
+          {
+            "a": "clip",
+            "b": "se",
+            "n": 164,
+            "pearson": 0.12731118769829558,
+            "spearman": 0.14690638089193434,
+            "disagreement": 0.4024390243902439,
+            "errors_rejected_by_both": 0.12345679012345678,
+            "errors_rejected_only_by_a": 0.24691358024691357,
+            "errors_rejected_only_by_b": 0.2222222222222222,
+            "error_rate_kept_by_both": 0.4024390243902439,
+            "error_rate_rejected_by_both": 0.625,
+            "error_rate_only_a_rejects": 0.6060606060606061,
+            "error_rate_only_b_rejects": 0.5454545454545454
+          }
+        ],
+        "high_confidence_top_third": {
+          "n_claims": 55,
+          "n_errors": 18,
+          "z4": [
+            0.6441,
+            0.426,
+            0.8315
+          ],
+          "clip": [
+            0.6562,
+            0.4191,
+            0.8719
+          ],
+          "se": [
+            0.3866,
+            0.2764,
+            0.4862
+          ]
+        },
+        "incremental_beyond_E0": [
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "z4",
+            "n": 164,
+            "auroc_base": 0.5597203629332144,
+            "auroc_with_new": 0.7007288412910903,
+            "logloss_reduction": 0.04553563269272787,
+            "logloss_reduction_ci95": [
+              -0.040667493744684445,
+              0.12010456442850846
+            ],
+            "risk_reduction_at_coverage": 0.10627177700348439,
+            "risk_reduction_ci95": [
+              0.026763243048897448,
+              0.153360142502429
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "clip",
+            "n": 164,
+            "auroc_base": 0.5597203629332144,
+            "auroc_with_new": 0.6241261341662948,
+            "logloss_reduction": 0.015091865000710802,
+            "logloss_reduction_ci95": [
+              -0.03345365126543902,
+              0.06614520466490464
+            ],
+            "risk_reduction_at_coverage": 0.05400696864111504,
+            "risk_reduction_ci95": [
+              -0.0132114034168327,
+              0.10734942025515617
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "se",
+            "n": 164,
+            "auroc_base": 0.5597203629332144,
+            "auroc_with_new": 0.5632901978283504,
+            "logloss_reduction": 0.000946717802172814,
+            "logloss_reduction_ci95": [
+              -0.009801960247780597,
+              0.01176287626749792
+            ],
+            "risk_reduction_at_coverage": 0.008710801393728262,
+            "risk_reduction_ci95": [
+              -0.035492493175614155,
+              0.04166927736006685
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "zL2",
+            "n": 164,
+            "auroc_base": 0.5597203629332144,
+            "auroc_with_new": 0.4747880410531013,
+            "logloss_reduction": -0.03453941743363209,
+            "logloss_reduction_ci95": [
+              -0.05511223978034466,
+              -0.015092822168310736
+            ],
+            "risk_reduction_at_coverage": -0.04355400696864109,
+            "risk_reduction_ci95": [
+              -0.08768166357452081,
+              -0.01854988329642707
+            ],
+            "coverage": 0.7
+          }
+        ],
+        "strata": {
+          "modality=unstated": {
+            "n": 164,
+            "n_errors": 81,
+            "z2": 0.605,
+            "z4": 0.717,
+            "clip": 0.615,
+            "se": 0.572
+          },
+          "finding=generic": {
+            "n": 16,
+            "n_errors": 8,
+            "z2": 0.562,
+            "z4": 1.0,
+            "clip": 0.547,
+            "se": 0.625
+          }
+        }
+      },
+      "confident": {
+        "n_claims": 164,
+        "n_unsupported": 81,
+        "n_high_confidence": 55,
+        "n_high_and_unanimous": 33,
+        "n_confidently_unsupported": 13,
+        "n_confidently_supported": 20,
+        "n_unanimous_unsupported_any_confidence": 19,
+        "share_4b_disagrees": {
+          "confidently_unsupported": 0.5385,
+          "confidently_supported": 0.35
+        },
+        "share_clip_below_median": {
+          "confidently_unsupported": 0.6923,
+          "confidently_supported": 0.25
+        },
+        "within_high_and_unanimous": {
+          "z4": [
+            0.6154,
+            0.3875,
+            0.8247
+          ],
+          "clip": [
+            0.7385,
+            0.5113,
+            0.9205
+          ]
+        }
+      },
+      "biomedclip": {
+        "n_questions": 262,
+        "discrimination_all_questions": {
+          "ensemble": [
+            0.6165,
+            0.5189,
+            0.7172
+          ],
+          "bare": [
+            0.4249,
+            0.3387,
+            0.5206
+          ],
+          "negation": [
+            0.6473,
+            0.5528,
+            0.7378
+          ],
+          "normal_reference": [
+            0.6901,
+            0.5944,
+            0.7713
+          ]
+        },
+        "mean_similarity": {
+          "bare": {
+            "pos": 0.2629,
+            "neg": 0.28,
+            "margin": -0.0171
+          },
+          "negation": {
+            "pos": 0.3447,
+            "neg": 0.35,
+            "margin": -0.0053
+          },
+          "normal_reference": {
+            "pos": 0.3447,
+            "neg": 0.3333,
+            "margin": 0.0114
+          }
+        },
+        "family_spearman": {
+          "bare~negation": 0.3718,
+          "bare~normal_reference": 0.2481,
+          "negation~normal_reference": 0.7943
+        },
+        "agreement_with_2b": {
+          "spearman_clip_z2": 0.1669,
+          "same_sign_share": 0.542
+        },
+        "by_modality": {
+          "unstated": {
+            "n": 262,
+            "auroc": 0.616
+          }
+        },
+        "synonyms": {
+          "n_questions_with_synonyms": 105,
+          "mean_within_question_sd_of_margin": 0.0131,
+          "mean_abs_negation_margin": 0.0268,
+          "by_synonym": {
+            "abnormal finding": {
+              "n": 44,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.556,
+              "spearman_with_negation_family": 0.854
+            },
+            "air in the pleural space": {
+              "n": 8,
+              "auroc": 0.2,
+              "auroc_negation_family_same_questions": 0.133,
+              "spearman_with_negation_family": 0.711
+            },
+            "bleeding": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "bone fracture": {
+              "n": 14,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.832
+            },
+            "bone fractures": {
+              "n": 9,
+              "auroc": 0.875,
+              "auroc_negation_family_same_questions": 0.875,
+              "spearman_with_negation_family": 1.0
+            },
+            "broken bone": {
+              "n": 14,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.748
+            },
+            "broken bones": {
+              "n": 9,
+              "auroc": 0.75,
+              "auroc_negation_family_same_questions": 0.875,
+              "spearman_with_negation_family": 0.95
+            },
+            "collapsed lung": {
+              "n": 8,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.133,
+              "spearman_with_negation_family": 0.807
+            },
+            "disease": {
+              "n": 44,
+              "auroc": 0.526,
+              "auroc_negation_family_same_questions": 0.556,
+              "spearman_with_negation_family": 0.863
+            },
+            "enlarged cardiac silhouette": {
+              "n": 5,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 1.0
+            },
+            "enlarged heart": {
+              "n": 5,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 1.0
+            },
+            "fluid accumulation": {
+              "n": 3,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "fluid in the pleural space": {
+              "n": 9,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.948
+            },
+            "hematoma": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "lesion": {
+              "n": 9,
+              "auroc": 0.833,
+              "auroc_negation_family_same_questions": 0.833,
+              "spearman_with_negation_family": 0.949
+            },
+            "pathology": {
+              "n": 44,
+              "auroc": 0.613,
+              "auroc_negation_family_same_questions": 0.556,
+              "spearman_with_negation_family": 0.889
+            },
+            "pleural effusion": {
+              "n": 9,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "swelling": {
+              "n": 3,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "tumor": {
+              "n": 9,
+              "auroc": 0.833,
+              "auroc_negation_family_same_questions": 0.833,
+              "spearman_with_negation_family": 0.949
+            }
+          }
+        }
+      }
+    },
+    "slake_dev_a": {
+      "models": {
+        "n_questions": 284,
+        "n_reference_abnormal": 210,
+        "paired_all_questions": {
+          "acc2": [
+            0.7183,
+            0.6667,
+            0.7669
+          ],
+          "acc4": [
+            0.7465,
+            0.6875,
+            0.8021
+          ],
+          "auc2": [
+            0.7445,
+            0.6759,
+            0.8012
+          ],
+          "auc4": [
+            0.7967,
+            0.7378,
+            0.8544
+          ],
+          "acc4-acc2": [
+            0.0282,
+            -0.0405,
+            0.1039
+          ],
+          "auc4-auc2": [
+            0.0522,
+            -0.0243,
+            0.129
+          ]
+        },
+        "claim_agreement": 0.6268,
+        "own_claims_2b": {
+          "n_claims": 200,
+          "n_errors": 35,
+          "unsupported_rate": 0.175,
+          "auc_error": [
+            0.6968,
+            0.6245,
+            0.765
+          ]
+        },
+        "own_claims_4b": {
+          "n_claims": 176,
+          "n_errors": 19,
+          "unsupported_rate": 0.108,
+          "auc_error": [
+            0.7677,
+            0.6487,
+            0.8629
+          ]
+        },
+        "shared_claims": {
+          "n_claims": 135,
+          "n_errors": 7,
+          "unsupported_rate": 0.0519,
+          "auc_2b": [
+            0.5502,
+            0.4536,
+            0.6562
+          ],
+          "auc_4b": [
+            0.8482,
+            0.7399,
+            0.95
+          ],
+          "auc_4b-2b": [
+            0.298,
+            0.1926,
+            0.4191
+          ]
+        },
+        "token_confidence_2b": {
+          "yes_no_mass_median": 1.0,
+          "yes_no_mass_p05": 0.9999,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 1
+        },
+        "token_confidence_4b": {
+          "yes_no_mass_median": 1.0,
+          "yes_no_mass_p05": 1.0,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 0
+        }
+      },
+      "configs": {
+        "n_claims": 200,
+        "n_errors": 35,
+        "n_groups": 124,
+        "claims_dropped_missing": 0,
+        "metrics": {
+          "E0.auroc": [
+            0.6831,
+            0.6094,
+            0.7521
+          ],
+          "E0.auprc": [
+            0.239,
+            0.1763,
+            0.3354
+          ],
+          "E0.logloss": [
+            0.4352,
+            0.364,
+            0.5139
+          ],
+          "E0.brier": [
+            0.1397,
+            0.1106,
+            0.1711
+          ],
+          "E0.risk70": [
+            0.15,
+            0.0883,
+            0.2061
+          ],
+          "E1.auroc": [
+            0.8535,
+            0.793,
+            0.9076
+          ],
+          "E1-E0.auroc": [
+            0.1704,
+            0.1012,
+            0.2382
+          ],
+          "E1.auprc": [
+            0.4988,
+            0.3721,
+            0.6643
+          ],
+          "E1-E0.auprc": [
+            0.2597,
+            0.1445,
+            0.4015
+          ],
+          "E1.logloss": [
+            0.3415,
+            0.2723,
+            0.4188
+          ],
+          "E1-E0.logloss": [
+            -0.0937,
+            -0.1402,
+            -0.0488
+          ],
+          "E1.brier": [
+            0.1117,
+            0.086,
+            0.1417
+          ],
+          "E1-E0.brier": [
+            -0.028,
+            -0.047,
+            -0.0093
+          ],
+          "E1.risk70": [
+            0.05,
+            0.0146,
+            0.1055
+          ],
+          "E1-E0.risk70": [
+            -0.1,
+            -0.1387,
+            -0.0431
+          ],
+          "E2.auroc": [
+            0.5417,
+            0.4355,
+            0.6418
+          ],
+          "E2-E0.auroc": [
+            -0.1414,
+            -0.2728,
+            -0.0116
+          ],
+          "E2.auprc": [
+            0.1963,
+            0.1387,
+            0.29
+          ],
+          "E2-E0.auprc": [
+            -0.0427,
+            -0.1209,
+            0.0317
+          ],
+          "E2.logloss": [
+            0.4679,
+            0.3916,
+            0.5511
+          ],
+          "E2-E0.logloss": [
+            0.0327,
+            -0.0002,
+            0.0661
+          ],
+          "E2.brier": [
+            0.1452,
+            0.1145,
+            0.1786
+          ],
+          "E2-E0.brier": [
+            0.0055,
+            -0.0046,
+            0.0159
+          ],
+          "E2.risk70": [
+            0.1643,
+            0.1105,
+            0.226
+          ],
+          "E2-E0.risk70": [
+            0.0143,
+            -0.0352,
+            0.0725
+          ],
+          "E3.auroc": [
+            0.688,
+            0.6146,
+            0.758
+          ],
+          "E3-E0.auroc": [
+            0.0048,
+            -0.0453,
+            0.049
+          ],
+          "E3.auprc": [
+            0.256,
+            0.1829,
+            0.3637
+          ],
+          "E3-E0.auprc": [
+            0.017,
+            -0.0114,
+            0.0605
+          ],
+          "E3.logloss": [
+            0.4362,
+            0.3629,
+            0.5166
+          ],
+          "E3-E0.logloss": [
+            0.001,
+            -0.0159,
+            0.0187
+          ],
+          "E3.brier": [
+            0.1398,
+            0.1117,
+            0.1705
+          ],
+          "E3-E0.brier": [
+            0.0001,
+            -0.0052,
+            0.0052
+          ],
+          "E3.risk70": [
+            0.1429,
+            0.0844,
+            0.2022
+          ],
+          "E3-E0.risk70": [
+            -0.0071,
+            -0.0343,
+            0.0265
+          ],
+          "E4.auroc": [
+            0.8556,
+            0.7959,
+            0.9118
+          ],
+          "E4-E0.auroc": [
+            0.1725,
+            0.1109,
+            0.2325
+          ],
+          "E4.auprc": [
+            0.5469,
+            0.4073,
+            0.7066
+          ],
+          "E4-E0.auprc": [
+            0.3078,
+            0.1862,
+            0.4393
+          ],
+          "E4.logloss": [
+            0.3329,
+            0.2596,
+            0.4217
+          ],
+          "E4-E0.logloss": [
+            -0.1023,
+            -0.1454,
+            -0.0605
+          ],
+          "E4.brier": [
+            0.1065,
+            0.0806,
+            0.1363
+          ],
+          "E4-E0.brier": [
+            -0.0332,
+            -0.0504,
+            -0.0166
+          ],
+          "E4.risk70": [
+            0.05,
+            0.0141,
+            0.1081
+          ],
+          "E4-E0.risk70": [
+            -0.1,
+            -0.1384,
+            -0.0446
+          ],
+          "E5.auroc": [
+            0.849,
+            0.7877,
+            0.9062
+          ],
+          "E5-E0.auroc": [
+            0.1659,
+            0.103,
+            0.2253
+          ],
+          "E5.auprc": [
+            0.5286,
+            0.3913,
+            0.6895
+          ],
+          "E5-E0.auprc": [
+            0.2896,
+            0.1732,
+            0.4223
+          ],
+          "E5.logloss": [
+            0.3393,
+            0.2651,
+            0.4298
+          ],
+          "E5-E0.logloss": [
+            -0.0958,
+            -0.1398,
+            -0.0547
+          ],
+          "E5.brier": [
+            0.1089,
+            0.0829,
+            0.1395
+          ],
+          "E5-E0.brier": [
+            -0.0308,
+            -0.0479,
+            -0.0142
+          ],
+          "E5.risk70": [
+            0.0571,
+            0.0195,
+            0.1126
+          ],
+          "E5-E0.risk70": [
+            -0.0929,
+            -0.131,
+            -0.0426
+          ],
+          "E6.auroc": [
+            0.5126,
+            0.396,
+            0.634
+          ],
+          "E6-E0.auroc": [
+            -0.1705,
+            -0.2606,
+            -0.0851
+          ],
+          "E6.auprc": [
+            0.1977,
+            0.1366,
+            0.2962
+          ],
+          "E6-E0.auprc": [
+            -0.0413,
+            -0.0756,
+            -0.0033
+          ],
+          "E6.logloss": [
+            0.4603,
+            0.3854,
+            0.5419
+          ],
+          "E6-E0.logloss": [
+            0.0251,
+            0.0097,
+            0.0412
+          ],
+          "E6.brier": [
+            0.1437,
+            0.1133,
+            0.1763
+          ],
+          "E6-E0.brier": [
+            0.004,
+            -0.0006,
+            0.0089
+          ],
+          "E6.risk70": [
+            0.15,
+            0.0962,
+            0.2101
+          ],
+          "E6-E0.risk70": [
+            0.0,
+            -0.0219,
+            0.0432
+          ],
+          "E7.auroc": [
+            0.7695,
+            0.6919,
+            0.8401
+          ],
+          "E7-E0.auroc": [
+            0.0864,
+            0.0579,
+            0.1193
+          ],
+          "E7.auprc": [
+            0.3531,
+            0.2464,
+            0.5162
+          ],
+          "E7-E0.auprc": [
+            0.1141,
+            0.0563,
+            0.2165
+          ],
+          "E7.logloss": [
+            0.3977,
+            0.3265,
+            0.4779
+          ],
+          "E7-E0.logloss": [
+            -0.0375,
+            -0.057,
+            -0.0165
+          ],
+          "E7.brier": [
+            0.1281,
+            0.1011,
+            0.1579
+          ],
+          "E7-E0.brier": [
+            -0.0116,
+            -0.0194,
+            -0.0031
+          ],
+          "E7.risk70": [
+            0.1071,
+            0.0541,
+            0.1601
+          ],
+          "E7-E0.risk70": [
+            -0.0429,
+            -0.0725,
+            -0.0137
+          ]
+        }
+      },
+      "complement": {
+        "n_claims": 200,
+        "n_errors": 35,
+        "single_source_error_detection": {
+          "z2.auroc": [
+            0.6968,
+            0.6245,
+            0.765
+          ],
+          "z2.auprc": [
+            0.2499,
+            0.1838,
+            0.3519
+          ],
+          "z4.auroc": [
+            0.8629,
+            0.8061,
+            0.9138
+          ],
+          "z4.auprc": [
+            0.5247,
+            0.3896,
+            0.6806
+          ],
+          "clip.auroc": [
+            0.5939,
+            0.4921,
+            0.6954
+          ],
+          "clip.auprc": [
+            0.2532,
+            0.1657,
+            0.392
+          ],
+          "se.auroc": [
+            0.6238,
+            0.5302,
+            0.7174
+          ],
+          "se.auprc": [
+            0.244,
+            0.1654,
+            0.3682
+          ],
+          "zL2.auroc": [
+            0.8364,
+            0.7639,
+            0.9011
+          ],
+          "zL2.auprc": [
+            0.4902,
+            0.3401,
+            0.679
+          ],
+          "zL3.auroc": [
+            0.8471,
+            0.7811,
+            0.9052
+          ],
+          "zL3.auprc": [
+            0.5552,
+            0.4138,
+            0.7087
+          ],
+          "fixed2.auroc": [
+            0.7794,
+            0.7045,
+            0.8477
+          ],
+          "fixed2.auprc": [
+            0.3636,
+            0.2553,
+            0.5288
+          ]
+        },
+        "spearman": {
+          "z2~z4": 0.2333,
+          "z2~clip": 0.0248,
+          "z2~se": 0.8113,
+          "z4~clip": 0.3605,
+          "z4~se": 0.0712,
+          "clip~se": -0.0004
+        },
+        "overlap_at_70pct_kept": [
+          {
+            "a": "z2",
+            "b": "z4",
+            "n": 200,
+            "pearson": 0.23446275992105275,
+            "spearman": 0.2332618315457887,
+            "disagreement": 0.35,
+            "errors_rejected_by_both": 0.4,
+            "errors_rejected_only_by_a": 0.02857142857142857,
+            "errors_rejected_only_by_b": 0.4,
+            "error_rate_kept_by_both": 0.05714285714285714,
+            "error_rate_rejected_by_both": 0.56,
+            "error_rate_only_a_rejects": 0.02857142857142857,
+            "error_rate_only_b_rejects": 0.4
+          },
+          {
+            "a": "z2",
+            "b": "clip",
+            "n": 200,
+            "pearson": 0.05486694864319786,
+            "spearman": 0.024837364581641395,
+            "disagreement": 0.45,
+            "errors_rejected_by_both": 0.14285714285714285,
+            "errors_rejected_only_by_a": 0.2857142857142857,
+            "errors_rejected_only_by_b": 0.3142857142857143,
+            "error_rate_kept_by_both": 0.09473684210526316,
+            "error_rate_rejected_by_both": 0.3333333333333333,
+            "error_rate_only_a_rejects": 0.2222222222222222,
+            "error_rate_only_b_rejects": 0.24444444444444444
+          },
+          {
+            "a": "z2",
+            "b": "se",
+            "n": 200,
+            "pearson": 0.8029725134917867,
+            "spearman": 0.8113365624297503,
+            "disagreement": 0.09,
+            "errors_rejected_by_both": 0.3142857142857143,
+            "errors_rejected_only_by_a": 0.11428571428571428,
+            "errors_rejected_only_by_b": 0.08571428571428572,
+            "error_rate_kept_by_both": 0.1297709923664122,
+            "error_rate_rejected_by_both": 0.21568627450980393,
+            "error_rate_only_a_rejects": 0.4444444444444444,
+            "error_rate_only_b_rejects": 0.3333333333333333
+          },
+          {
+            "a": "z4",
+            "b": "clip",
+            "n": 200,
+            "pearson": 0.34906800491396933,
+            "spearman": 0.3604519253513454,
+            "disagreement": 0.37,
+            "errors_rejected_by_both": 0.37142857142857144,
+            "errors_rejected_only_by_a": 0.42857142857142855,
+            "errors_rejected_only_by_b": 0.08571428571428572,
+            "error_rate_kept_by_both": 0.038834951456310676,
+            "error_rate_rejected_by_both": 0.5652173913043478,
+            "error_rate_only_a_rejects": 0.40540540540540543,
+            "error_rate_only_b_rejects": 0.08108108108108109
+          },
+          {
+            "a": "z4",
+            "b": "se",
+            "n": 200,
+            "pearson": 0.062204383764019947,
+            "spearman": 0.07115621935152855,
+            "disagreement": 0.37,
+            "errors_rejected_by_both": 0.37142857142857144,
+            "errors_rejected_only_by_a": 0.42857142857142855,
+            "errors_rejected_only_by_b": 0.02857142857142857,
+            "error_rate_kept_by_both": 0.05825242718446602,
+            "error_rate_rejected_by_both": 0.5652173913043478,
+            "error_rate_only_a_rejects": 0.40540540540540543,
+            "error_rate_only_b_rejects": 0.02702702702702703
+          },
+          {
+            "a": "clip",
+            "b": "se",
+            "n": 200,
+            "pearson": 0.06060786984833538,
+            "spearman": -0.000389162290682817,
+            "disagreement": 0.45,
+            "errors_rejected_by_both": 0.17142857142857143,
+            "errors_rejected_only_by_a": 0.2857142857142857,
+            "errors_rejected_only_by_b": 0.22857142857142856,
+            "error_rate_kept_by_both": 0.11578947368421053,
+            "error_rate_rejected_by_both": 0.4,
+            "error_rate_only_a_rejects": 0.2222222222222222,
+            "error_rate_only_b_rejects": 0.17777777777777778
+          }
+        ],
+        "high_confidence_top_third": {
+          "n_claims": 67,
+          "n_errors": 1,
+          "z4": [
+            0.6667,
+            0.5323,
+            0.7884
+          ],
+          "clip": [
+            0.803,
+            0.6832,
+            0.9075
+          ],
+          "se": [
+            0.4848,
+            0.4609,
+            0.5
+          ]
+        },
+        "incremental_beyond_E0": [
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "z4",
+            "n": 200,
+            "auroc_base": 0.6917748917748918,
+            "auroc_with_new": 0.8555844155844156,
+            "logloss_reduction": 0.09601047054164641,
+            "logloss_reduction_ci95": [
+              0.05109551835059285,
+              0.14012668609790133
+            ],
+            "risk_reduction_at_coverage": 0.08571428571428572,
+            "risk_reduction_ci95": [
+              0.04476857625618547,
+              0.13120676842165435
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "clip",
+            "n": 200,
+            "auroc_base": 0.6917748917748918,
+            "auroc_with_new": 0.7028571428571428,
+            "logloss_reduction": 0.00121321238420935,
+            "logloss_reduction_ci95": [
+              -0.015517892528782298,
+              0.01765565521523627
+            ],
+            "risk_reduction_at_coverage": 0.007142857142857145,
+            "risk_reduction_ci95": [
+              -0.022556390977443608,
+              0.04306274343868319
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "se",
+            "n": 200,
+            "auroc_base": 0.6917748917748918,
+            "auroc_with_new": 0.6798268398268398,
+            "logloss_reduction": 0.002603933229223143,
+            "logloss_reduction_ci95": [
+              -0.009118367448472374,
+              0.013817790458130051
+            ],
+            "risk_reduction_at_coverage": 0.0,
+            "risk_reduction_ci95": [
+              -0.028715003589375454,
+              0.03553660270078181
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "zL2",
+            "n": 200,
+            "auroc_base": 0.6917748917748918,
+            "auroc_with_new": 0.842943722943723,
+            "logloss_reduction": 0.08395071473602395,
+            "logloss_reduction_ci95": [
+              0.03798284407519479,
+              0.12916021990339083
+            ],
+            "risk_reduction_at_coverage": 0.07857142857142857,
+            "risk_reduction_ci95": [
+              0.030234315948601674,
+              0.12022630834512024
+            ],
+            "coverage": 0.7
+          }
+        ],
+        "strata": {
+          "modality=X-Ray": {
+            "n": 151,
+            "n_errors": 27,
+            "z2": 0.755,
+            "z4": 0.854,
+            "clip": 0.56,
+            "se": 0.677
+          },
+          "modality=MRI": {
+            "n": 33,
+            "n_errors": 6,
+            "z2": 0.623,
+            "z4": 0.92,
+            "clip": 0.858,
+            "se": 0.676
+          },
+          "finding=generic": {
+            "n": 154,
+            "n_errors": 10,
+            "z2": 0.613,
+            "z4": 0.769,
+            "clip": 0.603,
+            "se": 0.53
+          }
+        }
+      },
+      "confident": {
+        "n_claims": 200,
+        "n_unsupported": 35,
+        "n_high_confidence": 67,
+        "n_high_and_unanimous": 65,
+        "n_confidently_unsupported": 1,
+        "n_confidently_supported": 64,
+        "n_unanimous_unsupported_any_confidence": 13,
+        "share_4b_disagrees": {
+          "confidently_unsupported": 0.0,
+          "confidently_supported": 0.0625
+        },
+        "share_clip_below_median": {
+          "confidently_unsupported": 1.0,
+          "confidently_supported": 0.5625
+        },
+        "within_high_and_unanimous": {
+          "z4": [
+            0.6719,
+            0.5397,
+            0.791
+          ],
+          "clip": [
+            0.7969,
+            0.7031,
+            0.9016
+          ]
+        }
+      },
+      "biomedclip": {
+        "n_questions": 284,
+        "discrimination_all_questions": {
+          "ensemble": [
+            0.6668,
+            0.5903,
+            0.7409
+          ],
+          "bare": [
+            0.6258,
+            0.529,
+            0.7143
+          ],
+          "negation": [
+            0.6421,
+            0.565,
+            0.7113
+          ],
+          "normal_reference": [
+            0.6516,
+            0.5764,
+            0.7258
+          ]
+        },
+        "mean_similarity": {
+          "bare": {
+            "pos": 0.2764,
+            "neg": 0.2844,
+            "margin": -0.008
+          },
+          "negation": {
+            "pos": 0.3638,
+            "neg": 0.3697,
+            "margin": -0.0059
+          },
+          "normal_reference": {
+            "pos": 0.3638,
+            "neg": 0.364,
+            "margin": -0.0001
+          }
+        },
+        "family_spearman": {
+          "bare~negation": 0.4229,
+          "bare~normal_reference": 0.3042,
+          "negation~normal_reference": 0.8167
+        },
+        "agreement_with_2b": {
+          "spearman_clip_z2": 0.2398,
+          "same_sign_share": 0.5
+        },
+        "by_modality": {
+          "CT": {
+            "n": 47,
+            "auroc": 0.729
+          },
+          "MRI": {
+            "n": 64,
+            "auroc": 0.907
+          },
+          "X-Ray": {
+            "n": 173,
+            "auroc": 0.554
+          }
+        },
+        "synonyms": {
+          "n_questions_with_synonyms": 281,
+          "mean_within_question_sd_of_margin": 0.0114,
+          "mean_abs_negation_margin": 0.0235,
+          "by_synonym": {
+            "abnormal finding": {
+              "n": 236,
+              "auroc": 0.674,
+              "auroc_negation_family_same_questions": 0.637,
+              "spearman_with_negation_family": 0.889
+            },
+            "air in the pleural space": {
+              "n": 1,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "collapsed lung": {
+              "n": 1,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "collapsed lung tissue": {
+              "n": 3,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 1.0
+            },
+            "consolidation": {
+              "n": 9,
+              "auroc": 0.778,
+              "auroc_negation_family_same_questions": 0.778,
+              "spearman_with_negation_family": 0.95
+            },
+            "disease": {
+              "n": 236,
+              "auroc": 0.708,
+              "auroc_negation_family_same_questions": 0.637,
+              "spearman_with_negation_family": 0.885
+            },
+            "enlarged cardiac silhouette": {
+              "n": 5,
+              "auroc": 0.667,
+              "auroc_negation_family_same_questions": 0.333,
+              "spearman_with_negation_family": 0.6
+            },
+            "enlarged heart": {
+              "n": 5,
+              "auroc": 0.833,
+              "auroc_negation_family_same_questions": 0.333,
+              "spearman_with_negation_family": 0.6
+            },
+            "fluid accumulation": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.4
+            },
+            "fluid in the pleural space": {
+              "n": 5,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.0,
+              "spearman_with_negation_family": 0.9
+            },
+            "lesion": {
+              "n": 8,
+              "auroc": 0.867,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 0.929
+            },
+            "lung collapse": {
+              "n": 3,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.5
+            },
+            "lung infection": {
+              "n": 9,
+              "auroc": 0.778,
+              "auroc_negation_family_same_questions": 0.778,
+              "spearman_with_negation_family": 0.85
+            },
+            "malignancy": {
+              "n": 3,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 0.5
+            },
+            "malignant tumor": {
+              "n": 3,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 1.0
+            },
+            "mass": {
+              "n": 2,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "neoplasm": {
+              "n": 2,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "pathology": {
+              "n": 236,
+              "auroc": 0.712,
+              "auroc_negation_family_same_questions": 0.637,
+              "spearman_with_negation_family": 0.868
+            },
+            "pleural effusion": {
+              "n": 5,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.0,
+              "spearman_with_negation_family": 1.0
+            },
+            "pulmonary nodule": {
+              "n": 5,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.9
+            },
+            "small round lesion": {
+              "n": 5,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.9
+            },
+            "swelling": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.6
+            },
+            "tumor": {
+              "n": 8,
+              "auroc": 0.933,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 0.976
+            }
+          }
+        }
+      }
+    },
+    "pooled:vqa_rad_dev+slake_dev_a": {
+      "models": {
+        "n_questions": 546,
+        "n_reference_abnormal": 312,
+        "paired_all_questions": {
+          "acc2": [
+            0.6703,
+            0.6258,
+            0.714
+          ],
+          "acc4": [
+            0.7289,
+            0.6838,
+            0.7717
+          ],
+          "auc2": [
+            0.7273,
+            0.6831,
+            0.7761
+          ],
+          "auc4": [
+            0.8025,
+            0.754,
+            0.8463
+          ],
+          "acc4-acc2": [
+            0.0586,
+            0.0,
+            0.115
+          ],
+          "auc4-auc2": [
+            0.0752,
+            0.0194,
+            0.128
+          ]
+        },
+        "claim_agreement": 0.6081,
+        "own_claims_2b": {
+          "n_claims": 364,
+          "n_errors": 116,
+          "unsupported_rate": 0.3187,
+          "auc_error": [
+            0.6926,
+            0.6368,
+            0.7483
+          ]
+        },
+        "own_claims_4b": {
+          "n_claims": 244,
+          "n_errors": 40,
+          "unsupported_rate": 0.1639,
+          "auc_error": [
+            0.779,
+            0.6891,
+            0.8653
+          ]
+        },
+        "shared_claims": {
+          "n_claims": 197,
+          "n_errors": 25,
+          "unsupported_rate": 0.1269,
+          "auc_2b": [
+            0.6067,
+            0.5103,
+            0.6967
+          ],
+          "auc_4b": [
+            0.8126,
+            0.7012,
+            0.9168
+          ],
+          "auc_4b-2b": [
+            0.2058,
+            0.1041,
+            0.3308
+          ]
+        },
+        "token_confidence_2b": {
+          "yes_no_mass_median": 0.9999,
+          "yes_no_mass_p05": 0.9998,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 5
+        },
+        "token_confidence_4b": {
+          "yes_no_mass_median": 1.0,
+          "yes_no_mass_p05": 1.0,
+          "share_mass_below_0.9": 0.0,
+          "unparsed_answers": 0,
+          "answer_vs_logodds_sign_mismatch": 3
+        }
+      },
+      "configs": {
+        "n_claims": 364,
+        "n_errors": 116,
+        "n_groups": 208,
+        "claims_dropped_missing": 0,
+        "metrics": {
+          "E0.auroc": [
+            0.6805,
+            0.6237,
+            0.7373
+          ],
+          "E0.auprc": [
+            0.4144,
+            0.3331,
+            0.5055
+          ],
+          "E0.logloss": [
+            0.5722,
+            0.5253,
+            0.6248
+          ],
+          "E0.brier": [
+            0.1989,
+            0.179,
+            0.2214
+          ],
+          "E0.risk70": [
+            0.2669,
+            0.2125,
+            0.3312
+          ],
+          "E1.auroc": [
+            0.7951,
+            0.7368,
+            0.8486
+          ],
+          "E1-E0.auroc": [
+            0.1146,
+            0.051,
+            0.1807
+          ],
+          "E1.auprc": [
+            0.5853,
+            0.4854,
+            0.6859
+          ],
+          "E1-E0.auprc": [
+            0.1709,
+            0.073,
+            0.2679
+          ],
+          "E1.logloss": [
+            0.5016,
+            0.4412,
+            0.568
+          ],
+          "E1-E0.logloss": [
+            -0.0706,
+            -0.1208,
+            -0.0203
+          ],
+          "E1.brier": [
+            0.1708,
+            0.1462,
+            0.1969
+          ],
+          "E1-E0.brier": [
+            -0.0281,
+            -0.0481,
+            -0.0074
+          ],
+          "E1.risk70": [
+            0.2119,
+            0.1368,
+            0.2878
+          ],
+          "E1-E0.risk70": [
+            -0.0549,
+            -0.106,
+            -0.0039
+          ],
+          "E2.auroc": [
+            0.562,
+            0.4758,
+            0.6424
+          ],
+          "E2-E0.auroc": [
+            -0.1184,
+            -0.2262,
+            -0.0155
+          ],
+          "E2.auprc": [
+            0.4269,
+            0.3203,
+            0.5442
+          ],
+          "E2-E0.auprc": [
+            0.0125,
+            -0.0969,
+            0.1274
+          ],
+          "E2.logloss": [
+            0.6225,
+            0.5724,
+            0.6734
+          ],
+          "E2-E0.logloss": [
+            0.0503,
+            0.0087,
+            0.0908
+          ],
+          "E2.brier": [
+            0.2146,
+            0.1922,
+            0.2375
+          ],
+          "E2-E0.brier": [
+            0.0158,
+            -0.0014,
+            0.0332
+          ],
+          "E2.risk70": [
+            0.2904,
+            0.2194,
+            0.3596
+          ],
+          "E2-E0.risk70": [
+            0.0235,
+            -0.031,
+            0.0752
+          ],
+          "E3.auroc": [
+            0.7017,
+            0.6454,
+            0.7569
+          ],
+          "E3-E0.auroc": [
+            0.0212,
+            -0.0147,
+            0.0571
+          ],
+          "E3.auprc": [
+            0.4651,
+            0.3735,
+            0.5662
+          ],
+          "E3-E0.auprc": [
+            0.0507,
+            -0.0027,
+            0.1104
+          ],
+          "E3.logloss": [
+            0.5664,
+            0.517,
+            0.6193
+          ],
+          "E3-E0.logloss": [
+            -0.0059,
+            -0.0272,
+            0.0169
+          ],
+          "E3.brier": [
+            0.196,
+            0.1756,
+            0.2181
+          ],
+          "E3-E0.brier": [
+            -0.0029,
+            -0.0119,
+            0.0064
+          ],
+          "E3.risk70": [
+            0.2582,
+            0.1969,
+            0.3293
+          ],
+          "E3-E0.risk70": [
+            -0.0086,
+            -0.0373,
+            0.0187
+          ],
+          "E4.auroc": [
+            0.8103,
+            0.7512,
+            0.8616
+          ],
+          "E4-E0.auroc": [
+            0.1299,
+            0.0809,
+            0.1807
+          ],
+          "E4.auprc": [
+            0.6302,
+            0.5294,
+            0.7308
+          ],
+          "E4-E0.auprc": [
+            0.2158,
+            0.1304,
+            0.2935
+          ],
+          "E4.logloss": [
+            0.4827,
+            0.4217,
+            0.5526
+          ],
+          "E4-E0.logloss": [
+            -0.0895,
+            -0.1307,
+            -0.0463
+          ],
+          "E4.brier": [
+            0.1623,
+            0.139,
+            0.1893
+          ],
+          "E4-E0.brier": [
+            -0.0366,
+            -0.0523,
+            -0.0205
+          ],
+          "E4.risk70": [
+            0.1954,
+            0.1352,
+            0.2624
+          ],
+          "E4-E0.risk70": [
+            -0.0714,
+            -0.1114,
+            -0.0355
+          ],
+          "E5.auroc": [
+            0.8064,
+            0.7463,
+            0.8597
+          ],
+          "E5-E0.auroc": [
+            0.1259,
+            0.0761,
+            0.1773
+          ],
+          "E5.auprc": [
+            0.6297,
+            0.5256,
+            0.7292
+          ],
+          "E5-E0.auprc": [
+            0.2153,
+            0.1301,
+            0.2951
+          ],
+          "E5.logloss": [
+            0.4872,
+            0.425,
+            0.5574
+          ],
+          "E5-E0.logloss": [
+            -0.0851,
+            -0.1267,
+            -0.0399
+          ],
+          "E5.brier": [
+            0.1642,
+            0.1404,
+            0.1912
+          ],
+          "E5-E0.brier": [
+            -0.0346,
+            -0.0511,
+            -0.0168
+          ],
+          "E5.risk70": [
+            0.1994,
+            0.1329,
+            0.2651
+          ],
+          "E5-E0.risk70": [
+            -0.0675,
+            -0.112,
+            -0.0339
+          ],
+          "E6.auroc": [
+            0.5803,
+            0.5125,
+            0.6496
+          ],
+          "E6-E0.auroc": [
+            -0.1002,
+            -0.1395,
+            -0.065
+          ],
+          "E6.auprc": [
+            0.3717,
+            0.2927,
+            0.4581
+          ],
+          "E6-E0.auprc": [
+            -0.0428,
+            -0.0722,
+            -0.0144
+          ],
+          "E6.logloss": [
+            0.6072,
+            0.5632,
+            0.6556
+          ],
+          "E6-E0.logloss": [
+            0.0349,
+            0.0184,
+            0.0525
+          ],
+          "E6.brier": [
+            0.2093,
+            0.1896,
+            0.2308
+          ],
+          "E6-E0.brier": [
+            0.0104,
+            0.0036,
+            0.0175
+          ],
+          "E6.risk70": [
+            0.263,
+            0.2046,
+            0.3345
+          ],
+          "E6-E0.risk70": [
+            -0.0039,
+            -0.0269,
+            0.0235
+          ],
+          "E7.auroc": [
+            0.7276,
+            0.6686,
+            0.786
+          ],
+          "E7-E0.auroc": [
+            0.0471,
+            0.0224,
+            0.0724
+          ],
+          "E7.auprc": [
+            0.4828,
+            0.39,
+            0.597
+          ],
+          "E7-E0.auprc": [
+            0.0684,
+            0.0205,
+            0.1221
+          ],
+          "E7.logloss": [
+            0.5499,
+            0.4987,
+            0.608
+          ],
+          "E7-E0.logloss": [
+            -0.0223,
+            -0.0382,
+            -0.0038
+          ],
+          "E7.brier": [
+            0.1892,
+            0.1674,
+            0.2126
+          ],
+          "E7-E0.brier": [
+            -0.0097,
+            -0.017,
+            -0.0012
+          ],
+          "E7.risk70": [
+            0.2308,
+            0.1731,
+            0.2978
+          ],
+          "E7-E0.risk70": [
+            -0.0361,
+            -0.0637,
+            -0.0064
+          ]
+        }
+      },
+      "complement": {
+        "n_claims": 364,
+        "n_errors": 116,
+        "single_source_error_detection": {
+          "z2.auroc": [
+            0.6926,
+            0.6368,
+            0.7483
+          ],
+          "z2.auprc": [
+            0.4536,
+            0.3619,
+            0.5497
+          ],
+          "z4.auroc": [
+            0.8038,
+            0.7471,
+            0.8561
+          ],
+          "z4.auprc": [
+            0.5988,
+            0.4954,
+            0.6981
+          ],
+          "clip.auroc": [
+            0.5898,
+            0.504,
+            0.6687
+          ],
+          "clip.auprc": [
+            0.4778,
+            0.3611,
+            0.5917
+          ],
+          "se.auroc": [
+            0.6401,
+            0.5804,
+            0.7011
+          ],
+          "se.auprc": [
+            0.4288,
+            0.3418,
+            0.5189
+          ],
+          "zL2.auroc": [
+            0.7552,
+            0.693,
+            0.8175
+          ],
+          "zL2.auprc": [
+            0.52,
+            0.417,
+            0.6408
+          ],
+          "zL3.auroc": [
+            0.7785,
+            0.7232,
+            0.8334
+          ],
+          "zL3.auprc": [
+            0.559,
+            0.4566,
+            0.6732
+          ],
+          "fixed2.auroc": [
+            0.7366,
+            0.678,
+            0.7936
+          ],
+          "fixed2.auprc": [
+            0.5086,
+            0.4114,
+            0.6216
+          ]
+        },
+        "spearman": {
+          "z2~z4": 0.3394,
+          "z2~clip": 0.0525,
+          "z2~se": 0.8676,
+          "z4~clip": 0.2662,
+          "z4~se": 0.2218,
+          "clip~se": 0.0661
+        },
+        "overlap_at_70pct_kept": [
+          {
+            "a": "z2",
+            "b": "z4",
+            "n": 364,
+            "pearson": 0.3481971063718529,
+            "spearman": 0.33937235487876793,
+            "disagreement": 0.34615384615384615,
+            "errors_rejected_by_both": 0.2672413793103448,
+            "errors_rejected_only_by_a": 0.14655172413793102,
+            "errors_rejected_only_by_b": 0.2672413793103448,
+            "error_rate_kept_by_both": 0.19270833333333334,
+            "error_rate_rejected_by_both": 0.6739130434782609,
+            "error_rate_only_a_rejects": 0.2698412698412698,
+            "error_rate_only_b_rejects": 0.49206349206349204
+          },
+          {
+            "a": "z2",
+            "b": "clip",
+            "n": 364,
+            "pearson": 0.06521228225252056,
+            "spearman": 0.05249285611183207,
+            "disagreement": 0.41208791208791207,
+            "errors_rejected_by_both": 0.16379310344827586,
+            "errors_rejected_only_by_a": 0.25,
+            "errors_rejected_only_by_b": 0.25,
+            "error_rate_kept_by_both": 0.21666666666666667,
+            "error_rate_rejected_by_both": 0.5588235294117647,
+            "error_rate_only_a_rejects": 0.38666666666666666,
+            "error_rate_only_b_rejects": 0.38666666666666666
+          },
+          {
+            "a": "z2",
+            "b": "se",
+            "n": 364,
+            "pearson": 0.8152111991993806,
+            "spearman": 0.8675770087081085,
+            "disagreement": 0.0989010989010989,
+            "errors_rejected_by_both": 0.33620689655172414,
+            "errors_rejected_only_by_a": 0.07758620689655173,
+            "errors_rejected_only_by_b": 0.07758620689655173,
+            "error_rate_kept_by_both": 0.2489451476793249,
+            "error_rate_rejected_by_both": 0.42857142857142855,
+            "error_rate_only_a_rejects": 0.5,
+            "error_rate_only_b_rejects": 0.5
+          },
+          {
+            "a": "z4",
+            "b": "clip",
+            "n": 364,
+            "pearson": 0.282218870758658,
+            "spearman": 0.2662207715309823,
+            "disagreement": 0.3956043956043956,
+            "errors_rejected_by_both": 0.23275862068965517,
+            "errors_rejected_only_by_a": 0.3017241379310345,
+            "errors_rejected_only_by_b": 0.1810344827586207,
+            "error_rate_kept_by_both": 0.18032786885245902,
+            "error_rate_rejected_by_both": 0.7297297297297297,
+            "error_rate_only_a_rejects": 0.4861111111111111,
+            "error_rate_only_b_rejects": 0.2916666666666667
+          },
+          {
+            "a": "z4",
+            "b": "se",
+            "n": 364,
+            "pearson": 0.20274226516193436,
+            "spearman": 0.2218096742042078,
+            "disagreement": 0.36813186813186816,
+            "errors_rejected_by_both": 0.23275862068965517,
+            "errors_rejected_only_by_a": 0.3017241379310345,
+            "errors_rejected_only_by_b": 0.1810344827586207,
+            "error_rate_kept_by_both": 0.17553191489361702,
+            "error_rate_rejected_by_both": 0.6428571428571429,
+            "error_rate_only_a_rejects": 0.5223880597014925,
+            "error_rate_only_b_rejects": 0.31343283582089554
+          },
+          {
+            "a": "clip",
+            "b": "se",
+            "n": 364,
+            "pearson": 0.08904866977322638,
+            "spearman": 0.06605863597747001,
+            "disagreement": 0.3956043956043956,
+            "errors_rejected_by_both": 0.1724137931034483,
+            "errors_rejected_only_by_a": 0.2413793103448276,
+            "errors_rejected_only_by_b": 0.2413793103448276,
+            "error_rate_kept_by_both": 0.2185792349726776,
+            "error_rate_rejected_by_both": 0.5405405405405406,
+            "error_rate_only_a_rejects": 0.3888888888888889,
+            "error_rate_only_b_rejects": 0.3888888888888889
+          }
+        ],
+        "high_confidence_top_third": {
+          "n_claims": 122,
+          "n_errors": 15,
+          "z4": [
+            0.7003,
+            0.5404,
+            0.8395
+          ],
+          "clip": [
+            0.7492,
+            0.5914,
+            0.8871
+          ],
+          "se": [
+            0.572,
+            0.4714,
+            0.6739
+          ]
+        },
+        "incremental_beyond_E0": [
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "z4",
+            "n": 364,
+            "auroc_base": 0.6851710233592881,
+            "auroc_with_new": 0.8120828698553949,
+            "logloss_reduction": 0.09036033042465375,
+            "logloss_reduction_ci95": [
+              0.04782123930188763,
+              0.13092193197149882
+            ],
+            "risk_reduction_at_coverage": 0.06750392464678187,
+            "risk_reduction_ci95": [
+              0.03312390047750693,
+              0.1090286800570832
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "clip",
+            "n": 364,
+            "auroc_base": 0.6851710233592881,
+            "auroc_with_new": 0.7011957730812013,
+            "logloss_reduction": 0.003768986820985365,
+            "logloss_reduction_ci95": [
+              -0.01973912541599236,
+              0.02501157957250217
+            ],
+            "risk_reduction_at_coverage": 0.007849293563579274,
+            "risk_reduction_ci95": [
+              -0.015962809704887518,
+              0.039463692640488206
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "se",
+            "n": 364,
+            "auroc_base": 0.6851710233592881,
+            "auroc_with_new": 0.6795745272525028,
+            "logloss_reduction": 0.001127031874686324,
+            "logloss_reduction_ci95": [
+              -0.008426580304929501,
+              0.010158236075137803
+            ],
+            "risk_reduction_at_coverage": -0.018838304552590168,
+            "risk_reduction_ci95": [
+              -0.0356202340864219,
+              0.012142889604979236
+            ],
+            "coverage": 0.7
+          },
+          {
+            "base": [
+              "z2"
+            ],
+            "new": "zL2",
+            "n": 364,
+            "auroc_base": 0.6851710233592881,
+            "auroc_with_new": 0.7365127919911012,
+            "logloss_reduction": 0.020440189154609545,
+            "logloss_reduction_ci95": [
+              -0.011437473683098354,
+              0.04924080107372913
+            ],
+            "risk_reduction_at_coverage": 0.027472527472527486,
+            "risk_reduction_ci95": [
+              -0.003548349619432809,
+              0.06475571171038595
+            ],
+            "coverage": 0.7
+          }
+        ],
+        "strata": {
+          "modality=unstated": {
+            "n": 164,
+            "n_errors": 81,
+            "z2": 0.605,
+            "z4": 0.717,
+            "clip": 0.615,
+            "se": 0.572
+          },
+          "modality=X-Ray": {
+            "n": 151,
+            "n_errors": 27,
+            "z2": 0.755,
+            "z4": 0.854,
+            "clip": 0.56,
+            "se": 0.677
+          },
+          "modality=MRI": {
+            "n": 33,
+            "n_errors": 6,
+            "z2": 0.623,
+            "z4": 0.92,
+            "clip": 0.858,
+            "se": 0.676
+          },
+          "finding=generic": {
+            "n": 170,
+            "n_errors": 18,
+            "z2": 0.657,
+            "z4": 0.808,
+            "clip": 0.549,
+            "se": 0.585
+          },
+          "finding=mass": {
+            "n": 16,
+            "n_errors": 5,
+            "z2": 0.655,
+            "z4": 0.727,
+            "clip": 0.709,
+            "se": 0.709
+          }
+        }
+      },
+      "confident": {
+        "n_claims": 364,
+        "n_unsupported": 116,
+        "n_high_confidence": 122,
+        "n_high_and_unanimous": 113,
+        "n_confidently_unsupported": 12,
+        "n_confidently_supported": 101,
+        "n_unanimous_unsupported_any_confidence": 32,
+        "share_4b_disagrees": {
+          "confidently_unsupported": 0.3333,
+          "confidently_supported": 0.1683
+        },
+        "share_clip_below_median": {
+          "confidently_unsupported": 0.75,
+          "confidently_supported": 0.505
+        },
+        "within_high_and_unanimous": {
+          "z4": [
+            0.7087,
+            0.5699,
+            0.8232
+          ],
+          "clip": [
+            0.7644,
+            0.5729,
+            0.8943
+          ]
+        }
+      },
+      "biomedclip": {
+        "n_questions": 546,
+        "discrimination_all_questions": {
+          "ensemble": [
+            0.6131,
+            0.548,
+            0.6822
+          ],
+          "bare": [
+            0.5418,
+            0.4767,
+            0.6012
+          ],
+          "negation": [
+            0.6201,
+            0.558,
+            0.6854
+          ],
+          "normal_reference": [
+            0.6278,
+            0.5677,
+            0.6944
+          ]
+        },
+        "mean_similarity": {
+          "bare": {
+            "pos": 0.2699,
+            "neg": 0.2823,
+            "margin": -0.0123
+          },
+          "negation": {
+            "pos": 0.3546,
+            "neg": 0.3602,
+            "margin": -0.0056
+          },
+          "normal_reference": {
+            "pos": 0.3546,
+            "neg": 0.3492,
+            "margin": 0.0054
+          }
+        },
+        "family_spearman": {
+          "bare~negation": 0.3864,
+          "bare~normal_reference": 0.2616,
+          "negation~normal_reference": 0.8108
+        },
+        "agreement_with_2b": {
+          "spearman_clip_z2": 0.1928,
+          "same_sign_share": 0.5201
+        },
+        "by_modality": {
+          "CT": {
+            "n": 47,
+            "auroc": 0.729
+          },
+          "MRI": {
+            "n": 64,
+            "auroc": 0.907
+          },
+          "X-Ray": {
+            "n": 173,
+            "auroc": 0.554
+          },
+          "unstated": {
+            "n": 262,
+            "auroc": 0.616
+          }
+        },
+        "synonyms": {
+          "n_questions_with_synonyms": 386,
+          "mean_within_question_sd_of_margin": 0.0118,
+          "mean_abs_negation_margin": 0.0244,
+          "by_synonym": {
+            "abnormal finding": {
+              "n": 280,
+              "auroc": 0.613,
+              "auroc_negation_family_same_questions": 0.586,
+              "spearman_with_negation_family": 0.884
+            },
+            "air in the pleural space": {
+              "n": 9,
+              "auroc": 0.15,
+              "auroc_negation_family_same_questions": 0.1,
+              "spearman_with_negation_family": 0.798
+            },
+            "bleeding": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "bone fracture": {
+              "n": 14,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.832
+            },
+            "bone fractures": {
+              "n": 9,
+              "auroc": 0.875,
+              "auroc_negation_family_same_questions": 0.875,
+              "spearman_with_negation_family": 1.0
+            },
+            "broken bone": {
+              "n": 14,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.748
+            },
+            "broken bones": {
+              "n": 9,
+              "auroc": 0.75,
+              "auroc_negation_family_same_questions": 0.875,
+              "spearman_with_negation_family": 0.95
+            },
+            "collapsed lung": {
+              "n": 9,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.1,
+              "spearman_with_negation_family": 0.866
+            },
+            "collapsed lung tissue": {
+              "n": 3,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 1.0
+            },
+            "consolidation": {
+              "n": 9,
+              "auroc": 0.778,
+              "auroc_negation_family_same_questions": 0.778,
+              "spearman_with_negation_family": 0.95
+            },
+            "disease": {
+              "n": 280,
+              "auroc": 0.637,
+              "auroc_negation_family_same_questions": 0.586,
+              "spearman_with_negation_family": 0.893
+            },
+            "enlarged cardiac silhouette": {
+              "n": 10,
+              "auroc": 0.857,
+              "auroc_negation_family_same_questions": 0.762,
+              "spearman_with_negation_family": 0.841
+            },
+            "enlarged heart": {
+              "n": 10,
+              "auroc": 0.905,
+              "auroc_negation_family_same_questions": 0.762,
+              "spearman_with_negation_family": 0.841
+            },
+            "fluid accumulation": {
+              "n": 7,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.709
+            },
+            "fluid in the pleural space": {
+              "n": 14,
+              "auroc": 0.538,
+              "auroc_negation_family_same_questions": 0.385,
+              "spearman_with_negation_family": 0.969
+            },
+            "hematoma": {
+              "n": 4,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 1.0
+            },
+            "lesion": {
+              "n": 17,
+              "auroc": 0.894,
+              "auroc_negation_family_same_questions": 0.848,
+              "spearman_with_negation_family": 0.852
+            },
+            "lung collapse": {
+              "n": 3,
+              "auroc": 0.0,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.5
+            },
+            "lung infection": {
+              "n": 9,
+              "auroc": 0.778,
+              "auroc_negation_family_same_questions": 0.778,
+              "spearman_with_negation_family": 0.85
+            },
+            "malignancy": {
+              "n": 3,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 0.5
+            },
+            "malignant tumor": {
+              "n": 3,
+              "auroc": 1.0,
+              "auroc_negation_family_same_questions": 1.0,
+              "spearman_with_negation_family": 1.0
+            },
+            "mass": {
+              "n": 2,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "neoplasm": {
+              "n": 2,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": NaN
+            },
+            "pathology": {
+              "n": 280,
+              "auroc": 0.682,
+              "auroc_negation_family_same_questions": 0.586,
+              "spearman_with_negation_family": 0.842
+            },
+            "pleural effusion": {
+              "n": 14,
+              "auroc": 0.231,
+              "auroc_negation_family_same_questions": 0.385,
+              "spearman_with_negation_family": 0.987
+            },
+            "pulmonary nodule": {
+              "n": 5,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.9
+            },
+            "small round lesion": {
+              "n": 5,
+              "auroc": 0.5,
+              "auroc_negation_family_same_questions": 0.5,
+              "spearman_with_negation_family": 0.9
+            },
+            "swelling": {
+              "n": 7,
+              "auroc": NaN,
+              "auroc_negation_family_same_questions": NaN,
+              "spearman_with_negation_family": 0.636
+            },
+            "tumor": {
+              "n": 17,
+              "auroc": 0.803,
+              "auroc_negation_family_same_questions": 0.848,
+              "spearman_with_negation_family": 0.966
+            }
+          }
+        }
+      }
+    }
+  },
+  "costs": {
+    "qwen2b": {
+      "model_load_s": 10.06,
+      "gpu_allocated_after_load_mb": 4059,
+      "rss_before_load_mb": 634,
+      "after_load_rss_mb": 875,
+      "after_load_peak_rss_mb": 2060,
+      "end_peak_rss_mb": 2064,
+      "peak_gpu_mb": 5728,
+      "failed_operations": 0,
+      "records": 812,
+      "L1": {
+        "n": 546,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 1.456,
+        "warm_latency_mean_s": 0.2444,
+        "warm_latency_median_s": 0.2429,
+        "wall_mean_s": 0.264,
+        "input_tokens_mean": 425.3,
+        "visual_tokens_mean": 398.5,
+        "output_tokens_mean": 2.0,
+        "peak_gpu_mb_max": 4229
+      },
+      "L2": {
+        "n": 364,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 0.391,
+        "warm_latency_mean_s": 0.4542,
+        "warm_latency_median_s": 0.475,
+        "wall_mean_s": 0.4839,
+        "input_tokens_mean": 979.9,
+        "visual_tokens_mean": 941.8,
+        "output_tokens_mean": 2.0,
+        "peak_gpu_mb_max": 4327
+      },
+      "L3": {
+        "n": 364,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 0.196,
+        "warm_latency_mean_s": 0.1967,
+        "warm_latency_median_s": 0.1979,
+        "wall_mean_s": 0.2126,
+        "input_tokens_mean": 268.6,
+        "visual_tokens_mean": 235.5,
+        "output_tokens_mean": 2.0,
+        "peak_gpu_mb_max": 4156
+      },
+      "semantic_entropy@T1": {
+        "n": 364,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 0.972,
+        "warm_latency_mean_s": 1.2149,
+        "warm_latency_median_s": 1.3663,
+        "wall_mean_s": 1.2366,
+        "input_tokens_mean": 453.8,
+        "visual_tokens_mean": 426.7,
+        "output_tokens_mean": 30.0,
+        "peak_gpu_mb_max": 5728
+      }
+    },
+    "qwen4b": {
+      "model_load_s": 26.16,
+      "gpu_allocated_after_load_mb": 4616,
+      "rss_before_load_mb": 634,
+      "after_load_rss_mb": 999,
+      "after_load_peak_rss_mb": 2396,
+      "end_peak_rss_mb": 2396,
+      "peak_gpu_mb": 4897,
+      "failed_operations": 0,
+      "records": 812,
+      "L1": {
+        "n": 546,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 2.241,
+        "warm_latency_mean_s": 0.5903,
+        "warm_latency_median_s": 0.5815,
+        "wall_mean_s": 0.6045,
+        "input_tokens_mean": 425.3,
+        "visual_tokens_mean": 398.5,
+        "output_tokens_mean": 2.0,
+        "peak_gpu_mb_max": 4896
+      }
+    },
+    "biomedclip": {
+      "model_load_s": 10.11,
+      "gpu_allocated_after_load_mb": 750,
+      "rss_before_load_mb": 634,
+      "after_load_rss_mb": 724,
+      "after_load_peak_rss_mb": 2242,
+      "end_peak_rss_mb": 2242,
+      "peak_gpu_mb": 875,
+      "failed_operations": 0,
+      "records": 812,
+      "biomedclip": {
+        "n": 546,
+        "failure_rate": 0.0,
+        "cold_first_latency_s": 0.897,
+        "warm_latency_mean_s": 0.0258,
+        "warm_latency_median_s": 0.0184,
+        "wall_mean_s": 0.0259,
+        "input_tokens_mean": 0.0,
+        "visual_tokens_mean": 196.0,
+        "output_tokens_mean": 0.0,
+        "peak_gpu_mb_max": 875
+      }
+    },
+    "warm_gpu_seconds_per_claim": {
+      "E0": 0.2444,
+      "E1": 0.5903,
+      "E2": 0.0258,
+      "E3": 0.2702,
+      "E4": 0.8347,
+      "E5": 0.8605,
+      "E6": 1.4593,
+      "E7": 0.6986
+    },
+    "calls_per_claim": {
+      "E0": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 2,
+      "E4": 2,
+      "E5": 3,
+      "E6": 2,
+      "E7": 2
+    }
+  },
+  "reproducibility_vs_sprint2": {
+    "n_items": 262,
+    "max_abs_delta_L1_logodds": 0.0,
+    "semantic_entropy_identical_samples": "164/164"
+  },
+  "quantization": {
+    "nf4": {
+      "n_items": 40,
+      "model_load_s": 20.29,
+      "gpu_allocated_after_load_mb": 2775,
+      "after_load_peak_rss_mb": 2305,
+      "end_peak_rss_mb": 2305,
+      "peak_gpu_mb": 3015,
+      "failed_operations": 0,
+      "warm_latency_median_s": 0.4091,
+      "repeat_answers_identical": "40/40",
+      "repeat_max_abs_delta_logodds": 0.0
+    },
+    "int8": {
+      "n_items": 40,
+      "model_load_s": 26.78,
+      "gpu_allocated_after_load_mb": 4616,
+      "after_load_peak_rss_mb": 2400,
+      "end_peak_rss_mb": 2400,
+      "peak_gpu_mb": 4879,
+      "failed_operations": 0,
+      "warm_latency_median_s": 0.8311,
+      "repeat_answers_identical": "40/40",
+      "repeat_max_abs_delta_logodds": 0.0
+    },
+    "nf4_vs_int8": {
+      "n": 40,
+      "spearman_logodds": 0.9004,
+      "answer_sign_agreement": 0.95
+    },
+    "cross_process_int8_max_abs_delta_vs_main_run": 0.0
+  }
+}

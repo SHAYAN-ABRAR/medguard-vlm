@@ -22,6 +22,7 @@ This repository is a medical-AI research prototype. The principal researcher is 
 - **Splits.** Preserve official splits. Never tune or select anything on an official test split; the VQA-RAD test split is untouched and must stay so until Phase C is approved.
 - **The pilot's evaluation half is now spent.** Any changed method needs fresh, unseen data.
 - **Development data** for Sprint 2+ is the pilot's calibration partition (and approved new sources). Mark such runs `phase=development`; tag `pilot-v1.0.1` freezes the pilot.
+- **SLAKE (Sprint 3)** is development data: `slake_dev_a` for exploration, `slake_dev_b` for one replication. Neither may later be presented as confirmatory evaluation. Its official test split is never read.
 - **Labels.** Never present synthetic labels as radiologist-verified.
 - **Patient identifiers.** Where patient identifiers are unavailable (VQA-RAD, SLAKE, PMC-VQA), say so; do not claim patient-level separation.
 - **Pilot vs confirmatory.** The run tracker's `phase` must be `pilot`, `confirmatory`, `test` or `debug`, and results are labelled with it. Keep unfavourable and failed runs (`experiments/registry.csv`, amendment logs).
@@ -51,6 +52,7 @@ Always use the project interpreter: `.venv/Scripts/python.exe` (Python 3.12; the
 
 - **YAML 1.1 booleans.** An unquoted `yes` becomes boolean `true`. Quote answer strings in configs; the runner type-checks them.
 - **transformers 5.x.** Pass `dtype=` (not `torch_dtype=`) and quantize only via `BitsAndBytesConfig`. Load with `use_kernels=False`, and keep `HF_HUB_OFFLINE=1` during runs.
+- **Model cache.** Qwen3-VL-4B (8.9 GB) lives on G: through a directory junction from the default Hugging Face cache. It needs `--precision int8|nf4`, because its bf16 weights exceed 8 GB of VRAM.
 - **Memory.** The machine has 16 GB RAM, often with under 2 GB free, and 8 GB of VRAM. Load one model at a time and stop programs you started when they finish.
 - **Generated files.** `data/synthetic_fixtures/` is produced by `src/datasets/synthetic_fixtures.py`; a test checks the committed copy matches the generator. Regenerate rather than hand-edit.
 - **Validator results.** A check that had nothing to inspect returns `NOT_APPLICABLE`, never `PASS`.

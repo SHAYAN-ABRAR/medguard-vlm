@@ -12,6 +12,7 @@ Everything here is aggregate, development-data or feasibility work:
 
 - **The pilot is frozen and audited.**
   - Git tag `pilot-v1.0.1` (commit `e50a05c`) is on the private remote; hashes are in [PILOT_AUDIT.md](PILOT_AUDIT.md).
+    - *Correction, 2026-12-17:* the remote is **public**, not private (Sprint 3 security audit, `docs/sprint3/REPOSITORY_SECURITY_AUDIT.md`). It was created private, and its visibility was changed outside Claude Code's sessions.
   - Re-running L1 on 262 development questions reproduced the pilot exactly (262/262 answers, log-odds difference 0.0).
   - Polarity rules: the agent found no clear misclassification in the 181 of 475 used question patterns it checked. A 162-question review sheet is ready for you.
 - **The verification-operation interface is built and run on development data**: 164 claims, 8 operations, 1,410 evidence records, 0 failures.

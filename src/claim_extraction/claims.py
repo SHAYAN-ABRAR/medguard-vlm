@@ -54,6 +54,7 @@ class QuestionItem:
     reference_answer: str                      # canonical "yes" / "no"
     question_type: str | None = None
     phrase_type: str | None = None
+    modality: str | None = None                # source-stated modality (SLAKE); None for older pools
 
     @property
     def abnormal_answer(self) -> str:

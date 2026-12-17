@@ -24,6 +24,7 @@ accelerate>=1.0
 huggingface_hub>=0.34
 safetensors>=0.4
 bitsandbytes>=0.45
+open_clip_torch>=4.3     # BiomedCLIP (independent image-text encoder, Sprint 3)
 
 # Restricted-dataset adapters (DICOM metadata for VinDr-CXR); used locally only
 pydicom>=2.4

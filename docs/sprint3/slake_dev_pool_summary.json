@@ -1,0 +1,68 @@
+{
+  "dataset": "slake",
+  "designation": "development (Sprint 3, exploratory); never confirmatory",
+  "official_splits_used": [
+    "train",
+    "validation"
+  ],
+  "official_test_split": "not read",
+  "language": "en",
+  "rules_version": "2026-12-16.2",
+  "seed": 20261217,
+  "phash_group_bits": 4,
+  "n_questions_en": 5972,
+  "n_images": 546,
+  "n_image_groups": 437,
+  "largest_group_images": 10,
+  "groups_with_2plus_images": 39,
+  "n_closed_yes_no": 2039,
+  "polarity_counts": {
+    "unclassified": 1152,
+    "no_is_abnormal": 231,
+    "yes_is_abnormal": 319,
+    "excluded": 337
+  },
+  "n_usable": 550,
+  "partitions": {
+    "dev_a": {
+      "n_questions": 284,
+      "n_groups": 166,
+      "n_images": 172,
+      "by_modality": {
+        "CT": 47,
+        "MRI": 64,
+        "X-Ray": 173
+      },
+      "by_polarity": {
+        "no_is_abnormal": 125,
+        "yes_is_abnormal": 159
+      },
+      "by_content_type": {
+        "Abnormality": 284
+      },
+      "reference_abnormal": 210
+    },
+    "dev_b": {
+      "n_questions": 266,
+      "n_groups": 152,
+      "n_images": 155,
+      "by_modality": {
+        "MRI": 53,
+        "CT": 46,
+        "X-Ray": 167
+      },
+      "by_polarity": {
+        "no_is_abnormal": 106,
+        "yes_is_abnormal": 160
+      },
+      "by_content_type": {
+        "Abnormality": 265,
+        "Modality": 1
+      },
+      "reference_abnormal": 198
+    }
+  },
+  "groups_straddling_partitions": 0,
+  "pool_file": "data/manifests/sprint3_question_pool_slake_dev.jsonl",
+  "pool_sha256": "d499816266a2ca295dbd361f2fa2764b92499222b4e2c2deb9a847dc71a26c16"
+}

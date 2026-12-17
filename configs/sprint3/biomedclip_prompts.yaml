@@ -1,0 +1,52 @@
+# BiomedCLIP image-text prompts, Sprint 3 (exploratory development only).
+# Fixed on 2026-12-17 BEFORE any BiomedCLIP score was computed. The wording was chosen by
+# the implementer (Claude Code) from common radiology usage. It is NOT clinically reviewed.
+# Primary score = mean margin over the three families (a prompt ensemble), so no family is
+# selected on results. Synonyms are used only for the synonym-sensitivity analysis.
+model:
+  repo: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+  revision: 9f341de24bfb00180f1b847274256e9b65a3a32e
+context:          # "{modality} of the {region}"; VQA-RAD states no modality -> "radiology image"
+  modality: {"X-Ray": "X-ray", "CT": "CT scan", "MRI": "MRI scan", default: "radiology image"}
+  region: {CHEST: chest, Lung: chest, Chest_heart: chest, Chest_lung: chest, Chest_mediastinal: chest,
+           ABD: abdomen, Abdomen: abdomen, "Pelvic Cavity": pelvis, HEAD: head, Brain: head,
+           Brain_Tissue: head, Brain_Face: head, Neck: neck}
+generic_finding: abnormality      # normality questions and generic abnormality terms
+generic_terms: [abnormal, abnormality, abnormalities, wrong]
+term_map:                          # polarity-lexicon adjectives -> noun phrases (no articles)
+  enlarged: enlargement
+  large in size: enlargement
+  fractured: fracture
+  thickened: thickening
+  dilated: dilation
+  atrophied: atrophy
+  shifted: shift
+  shifting: shift
+  distended: distension
+  inflamed: inflammation
+  flattened: flattening
+  engorged: engorgement
+  cavitary: cavitation
+  interstitial: interstitial lung disease
+  metastatic: metastases
+  ring-enhancement: ring enhancement
+families:
+  negation:         {pos: "{context} showing {finding}", neg: "{context} showing no {finding}"}
+  normal_reference: {pos: "{context} showing {finding}", neg: "a normal {context}"}
+  bare:             {pos: "{finding}", neg: "no {finding}"}
+synonym_family: negation
+synonyms:
+  abnormality: [abnormal finding, pathology, disease]
+  cardiomegaly: [enlarged heart, enlarged cardiac silhouette]
+  effusion: [pleural effusion, fluid in the pleural space]
+  pneumothorax: [air in the pleural space, collapsed lung]
+  pneumonia: [lung infection, consolidation]
+  mass: [tumor, lesion]
+  nodule: [pulmonary nodule, small round lesion]
+  atelectasis: [lung collapse, collapsed lung tissue]
+  edema: [swelling, fluid accumulation]
+  fracture: [broken bone, bone fracture]
+  fractures: [broken bones, bone fractures]
+  hemorrhage: [bleeding, hematoma]
+  tumor: [mass, neoplasm]
+  cancer: [malignant tumor, malignancy]

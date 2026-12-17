@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from evaluation.evidence_diversity import incremental_utility, pairwise
+from evaluation.evidence_diversity import _log_loss, crossfit, incremental_utility, pairwise
 from src.adaptive_inference.acquisition import (
     ConfidenceGuidedPolicy, CostGuidedPolicy, FixedOrderPolicy, RandomPolicy, UtilityGuidedPolicy, simulate,
 )
@@ -48,3 +48,12 @@ def test_policies_respect_budget_and_prefer_informative_evidence():
     assert picked_new > 0.5          # with one extra call allowed, utility guidance buys evidence
     none = simulate(FixedOrderPolicy([]), X, y, g, cost, budget=1.0, k=4)
     assert np.all(none["n_ops"] == 1) and np.all(none["cost"] == pytest.approx(1.0))
+
+
+def test_crossfit_scaling_keeps_a_small_scale_feature_informative():
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 2, 200).astype(float)
+    X = {"tiny": (y + rng.normal(0, 0.5, 200)) * 0.01}   # predictive, but on an encoder-margin scale
+    g = np.arange(200).astype(str)
+    raw, scaled = crossfit(X, y, g, ["tiny"]), crossfit(X, y, g, ["tiny"], scale=True)
+    assert _log_loss(scaled, y) < _log_loss(raw, y) - 0.05   # unscaled L2 shrinks it towards the base rate

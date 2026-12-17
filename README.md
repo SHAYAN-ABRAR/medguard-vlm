@@ -16,6 +16,8 @@ Start with [docs/handoff/RESEARCH_HANDOFF.md](docs/handoff/RESEARCH_HANDOFF.md):
 
 **Sprint 2 (2026-12-16):** pilot frozen as git tag `pilot-v1.0.1`; evidence-diversity, model and PMC-VQA feasibility work on development data only. Start with [docs/sprint2/RESEARCH_HANDOFF_V2.md](docs/sprint2/RESEARCH_HANDOFF_V2.md).
 
+**Sprint 3 (2026-12-17):** independent evidence (Qwen3-VL-4B, BiomedCLIP) for the primary model's claims, on VQA-RAD development data and a new SLAKE development pool; exploratory only. Start with [docs/sprint3/RESEARCH_HANDOFF_V3.md](docs/sprint3/RESEARCH_HANDOFF_V3.md).
+
 **Pilot in one line.** On VQA-RAD's official training split, with Qwen3-VL-2B-Instruct running locally, we compared three ways of choosing which abnormality claims to keep:
 - calibrated confidence;
 - a fixed second look;
@@ -57,6 +59,9 @@ Run every script with the project interpreter (`.venv/Scripts/python.exe scripts
 | `generate_figures.py --run <experiment_id>` | Aggregate figures for a run |
 | `run_verification_ops.py` | Sprint 2: every verification operation on the development partition (refuses the spent pilot evaluation half) |
 | `analyze_evidence.py --run <experiment_id>` | Sprint 2: costs, semantic entropy, evidence diversity, acquisition policies |
+| `build_slake_dev_pool.py` | Sprint 3: locked SLAKE development pool (train + validation, near-duplicate image groups, `dev_a`/`dev_b`) |
+| `run_sprint3_evidence.py --source qwen2b\|qwen4b\|biomedclip --pools ...` | Sprint 3: one evidence source over development pools (refuses spent and test data) |
+| `analyze_sprint3.py --qwen2b RUN --qwen4b RUN --biomedclip RUN --pools ...` | Sprint 3: E0–E7, complementarity, confidently unsupported claims, BiomedCLIP sensitivity, costs |
 | `polarity_review.py export\|summarize` | Researcher review sheet for the polarity rules, and its summary |
 | `pmc_vqa_inventory.py`, `inspect_remote_zip.py` | PMC-VQA structure, leakage and heuristic modality counts; remote archive sizes without downloading |
 

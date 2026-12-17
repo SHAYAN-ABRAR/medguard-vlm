@@ -88,7 +88,8 @@ def vlm_look(model: VisionLanguageModel, image: Image.Image, question: str, pola
         lp = out.candidate_logprobs or {}
         score = abnormality_logodds({"look_id": name, "lp_yes": lp.get("yes"), "lp_no": lp.get("no")}, polarity)
         return Evidence(name, "vlm_logodds", model.name, score, wall_s=time.perf_counter() - t0,
-                        detail={"answer": canonical_yes_no(out.text), "image_size": res.image_size}, **_costs(res))
+                        detail={"answer": canonical_yes_no(out.text), "image_size": res.image_size,
+                                "lp_yes": lp.get("yes"), "lp_no": lp.get("no")}, **_costs(res))
     except Exception as exc:  # noqa: BLE001 - a failed operation is data, recorded with its status
         return Evidence(name, "vlm_logodds", model.name, None, status="failed", wall_s=time.perf_counter() - t0,
                         detail={"error": f"{type(exc).__name__}: {exc}"[:300]})

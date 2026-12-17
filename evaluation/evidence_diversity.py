@@ -14,6 +14,8 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import pearsonr, spearmanr
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from src.adaptive_inference.acquisition import grouped_folds
 
@@ -50,13 +52,19 @@ def pairwise(X: dict[str, np.ndarray], errors: np.ndarray, coverage: float = 0.7
 
 
 def crossfit(X: dict[str, np.ndarray], y: np.ndarray, groups: np.ndarray, cols: list[str], k: int = 5,
-             seed: int = 0) -> np.ndarray:
-    """Grouped k-fold cross-fitted P(error) from a logistic model on ``cols``."""
+             seed: int = 0, scale: bool = False) -> np.ndarray:
+    """Grouped k-fold cross-fitted P(error) from a logistic model on ``cols``.
+
+    scale=True standardizes features inside each training fold, so the default L2 penalty
+    does not shrink small-scale features (e.g. encoder margins) more than log-odds.
+    Sprint 2 ran without it; the default keeps those results reproducible.
+    """
     Z = np.column_stack([X[c] for c in cols])
     p = np.full(len(y), np.nan)
     for test in grouped_folds(groups, k, seed):
         train = np.setdiff1d(np.arange(len(y)), test)
-        p[test] = LogisticRegression().fit(Z[train], y[train]).predict_proba(Z[test])[:, 1]
+        model = make_pipeline(StandardScaler(), LogisticRegression()) if scale else LogisticRegression()
+        p[test] = model.fit(Z[train], y[train]).predict_proba(Z[test])[:, 1]
     return p
 
 
@@ -66,7 +74,7 @@ def _log_loss(p: np.ndarray, y: np.ndarray) -> float:
 
 
 def incremental_utility(X: dict[str, np.ndarray], y: np.ndarray, groups: np.ndarray, base: list[str], new: str,
-                        coverage: float = 0.7, n_rep: int = 1000, seed: int = 0) -> dict:
+                        coverage: float = 0.7, n_rep: int = 1000, seed: int = 0, scale: bool = False) -> dict:
     """Does ``new`` improve cross-fitted prediction of errors after conditioning on ``base``?
 
     Rows where any needed score is missing are dropped. Intervals: cluster bootstrap over
@@ -74,7 +82,7 @@ def incremental_utility(X: dict[str, np.ndarray], y: np.ndarray, groups: np.ndar
     """
     ok = np.all([np.isfinite(X[c]) for c in base + [new]], axis=0)
     Xo, yo, go = {c: X[c][ok] for c in base + [new]}, y[ok].astype(float), groups[ok]
-    p0, p1 = crossfit(Xo, yo, go, base, seed=seed), crossfit(Xo, yo, go, base + [new], seed=seed)
+    p0, p1 = crossfit(Xo, yo, go, base, seed=seed, scale=scale), crossfit(Xo, yo, go, base + [new], seed=seed, scale=scale)
 
     def stats(idx: np.ndarray) -> np.ndarray:
         return np.array([_log_loss(p0[idx], yo[idx]) - _log_loss(p1[idx], yo[idx]),
