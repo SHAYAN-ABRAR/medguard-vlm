@@ -1,0 +1,56 @@
+# Sprint 4 analysis plan: direct models vs a 2B -> 4B cascade.
+# Committed BEFORE any question-level (end-to-end) comparison was computed. Known beforehand from
+# Sprint 3: each model's accuracy and AUROC, the verifier-only results, and cached latencies.
+# Exploratory: every question here is development data already analysed in Sprints 2-3, so no
+# result below is independent validation.
+version: "2026-12-22.1"
+question: >
+  Can adaptive escalation from a small to a larger VLM give a better reliability-compute
+  trade-off than using the larger model directly?
+
+data:                       # every strategy answers the SAME incoming questions
+  vqa_rad: [vqa_rad_dev]
+  slake: [slake_dev_a, slake_dev_b]
+target: the reference answer asserts the abnormality the yes/no question is about
+primary_4b_precision: nf4   # int8 is a sensitivity analysis
+
+coverage: 0.70              # share of incoming questions answered; the rest are abstentions, not negatives
+primary_metric: selective risk (error rate among answered questions) at that coverage, pooled over datasets
+escalation_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+folds: 5                    # by case group (VQA-RAD) or near-duplicate image group (SLAKE)
+repeats: 20                 # fold assignments; metrics are averaged over them
+random_draws: 5             # per repeat, for the random policies
+bootstrap: 2000             # paired cluster bootstrap over groups; folds are not refitted
+seed: 20261222
+calibration: per_dataset    # fitted in the training folds of the same dataset; "pooled" is a sensitivity analysis
+
+strategies:
+  2b_native: generated answer, |log-odds| as confidence
+  4b_native: generated answer, |log-odds| as confidence
+  2b: calibrated P(abnormal | 2B log-odds); answer = P >= 0.5; confidence = |P - 0.5|
+  4b: the same for the 4B. This is the direct-model baseline of the gate (selective prediction with the 4B alone)
+  verify_all: 2B then 4B on every question; P(abnormal | both log-odds)
+  adaptive: 2B on every question; the least confident share f (threshold from the training folds) also gets the 4B, and P(abnormal | both log-odds)
+  random_escalation: as adaptive, but the same number of questions is escalated at random
+  random_routing: each question goes to ONE model by coin flip, at the compute of adaptive(f)
+  router: as random_routing, but chosen by a model of the 4B's expected gain from features known before inference (polarity, generic or specific finding, body region, image size)
+  recheck: 2B, and for its least confident questions a second 2B look at 1024 px, at the compute of adaptive(f)
+
+cost: mean warm GPU seconds per incoming question, measured in Sprint 4 on the same machine state for both models
+f_star: >
+  Chosen from measured COST only: the largest grid fraction >= 0.1 at which the cascade costs at least
+  10% less than direct 4B inference. Mode: streaming with both models resident, if they fit and neither
+  slows down by more than 10%; otherwise batched with one model switch per 1000 questions.
+cost_saving_required: 0.10
+
+gate:                       # differences in the primary metric; negative = cascade better
+  stop_if_any:
+    S1: f_star does not exist
+    S2: no fraction cheaper than direct 4B reaches the 4B's selective risk or lower, and at f_star the cascade is no better than random_routing (pooled point estimates)
+    S3: at f_star the 95% CI of adaptive minus random_escalation includes 0 or lies above it (no distinguishable advantage over random escalation)
+  go_if_all:
+    G1: f_star exists
+    G2: at f_star, adaptive minus 4b <= 0 pooled and in each dataset (point estimates)
+    G3: at f_star, the 95% CI of adaptive minus random_escalation lies below 0 pooled, and the point estimate is below 0 in each dataset
+    G4: at f_star, adaptive is no worse than random_routing, router and recheck at matched compute (pooled point estimates)
+  otherwise: RETHINK
