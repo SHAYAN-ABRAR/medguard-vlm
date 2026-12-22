@@ -475,9 +475,48 @@ def _medvh(root: Path, rng: np.random.Generator) -> dict:
     }
 
 
+def _mimic_ext_mimic_cxr_vqa(root: Path, rng: np.random.Generator) -> dict:
+    """Invented questions about artificial images that reuse the mimic_cxr_jpg fixture's identifiers."""
+    from .adapters.mimic_cxr_jpg import image_relpath
+
+    study = {d: (su, st) for d, st, su, *_ in _MIMIC_DICOMS}
+
+    def rec(split, idx, image, question, answer, semantic="verify", content="presence", attributes=("x",)):
+        su, st = study[image]
+        return {"split": split, "idx": idx, "image_id": image, "question": question, "answer": answer, "content_type": content,
+                "semantic_type": semantic, "template": "synthetic template", "template_program": "program_0",
+                "template_arguments": {"object": {}, "attribute": {str(i): a for i, a in enumerate(attributes)}}, "subject_id": su, "study_id": st}
+
+    base = root / "mimiccxrvqa" / "dataset"
+    _write_json(base / "train.json", [
+        rec("train", 1, "syn-d0001", "Is there pleural effusion?", "yes"), rec("train", 2, "syn-d0001", "Is there pneumothorax?", "no"),
+        rec("train", 3, "syn-d0003", "Is there pleural effusion?", "no"),
+        rec("train", 4, "syn-d0003", "Are there signs of both pleural effusion and pneumonia?", "no", attributes=("a", "b")),
+        rec("train", 5, "syn-d0003", "Is there an endotracheal tube?", "yes"),                        # a device, not an abnormality
+        rec("train", 6, "syn-d0006", "What abnormalities are seen?", ["placeholder a", "placeholder b"], "query", "abnormality", ())])
+    _write_json(base / "valid.json", [
+        rec("valid", 1, "syn-d0002", "Is there pneumothorax?", "yes"),                                # subject 99000001 is also in train
+        rec("valid", 2, "syn-d0005", "Is there pneumonia?", "no")])                                   # its image is missing
+    _write_json(base / "test.json", [rec("test", 1, "syn-d0004", "Is there pleural effusion?", "yes")])
+    for image in ("syn-d0001", "syn-d0002", "syn-d0003", "syn-d0006"):                                # syn-d0005 deliberately absent
+        _save(_pattern(rng), root / image_relpath(*study[image], image))
+    return {
+        "expected_n_samples": 8,
+        "injected": ["subject 99000001 appears in train and valid", "syn-d0005 image missing", "test.json exists but must not be read by default",
+                     "one two-finding question, one device question and one open question that the abnormality filter must drop"],
+        "expected_checks": {
+            "schema_validity": _expect("PASS", 0),
+            "missing_image_files": _expect("FAIL", 1, "syn-d0005"),
+            "split_overlap_by_patient_id": _expect("FAIL", 1, "subject 99000001"),
+            "modality_consistency": _expect("PASS", 0),
+        },
+    }
+
+
 BUILDERS: dict[str, Callable[[Path, np.random.Generator], dict]] = {
     "vqa_rad": _vqa_rad, "slake": _slake, "pmc_vqa": _pmc_vqa, "mimic_cxr_jpg": _mimic_cxr_jpg,
     "chest_imagenome": _chest_imagenome, "rexval": _rexval, "vindr_cxr": _vindr_cxr, "medvh": _medvh,
+    "mimic_ext_mimic_cxr_vqa": _mimic_ext_mimic_cxr_vqa,
 }
 
 

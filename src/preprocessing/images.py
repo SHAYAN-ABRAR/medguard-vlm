@@ -44,11 +44,23 @@ def to_uint8_rgb(im: Image.Image) -> Image.Image:
     return im.convert("RGB")
 
 
-def load_image_rgb(path: str | Path, max_side: int | None = None) -> Image.Image:
-    """Load an image as RGB, optionally downscaling so the longest side <= max_side."""
+def _decode(path: str | Path) -> Image.Image:
+    """Any PIL format, or DICOM with its display window applied (MONOCHROME1 stores bright as low)."""
+    if Path(path).suffix.lower() in (".dcm", ".dicom"):
+        import pydicom
+        from pydicom.pixels import apply_voi_lut
+
+        ds = pydicom.dcmread(path)
+        arr = apply_voi_lut(ds.pixel_array, ds).astype(np.float32)
+        return Image.fromarray(arr.max() - arr if ds.PhotometricInterpretation == "MONOCHROME1" else arr)
     with Image.open(path) as im:
         im.load()
-        rgb = to_uint8_rgb(im)
+        return im.copy()
+
+
+def load_image_rgb(path: str | Path, max_side: int | None = None) -> Image.Image:
+    """Load an image as RGB, optionally downscaling so the longest side <= max_side."""
+    rgb = to_uint8_rgb(_decode(path))
     if max_side and max(rgb.size) > max_side:
         rgb.thumbnail((max_side, max_side), Image.Resampling.BICUBIC)
     return rgb
@@ -58,9 +70,7 @@ def perceptual_hash(path: str | Path, hash_size: int = 8) -> str:
     """64-bit DCT perceptual hash (hex) of the grayscale image."""
     import imagehash
 
-    with Image.open(path) as im:
-        im.load()
-        return str(imagehash.phash(to_uint8_rgb(im).convert("L"), hash_size=hash_size))
+    return str(imagehash.phash(to_uint8_rgb(_decode(path)).convert("L"), hash_size=hash_size))
 
 
 def hamming_hex(a: str, b: str) -> int:

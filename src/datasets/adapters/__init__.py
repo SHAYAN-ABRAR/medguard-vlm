@@ -12,3 +12,4 @@ from . import chest_imagenome  # noqa: F401
 from . import rexval  # noqa: F401
 from . import vindr_cxr  # noqa: F401
 from . import medvh  # noqa: F401
+from . import mimic_ext_mimic_cxr_vqa  # noqa: F401

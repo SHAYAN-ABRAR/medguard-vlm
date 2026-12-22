@@ -1,0 +1,40 @@
+[
+ {
+  "split": "valid",
+  "idx": 1,
+  "image_id": "syn-d0002",
+  "question": "Is there pneumothorax?",
+  "answer": "yes",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000001",
+  "study_id": "99100001"
+ },
+ {
+  "split": "valid",
+  "idx": 2,
+  "image_id": "syn-d0005",
+  "question": "Is there pneumonia?",
+  "answer": "no",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000003",
+  "study_id": "99100004"
+ }
+]

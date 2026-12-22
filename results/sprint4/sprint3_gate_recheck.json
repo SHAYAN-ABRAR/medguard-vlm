@@ -1,0 +1,98 @@
+{
+ "exploration (VQA-RAD dev + SLAKE dev_a)": {
+  "beyond the 2B's confidence (as in Sprint 3)": {
+   "claims": 364,
+   "unsupported": 116,
+   "log_loss_reduction": [
+    0.0904,
+    0.0478,
+    0.1309
+   ],
+   "auroc_without_4b": 0.685,
+   "auroc_with_4b": 0.812
+  },
+  "beyond the 2B's confidence and the question features": {
+   "claims": 364,
+   "unsupported": 116,
+   "log_loss_reduction": [
+    0.0203,
+    -0.0061,
+    0.0461
+   ],
+   "auroc_without_4b": 0.819,
+   "auroc_with_4b": 0.839
+  }
+ },
+ "replication (SLAKE dev_b)": {
+  "beyond the 2B's confidence (as in Sprint 3)": {
+   "claims": 191,
+   "unsupported": 34,
+   "log_loss_reduction": [
+    0.0943,
+    0.0442,
+    0.1409
+   ],
+   "auroc_without_4b": 0.69,
+   "auroc_with_4b": 0.859
+  },
+  "beyond the 2B's confidence and the question features": {
+   "claims": 191,
+   "unsupported": 34,
+   "log_loss_reduction": [
+    0.0245,
+    -0.0019,
+    0.0484
+   ],
+   "auroc_without_4b": 0.862,
+   "auroc_with_4b": 0.887
+  }
+ },
+ "VQA-RAD dev": {
+  "beyond the 2B's confidence (as in Sprint 3)": {
+   "claims": 164,
+   "unsupported": 81,
+   "log_loss_reduction": [
+    0.0455,
+    -0.0407,
+    0.1201
+   ],
+   "auroc_without_4b": 0.56,
+   "auroc_with_4b": 0.701
+  },
+  "beyond the 2B's confidence and the question features": {
+   "claims": 164,
+   "unsupported": 81,
+   "log_loss_reduction": [
+    0.0081,
+    -0.0719,
+    0.0735
+   ],
+   "auroc_without_4b": 0.65,
+   "auroc_with_4b": 0.697
+  }
+ },
+ "SLAKE dev_a": {
+  "beyond the 2B's confidence (as in Sprint 3)": {
+   "claims": 200,
+   "unsupported": 35,
+   "log_loss_reduction": [
+    0.096,
+    0.0511,
+    0.1401
+   ],
+   "auroc_without_4b": 0.692,
+   "auroc_with_4b": 0.856
+  },
+  "beyond the 2B's confidence and the question features": {
+   "claims": 200,
+   "unsupported": 35,
+   "log_loss_reduction": [
+    0.0077,
+    -0.0131,
+    0.0283
+   ],
+   "auroc_without_4b": 0.893,
+   "auroc_with_4b": 0.901
+  }
+ }
+}

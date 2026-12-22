@@ -1,0 +1,35 @@
+{
+ "dataset": "mimic_ext_mimic_cxr_vqa",
+ "synthetic": true,
+ "generator": "src/datasets/synthetic_fixtures.py",
+ "seed": 20261216,
+ "expected_n_samples": 8,
+ "injected": [
+  "subject 99000001 appears in train and valid",
+  "syn-d0005 image missing",
+  "test.json exists but must not be read by default",
+  "one two-finding question, one device question and one open question that the abnormality filter must drop"
+ ],
+ "expected_checks": {
+  "schema_validity": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  },
+  "missing_image_files": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "syn-d0005"
+  },
+  "split_overlap_by_patient_id": {
+   "status": "FAIL",
+   "count": 1,
+   "why": "subject 99000001"
+  },
+  "modality_consistency": {
+   "status": "PASS",
+   "count": 0,
+   "why": ""
+  }
+ }
+}

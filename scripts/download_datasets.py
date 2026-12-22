@@ -24,6 +24,7 @@ import argparse
 import json
 import sys
 import threading
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import _bootstrap  # noqa: F401
@@ -59,6 +60,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=4, help="parallel file downloads (be polite to servers)")
     ap.add_argument("--profile", help="named file subset for datasets that define profiles "
                                       "(e.g. pmc_vqa: metadata | full)")
+    ap.add_argument("--files-from", help="download only the relative paths listed in this file, one per line "
+                                         "(written by plan_fresh_data.py)")
+    ap.add_argument("--into", help="store the files in this registered dataset's folder (images that another dataset refers to)")
     ap.add_argument("--plan-out", default=str(HANDOFF_DIR / "DOWNLOAD_PLAN_DRY_RUN.json"),
                     help="where to write the aggregate dry-run plan (no sample-level data)")
     args = ap.parse_args(argv)
@@ -70,15 +74,19 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"unknown dataset(s): {unknown}; known: {sorted(registry)}")
 
     max_bytes = int(args.max_unapproved_gb * 1e9)
+    only = set(Path(args.files_from).read_text(encoding="utf-8").split()) if args.files_from else None
+    if only is not None and len(names) != 1:
+        ap.error("--files-from needs exactly one --dataset")
     plans = []
     exit_code = 0
     for name in names:
         spec = registry[name]
         provider = spec.source.get("provider")
+        raw_dir = registry[args.into].raw_dir if args.into else spec.raw_dir
         auth = physionet_auth() if provider == "physionet" else None
         session = make_session(auth)
         profile = args.profile if (args.profile and spec.source.get("profiles")) else None
-        plan = build_plan(name, spec.source, spec.raw_dir, session, max_bytes, profile=profile)
+        plan = build_plan(name, spec.source, raw_dir, session, max_bytes, profile=profile, only=only)
         if spec.config_status in (ConfigStatus.LICENSE_UNCLEAR, ConfigStatus.NOT_VERIFIED) and not plan.blocked_reason:
             plan.blocked_reason = f"registry status '{spec.config_status.value}': download disabled until verified"
         if spec.config_status == ConfigStatus.REQUIRES_APPROVAL_LARGE_DOWNLOAD:
@@ -111,13 +119,13 @@ def main(argv: list[str] | None = None) -> int:
             exit_code = max(exit_code, 2)
             continue
 
-        ensure_dir(spec.raw_dir)
+        ensure_dir(raw_dir)
         results: dict[str, str] = {}
         local = threading.local()
 
         # OSF throttles anonymous per-file downloads (HTTP 429): fetch configured
         # folders as one zip and verify each member against the API hashes.
-        pending = [rf for rf in plan.files if not verify_file(safe_join(spec.raw_dir, rf.relative_path), rf)[0]]
+        pending = [rf for rf in plan.files if not verify_file(safe_join(raw_dir, rf.relative_path), rf)[0]]
         if provider == "osf" and spec.source.get("osf_zip_folders"):
             folders = osf_top_level_folders(spec.source["osf_node"], session)
             for folder in spec.source["osf_zip_folders"]:
@@ -125,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
                 if members and folder in folders:
                     try:
                         results.update(download_osf_folder_zip(spec.source["osf_node"], folder, folders[folder],
-                                                               members, spec.raw_dir, session))
+                                                               members, raw_dir, session))
                     except Exception as exc:  # noqa: BLE001 - fall back to per-file downloads
                         print(f"   folder zip failed ({type(exc).__name__}); falling back to per-file downloads")
         plan_files = [rf for rf in pending if not results.get(rf.relative_path, "").startswith("downloaded")]
@@ -136,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         def fetch(rf, bar):
             if not hasattr(local, "session"):
                 local.session = make_session(auth)  # one session per worker thread
-            return download_file(rf, spec.raw_dir, local.session, progress=bar.update)
+            return download_file(rf, raw_dir, local.session, progress=bar.update)
 
         with tqdm(total=plan.remaining_bytes or None, unit="B", unit_scale=True, desc=name) as bar, \
                 ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
@@ -157,10 +165,11 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_extract:
             for rf in plan.files:
                 if rf.extract and rf.relative_path not in failed:
-                    archive = safe_join(spec.raw_dir, rf.relative_path)
+                    archive = safe_join(raw_dir, rf.relative_path)
                     n = safe_extract(archive, archive.parent)  # extract next to the archive
                     results[rf.relative_path] += f"; extracted {n} files"
-        manifest = write_manifest(spec.raw_dir, name, spec.version, spec.source, results, plan)
+        manifest = write_manifest(raw_dir, name, spec.version, spec.source, results, plan,
+                                  *([f"_download_manifest_{name}.json"] if args.into else []))   # keep the host dataset's own record
         ok = len(results) - len(failed)
         print(f"   done: {ok}/{len(plan.files)} files verified; {len(failed)} failed; manifest: {manifest.name}")
 

@@ -18,6 +18,8 @@ Start with [docs/handoff/RESEARCH_HANDOFF.md](docs/handoff/RESEARCH_HANDOFF.md):
 
 **Sprint 3 (2026-12-17):** independent evidence (Qwen3-VL-4B, BiomedCLIP) for the primary model's claims, on VQA-RAD development data and a new SLAKE development pool; exploratory only. Start with [docs/sprint3/RESEARCH_HANDOFF_V3.md](docs/sprint3/RESEARCH_HANDOFF_V3.md).
 
+**Sprint 4 (2026-12-22): STOP/PIVOT.** Escalating uncertain questions from the 2B to the 4B did not beat using the 4B directly. SLAKE's answers turned out to be largely predictable without the image, which also corrects a Sprint 3 result. Start with [docs/sprint4/RESEARCH_HANDOFF_V4.md](docs/sprint4/RESEARCH_HANDOFF_V4.md).
+
 **Pilot in one line.** On VQA-RAD's official training split, with Qwen3-VL-2B-Instruct running locally, we compared three ways of choosing which abnormality claims to keep:
 - calibrated confidence;
 - a fixed second look;
@@ -62,6 +64,9 @@ Run every script with the project interpreter (`.venv/Scripts/python.exe scripts
 | `build_slake_dev_pool.py` | Sprint 3: locked SLAKE development pool (train + validation, near-duplicate image groups, `dev_a`/`dev_b`) |
 | `run_sprint3_evidence.py --source qwen2b\|qwen4b\|biomedclip --pools ...` | Sprint 3: one evidence source over development pools (refuses spent and test data) |
 | `analyze_sprint3.py --qwen2b RUN --qwen4b RUN --biomedclip RUN --pools ...` | Sprint 3: E0–E7, complementarity, confidently unsupported claims, BiomedCLIP sensitivity, costs |
+| `benchmark_sprint4.py --mode load\|resident\|switch\|batch` | Sprint 4: loading, latency, memory and throughput of both models, with the power state |
+| `analyze_sprint4.py`, `recheck_sprint3_gate.py`, `generate_sprint4_figures.py` | Sprint 4: direct models vs the cascade on the same questions, no-image control, gate, figures |
+| `plan_fresh_data.py --dataset ... [--synthetic]` | Balanced, patient-separated question pools and image lists from fresh datasets (real data only in the researcher's own terminal) |
 | `polarity_review.py export\|summarize` | Researcher review sheet for the polarity rules, and its summary |
 | `pmc_vqa_inventory.py`, `inspect_remote_zip.py` | PMC-VQA structure, leakage and heuristic modality counts; remote archive sizes without downloading |
 

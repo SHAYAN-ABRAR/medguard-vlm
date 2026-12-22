@@ -289,7 +289,9 @@ def check_disk(target_dir: Path, remaining_bytes: int, has_archives: bool) -> tu
 # Planning
 # ---------------------------------------------------------------------------
 def build_plan(dataset: str, source: dict[str, Any], target_dir: Path, session: requests.Session,
-               max_unapproved_bytes: int = DEFAULT_MAX_UNAPPROVED_BYTES, profile: str | None = None) -> DownloadPlan:
+               max_unapproved_bytes: int = DEFAULT_MAX_UNAPPROVED_BYTES, profile: str | None = None,
+               only: set[str] | None = None) -> DownloadPlan:
+    """``only``: relative paths to keep (an image list); the size is then estimated from the average file size."""
     provider = source.get("provider", "manual")
     notes: list[str] = []
     if profile:
@@ -319,11 +321,15 @@ def build_plan(dataset: str, source: dict[str, Any], target_dir: Path, session: 
     except requests.RequestException as exc:
         blocked = f"endpoint unreachable: {type(exc).__name__}: {exc}"
 
+    cfg_bytes = source.get("expected_total_bytes") or 0
+    if only is not None and files:
+        kept = [f for f in files if f.relative_path in only]
+        notes.append(f"file list: {len(kept)} of {len(only)} requested files exist in the release")
+        cfg_bytes, files = cfg_bytes * len(kept) / len(files), kept
     total = sum(f.size or 0 for f in files)
     unknown = sum(1 for f in files if f.size is None)
     if unknown:
         notes.append(f"{unknown} file(s) without published size; disk estimate uses config size if provided")
-        cfg_bytes = (source.get("expected_total_bytes") or 0)
         total = max(total, int(cfg_bytes))
     present = 0
     for f in files:
@@ -451,7 +457,7 @@ def safe_extract(archive: Path, dest_dir: Path, max_total_bytes: int = 64 * 1024
 
 
 def write_manifest(target_dir: Path, dataset: str, version: str, source: dict[str, Any],
-                   results: dict[str, str], plan: DownloadPlan) -> Path:
+                   results: dict[str, str], plan: DownloadPlan, file_name: str = MANIFEST_NAME) -> Path:
     manifest = {
         "dataset": dataset,
         "version": version,
@@ -466,7 +472,7 @@ def write_manifest(target_dir: Path, dataset: str, version: str, source: dict[st
             for f in plan.files
         ],
     }
-    path = target_dir / MANIFEST_NAME
+    path = target_dir / file_name
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
     return path

@@ -1,5 +1,7 @@
 # Scientific decision gate (Sprint 3, task 11)
 
+> **Correction, 2026-12-22 (Sprint 4).** The result below does not survive a control added later. Once the question type, body region and image size are in the baseline, the 4B's log-loss reduction falls from 0.090 to 0.020 [−0.006, 0.046] on exploration, and from 0.094 to 0.025 [−0.002, 0.048] on SLAKE dev_b. Both intervals include 0. SLAKE's answers can largely be predicted without looking at the image, so it was not a sound replication set for visual reliability. See `docs/sprint4/SCIENTIFIC_DECISION_GATE.md` §3. The original text is kept unchanged.
+
 **Criterion.** Fixed in EXPERIMENT_LOG.md §1 before any Sprint 3 result existed. A source shows *credible exploratory incremental value* only if both hold:
 1. On the pooled exploration set (VQA-RAD dev + SLAKE dev_a), adding it to E0 lowers cross-fitted log-loss with a 95% interval above 0.
 2. On SLAKE dev_b, the point estimate of that reduction is also above 0.

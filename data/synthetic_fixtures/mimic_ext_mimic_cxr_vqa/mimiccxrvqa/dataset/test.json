@@ -1,0 +1,21 @@
+[
+ {
+  "split": "test",
+  "idx": 1,
+  "image_id": "syn-d0004",
+  "question": "Is there pleural effusion?",
+  "answer": "yes",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000002",
+  "study_id": "99100003"
+ }
+]

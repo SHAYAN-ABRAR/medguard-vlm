@@ -1,0 +1,118 @@
+[
+ {
+  "split": "train",
+  "idx": 1,
+  "image_id": "syn-d0001",
+  "question": "Is there pleural effusion?",
+  "answer": "yes",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000001",
+  "study_id": "99100001"
+ },
+ {
+  "split": "train",
+  "idx": 2,
+  "image_id": "syn-d0001",
+  "question": "Is there pneumothorax?",
+  "answer": "no",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000001",
+  "study_id": "99100001"
+ },
+ {
+  "split": "train",
+  "idx": 3,
+  "image_id": "syn-d0003",
+  "question": "Is there pleural effusion?",
+  "answer": "no",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000002",
+  "study_id": "99100002"
+ },
+ {
+  "split": "train",
+  "idx": 4,
+  "image_id": "syn-d0003",
+  "question": "Are there signs of both pleural effusion and pneumonia?",
+  "answer": "no",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "a",
+    "1": "b"
+   }
+  },
+  "subject_id": "99000002",
+  "study_id": "99100002"
+ },
+ {
+  "split": "train",
+  "idx": 5,
+  "image_id": "syn-d0003",
+  "question": "Is there an endotracheal tube?",
+  "answer": "yes",
+  "content_type": "presence",
+  "semantic_type": "verify",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {
+    "0": "x"
+   }
+  },
+  "subject_id": "99000002",
+  "study_id": "99100002"
+ },
+ {
+  "split": "train",
+  "idx": 6,
+  "image_id": "syn-d0006",
+  "question": "What abnormalities are seen?",
+  "answer": [
+   "placeholder a",
+   "placeholder b"
+  ],
+  "content_type": "abnormality",
+  "semantic_type": "query",
+  "template": "synthetic template",
+  "template_program": "program_0",
+  "template_arguments": {
+   "object": {},
+   "attribute": {}
+  },
+  "subject_id": "99000004",
+  "study_id": "99100005"
+ }
+]
