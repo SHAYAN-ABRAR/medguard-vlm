@@ -1,5 +1,7 @@
 # Sprint 4 failure log
 
+> **Clarification, 2026-12-23 (Sprint 5).** "SLAKE" in this document means the 550 closed yes/no abnormality questions used here, 9% of the 5,972 English training and validation questions. The no-image result holds for that subset. It does not show that SLAKE as a whole is visually uninformative. Likewise, the 4B's added value as a Sprint 3 verifier became inconclusive under the no-image control; it was not disproved. The text and numbers below are unchanged.
+
 Failures, deviations and limitations found in Sprint 4, including those that were fixed.
 
 | # | What happened | Effect | Resolution | Status |

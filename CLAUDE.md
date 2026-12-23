@@ -13,6 +13,7 @@ This repository is a medical-AI research prototype. The principal researcher is 
 - **Restricted pipelines are built and tested on artificial data only.** Use the fixtures in `data/synthetic_fixtures/` and the public schemas. The researcher runs real restricted processing in their own authorized terminal, not through Claude Code.
 - **Leave the authorization switch alone.** Inside Claude Code sessions, `MEDGUARD_AUTHORIZED_RESTRICTED_ENV` is forced to `0` by `.claude/settings.json`; never set it to `1` or work around it. Restricted adapters refuse real data unless it is exactly `1`.
 - **Credentials.** Never ask for passwords or tokens, never read `.env`, `~/.netrc` or token files, and never write secrets into code, logs, configs or commits. Report only whether a credential source is present (see `src/datasets/access.py`).
+- **The repository is public**, by the researcher's decision (2026-12-23). Every push needs their authorization for that push. Before it, scan the outgoing commits for credentials, restricted data, identifiers, weights and medical images, and report the result.
 - **Outputs.** Only aggregate, non-identifying numbers may appear in tool output, reports or commits. Use `src/utils/privacy.py` (`aggregate_only`, `RedactingFilter`, `assert_restricted_processing_authorized`).
 - If authorization is missing, mark the dataset `BLOCKED_PENDING_AUTHORIZATION` and move on. Do not work around authentication, training requirements or data use agreements.
 
@@ -22,10 +23,11 @@ This repository is a medical-AI research prototype. The principal researcher is 
 - **Splits.** Preserve official splits. Never tune or select anything on an official test split; the VQA-RAD test split is untouched and must stay so until Phase C is approved.
 - **The pilot's evaluation half is now spent.** Any changed method needs fresh, unseen data.
 - **Development data** for Sprint 2+ is the pilot's calibration partition (and approved new sources). Mark such runs `phase=development`; tag `pilot-v1.0.1` freezes the pilot.
-- **SLAKE (Sprint 3)** is development data: `slake_dev_a` for exploration, `slake_dev_b` for one replication. Neither may later be presented as confirmatory evaluation. Its official test split is never read. **SLAKE cannot measure visual reliability** (Sprint 4): its answers are largely predictable without the image.
+- **SLAKE (Sprint 3)** is development data: `slake_dev_a` for exploration, `slake_dev_b` for one replication. Neither may later be presented as confirmatory evaluation. Its official test split is never read. The 550 yes/no abnormality questions used here are largely predictable from question type, body region and image size (Sprint 4), so **this subset** cannot show whether a model uses the image. Do not extend that to SLAKE as a whole.
 - **No-image control.** Report a predictor that never sees the image (question type, region, image size) next to every model result, and give every compared policy the same inputs.
 - **The development pools are used up.** Label any further analysis of VQA-RAD dev or SLAKE as reuse. Do not tune on them.
-- **Labels.** Never present synthetic labels as radiologist-verified.
+- **Labels.** Never present synthetic labels as radiologist-verified. A missing or unmentioned finding is not a negative: use explicit negative labels only.
+- **Shortcut checks run on development data.** Never rebuild a locked evaluation pool; report any shortcut found in it.
 - **Patient identifiers.** Where patient identifiers are unavailable (VQA-RAD, SLAKE, PMC-VQA), say so; do not claim patient-level separation.
 - **Pilot vs confirmatory.** The run tracker's `phase` must be `pilot`, `confirmatory`, `test` or `debug`, and results are labelled with it. Keep unfavourable and failed runs (`experiments/registry.csv`, amendment logs).
 - **Frozen protocols.** Change one only through a versioned amendment with a reason (see `docs/PILOT_PROTOCOL.md` §14). Never change one silently.

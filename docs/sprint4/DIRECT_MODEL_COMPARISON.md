@@ -1,5 +1,7 @@
 # Direct models against the cascade (Sprint 4, tasks 2 and 4)
 
+> **Clarification, 2026-12-23 (Sprint 5).** "SLAKE" in this document means the 550 closed yes/no abnormality questions used here, 9% of the 5,972 English training and validation questions. The no-image result holds for that subset. It does not show that SLAKE as a whole is visually uninformative. Likewise, the 4B's added value as a Sprint 3 verifier became inconclusive under the no-image control; it was not disproved. The text and numbers below are unchanged.
+
 **Exploratory.** All 812 questions are development data that earlier sprints already analysed. Nothing here is independent validation.
 
 ## 1. Answer

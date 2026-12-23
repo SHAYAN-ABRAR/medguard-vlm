@@ -1,5 +1,7 @@
 # Protocol V2: DRAFT for discussion
 
+> **Superseded, 2026-12-23**, by `docs/sprint5/PROTOCOL_V3_DRAFT.md`. The researcher accepted the stop, did not approve Design B in this form, and asked for a paired design. The rule below that rebuilt the evaluation pool after a failed blind check was wrong, and is corrected in §3 and §8.
+
 **Not final, not approved, not to be run.** Items marked ❓ need the researcher's decision before anything is locked.
 
 The Sprint 4 gate returned STOP/PIVOT for the cascade. This draft therefore holds two designs:
@@ -36,7 +38,7 @@ The Sprint 4 gate returned STOP/PIVOT for the cascade. This draft therefore hold
 
 - **Patients never cross partitions** in MIMIC. VinDr removed patient IDs, so separation there is by image and near-duplicate group. That is a stated limitation.
 - **Partitions are locked by hash** before any model runs, and the evaluation part is used once.
-- **Blind check first.** If guessing from the wording gets more than 55% of the evaluation questions right, the pool is rebuilt before any model sees it.
+- **Blind check on development data only.** *Corrected 2026-12-23:* this rule used to rebuild the evaluation pool when guessing got more than 55% right. Rebuilding a test pool until it looks good is itself a form of tuning. Shortcut checks now run on development data, and shortcuts found in a locked evaluation pool are reported as a result.
 - **Not eligible:** VQA-RAD dev, SLAKE dev_a and dev_b, the spent pilot half, and any image duplicated in them.
 
 ## 4. Policies
@@ -108,7 +110,8 @@ On VQA-RAD the observed gap was 18.4 [9.6, 27.8] points, so a gap of that size w
 |---|---|
 | A cached prediction does not reproduce | Stop and find the cause |
 | More than 1% of calls fail or cannot be parsed | Stop, fix, and restart on untouched data |
-| The blind check fails | Rebuild the pool before any model runs |
+| The blind check fails on development data | Fix the matching rules before the evaluation pool is locked |
+| The locked evaluation pool turns out to contain shortcuts | Report it. The pool is not rebuilt (*corrected 2026-12-23*) |
 | A patient or duplicate image is found across partitions | Discard the evaluation result |
 | Design A: the calibration data show no gain over random escalation | Do not open the evaluation partition |
 | Any look at evaluation results before the lock | The evaluation is spent and must be replaced |

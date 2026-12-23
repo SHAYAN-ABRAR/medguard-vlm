@@ -1,5 +1,7 @@
 # Research handoff v4: Sprint 4 (direct-model comparison and cascade feasibility)
 
+> **Clarification, 2026-12-23 (Sprint 5).** "SLAKE" in this document means the 550 closed yes/no abnormality questions used here, 9% of the 5,972 English training and validation questions. The no-image result holds for that subset. It does not show that SLAKE as a whole is visually uninformative. Likewise, the 4B's added value as a Sprint 3 verifier became inconclusive under the no-image control; it was not disproved. The text and numbers below are unchanged.
+
 **Date:** 2026-12-22. **From:** Claude Code. **To:** Shayan Abrar.
 
 **Exploratory.** Every question was reused from earlier sprints. No official test data and no restricted data were read, no confirmatory experiment was run, and Protocol V2 is a draft.

@@ -1,5 +1,7 @@
 # Data acquisition plan (Sprint 4, task 6)
 
+> **Partly superseded, 2026-12-23**, by `docs/sprint5/MATCHED_PAIR_PROTOCOL.md`. The VinDr-CXR question builder described here treated a missing box as "finding absent"; it has been replaced by a builder that needs an explicit negative label from every reader. "SLAKE" below means the 550 questions this project used.
+
 **Status: BLOCKED_PENDING_AUTHORIZATION.** PhysioNet credentialing is awaiting approval. No restricted file was downloaded, opened or requested. Everything below was built from public documentation and tested on **artificial fixtures only**.
 
 ## 1. What is ready
