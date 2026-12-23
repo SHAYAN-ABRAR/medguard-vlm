@@ -63,16 +63,18 @@
 
 ## 5. The published evidence disagrees
 
-This is the best argument for the study, and the reason its outcome cannot be assumed.
+So the outcome of the study cannot be assumed. Part of the disagreement may be built into how the question was asked.
 
 - **2606.17710 reversed itself.** Versions 1 and 2 (June 2026) said image-dependent answers were *more* confident. Version 3 (October) says *less*, without mentioning the change. Version 1 appears to have averaged the probability of "yes" even for "no" answers (our inference).
 - **VinDr-Ground-VQA points the other way.** The marked region matters more when the model's "yes" is stronger.
 - **BICR found answers that ignore the image to be *more* accurate** than the rest on its mixed benchmark (Qwen3-VL-8B: 73.5% against 65.9%). A well-calibrated score should then keep them. On matched pairs such answers are right exactly half the time, so the two explanations separate.
+- **Two of these results need not disagree (our inference, not in either paper).** 2606.17710 v3 counts answers that *change* when the marked region is hidden. VinDr-Ground-VQA measures *how far* the log-odds fall. We simulated a plain reader that uses the finding on every film, with some noise. It shows both patterns: 77% confidence for answers that change against 93% for those that do not, and a larger fall when its "yes" is stronger (correlation 0.42). The reason is simple: an answer close to the boundary is easier to tip. The image-only classifier in 2606.17710 never sees the question text, and it shows the same gap (68.7 against 91.2).
+- **What follows:** lower confidence in answers that change under a mask does not by itself show that confidence prefers shortcuts. Pairs of different films avoid this link, but they can only judge findings, not single films (PROTOCOL_V3_DRAFT.md §3).
 
 ## 6. What this means for our claims
 
 - **Not new:** opposite-label swaps, matched pairs, right-on-both scoring, the share of right answers that follow the label, blank-image controls, selective risk, Platt scaling.
-- **Our "follow share" is the published "OFR"** of 2606.17710, computed on both films of a pair. Our "net follow share" is its "SSP". Cite both as such.
+- **Our "follow share" is the published "OFR"** of 2606.17710, computed on both films of a pair. Our "net follow share", the basis of the recommended endpoint, is its "SSP". Cite both as such.
 - **Different from the closest papers:** labels come from three radiologists reading each film, not from reports; pairs are matched on more than the view; and kept answers are compared with all answers, at fixed coverage and at a threshold frozen beforehand.
 - **Weak point:** two small general-purpose models. The closest papers test five to eight. A reviewer will ask for medical models.
 

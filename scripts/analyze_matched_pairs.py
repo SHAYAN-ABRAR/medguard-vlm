@@ -23,7 +23,7 @@ from src.utils.config import load_yaml
 from src.utils.privacy import RestrictedDataError
 
 MIN_PAIRS_PER_FINDING = 20                                  # with fewer, a 95% interval is wider than 40 points
-SHOWN = ("both_correct", "both_correct_kept", "gain", "follow_share", "follow_share_kept", "follow_share_gain", "same_label_flips_kept", "net_follow_kept", "same_answer", "same_answer_kept", "error", "error_kept",
+SHOWN = ("both_correct", "both_correct_kept", "gain", "follow_share", "follow_share_kept", "follow_share_gain", "net_follow", "net_follow_kept", "net_follow_gain", "same_answer", "same_answer_kept", "error", "error_kept",
          "missed", "false_alarm", "finding_auroc")
 
 

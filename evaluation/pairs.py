@@ -7,15 +7,19 @@ the smaller of its two confidences. Ranking uses Z only, never the reference.
 
 * both correct: the answer is right on both films, so it changed when the finding did.
 * same answer: one answer for both films, right on one of them whatever the reason.
-* gain (proposed primary endpoint): both-correct rate among the kept pairs minus the rate among
+* gain (the endpoint in the Sprint 5 brief): both-correct rate among the kept pairs minus the rate among
   all pairs. The second term is the exact expectation of keeping the same number at random.
+  It also rises when confidence merely tracks correctness.
 * follow share: of the right answers, those whose partner film was answered correctly too, so they changed
-  with the label (OFR in arXiv:2606.17710). It falls under selection when confidence prefers fixed answers;
-  the gain can rise all the same, because it also rises when confidence merely tracks correctness.
+  with the label (OFR in arXiv:2606.17710). Answers that change at random raise it as well.
 * same-label flips: of the right answers, those that another film with the same finding and label would have
-  changed (1 - UAR there). Answers that change at random raise the follow share too; only the difference, the
-  net follow share (SSP there), tells them from answers that follow the finding. It is 0 for a model that never
-  reads the finding, unless its answers come from traits the pairs are matched on, which pull it below 0.
+  changed (1 - UAR there).
+* net follow share: follow share minus same-label flips (SSP there). For one finding it is sensitivity +
+  specificity - 1, so over all findings it says how well the model tells apart the findings its right answers
+  are about. Its change under selection is the recommended endpoint. It is 0 for fixed and for random answers;
+  answers driven by traits the pairs are matched on pull it below 0.
+
+The partner film belongs to somebody else, so nothing here shows whether one particular film was read.
 
 The pair-level ranking needs both films of a pair, so it is an audit and not a usable policy;
 ``frozen_policy`` judges each film alone against a threshold fixed on calibration data.
@@ -95,7 +99,8 @@ def pair_metrics(Z: np.ndarray, finding: np.ndarray, coverage: float) -> dict[st
             **everything, **{f"{k}_kept": v for k, v in kept.items()}, "gain": kept["both_correct"] - everything["both_correct"],
             "gain_within_finding": _pairs(Z, within)["both_correct"] - everything["both_correct"],
             "follow_share": follow, "follow_share_kept": follow_kept, "follow_share_gain": follow_kept - follow,
-            "same_label_flips": flips, "same_label_flips_kept": flips_kept, "net_follow": follow - flips, "net_follow_kept": follow_kept - flips_kept}
+            "same_label_flips": flips, "same_label_flips_kept": flips_kept, "net_follow": follow - flips, "net_follow_kept": follow_kept - flips_kept,
+            "net_follow_gain": (follow_kept - flips_kept) - (follow - flips)}
 
 
 def frozen_items(z: np.ndarray, truth: np.ndarray, threshold: float) -> dict[str, float]:

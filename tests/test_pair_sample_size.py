@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 from evaluation.pairs import keep_weight
+from src.utils.paths import RESULTS_DIR
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import pair_sample_size  # noqa: E402
@@ -69,3 +70,19 @@ def test_the_follow_share_plan_matches_simulated_spread():
     detectable = 2.8016 * spread[0.0]                                   # 80% power, two-sided 5%
     assert pair_sample_size.pairs_needed_follow(0.4, 0.5, detectable, 0.7, power=0.8) == pytest.approx(n, rel=0.15)
     assert spread[0.6] < spread[0.0]                                    # planning with uninformative confidence is the careful side
+
+
+def test_pairs_for_the_net_change_follow_from_the_noise_of_the_invented_readers():
+    stored = json.loads((RESULTS_DIR / "sprint5" / "endpoint_check.json").read_text(encoding="utf-8"))["standard_error_at_400_pairs"]["net_follow_gain"]
+    assert pair_sample_size.NET_NOISE == stored["95%"]
+    assert pair_sample_size.pairs_needed_net((1.95996 + 0.84162) * stored["95%"], power=0.8) == pytest.approx(400, abs=1)
+    assert pair_sample_size.pairs_needed_net(0.05, power=0.8, design_effect=1.3) == pytest.approx(1.3 * pair_sample_size.pairs_needed_net(0.05, power=0.8), abs=2)
+
+
+def test_the_plan_is_enough_for_every_measure(tmp_path):
+    pair_sample_size.main(["--out", str(tmp_path / "s.json")])
+    s = json.loads((tmp_path / "s.json").read_text(encoding="utf-8"))
+    for row in s["plan"]:
+        for table in ("pairs_needed", "pairs_needed_follow_share", "pairs_needed_net_follow_share"):
+            same = [r["pairs"] for r in s[table] if r["gain"] == row["gain"] and r["power"] == 0.8 and r["design_effect"] == 1.15 and r.get("both_correct", 0.4) == 0.4]
+            assert len(same) == 1 and row["evaluation_pairs"] >= same[0]

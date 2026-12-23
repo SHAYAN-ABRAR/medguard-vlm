@@ -15,6 +15,11 @@ import endpoint_check  # noqa: E402
 ONE = np.array(["a"] * 1000)
 
 
+@pytest.fixture(scope="module")
+def invented():
+    return {name: endpoint_check.score(*reader) for name, reader in endpoint_check.readers(60000).items()}
+
+
 def test_keep_weight_agrees_with_the_projects_selective_risk_also_under_ties():
     rng = np.random.default_rng(0)
     conf, err = rng.integers(0, 6, 200).astype(float), rng.random(200) < 0.3
@@ -113,16 +118,66 @@ def test_same_label_flips_by_hand():
     assert alone["same_label_flips"] == pytest.approx(1 / 4)
 
 
-def test_random_answers_raise_the_follow_share_but_not_its_net_level():
-    r = {name: pair_metrics(Z, finding, 0.7) for name, (Z, finding) in endpoint_check.readers(60000).items()}
-    blind = r.pop("never reads: random but sure for 3, one fixed answer for 3")
-    assert blind["follow_share_gain"] > 0.05 and blind["gain"] > 0.03 and abs(blind["net_follow_kept"]) < 0.01      # both endpoints are fooled, the check is not
-    assert min(m["net_follow_kept"] for m in r.values()) > 0.1
+def test_the_truth_about_an_invented_reader_by_hand():
+    Z, read = np.array([[5.0, -6.0], [4.0, 1.0]]), np.array([[True, False], [False, True]])
+    # right: 5, -6 and 4, of which one came from reading; half coverage keeps -6 and 5, of which one did
+    assert endpoint_check.score(Z, ONE[:2], read, 0.5)["truth"] == pytest.approx(1 / 2 - 1 / 3)
 
 
-def test_recalibration_can_reverse_the_sign():
-    r = {name: pair_metrics(Z, finding, 0.7)["follow_share_gain"] for name, (Z, finding) in endpoint_check.readers(60000).items()}
-    assert r["reads half the films, very sure of no on the rest"] < -0.03 < 0.03 < r["same, recalibrated"]
+def test_the_net_follow_share_is_how_well_the_findings_behind_the_right_answers_are_told_apart():
+    Z, finding, _ = endpoint_check.readers(60000)["sees 3 findings, very sure of 3 from the question"]
+    right, kept = np.c_[Z[:, 0] > 0, Z[:, 1] <= 0], keep_weight(np.abs(Z).ravel(), 0.7).reshape(-1, 2)
+    youden = np.array([right[finding == f].mean(0).sum() - 1 for f in range(6)])[finding][:, None]               # sensitivity + specificity - 1
+    m = pair_metrics(Z, finding, 0.7)
+    assert m["net_follow"] == pytest.approx((right * youden).sum() / right.sum(), abs=0.01)
+    assert m["net_follow_kept"] == pytest.approx((kept * right * youden).sum() / (kept * right).sum(), abs=0.01)
+    assert m["net_follow_gain"] == pytest.approx(m["net_follow_kept"] - m["net_follow"]) and m["net_follow_gain"] < -0.05
+
+
+def test_the_net_change_stays_silent_where_the_other_measures_mislead(invented):
+    for name, misled in (("reads every film equally well", "gain"), ("never reads: random but sure for 3, one fixed answer for 3", "gain"),
+                         ("never reads: random but sure for 3, one fixed answer for 3", "follow_share_gain"), ("reads half the films, recalibrated", "follow_share_gain")):
+        m = invented[name]
+        assert m["truth"] < 0.005 and m[misled] > 0.03 and abs(m["net_follow_gain"]) < 0.01, name
+
+
+def test_the_net_change_has_the_right_sign_when_confidence_prefers_some_findings(invented):
+    good, bad = invented["sees 3 findings, unsure about 3"], invented["sees 3 findings, very sure of 3 from the question"]
+    assert good["truth"] > 0.05 and good["net_follow_gain"] > 0.05
+    assert bad["truth"] < -0.05 and bad["net_follow_gain"] < -0.05
+
+
+def test_no_measure_from_another_persons_film_shows_which_films_were_read(invented):
+    for name in ("reads half the films, very sure of no on the rest", "reads half the films, unsure no on the rest"):
+        assert abs(invented[name]["truth"]) > 0.1 and abs(invented[name]["net_follow_gain"]) < 0.01, name
+
+
+def test_recalibration_can_reverse_the_follow_share_and_the_gain_but_not_the_net_change(invented):
+    raw, cal = invented["reads half the films, very sure of no on the rest"], invented["reads half the films, recalibrated"]
+    assert all(raw[k] < -0.03 < 0.03 < cal[k] for k in ("gain", "follow_share_gain"))
+    assert abs(raw["net_follow_gain"]) < 0.01 and abs(cal["net_follow_gain"]) < 0.01
+
+
+def test_the_net_change_points_the_wrong_way_less_often_than_the_other_measures():
+    said, wrong = {}, {}
+    for recipe in endpoint_check.RECIPES:
+        for seed in range(40):
+            for rule, (s, w) in endpoint_check.judge((recipe, seed), pairs=3000).get("raw", {}).items():
+                said[rule], wrong[rule] = said.get(rule, 0) + s, wrong.get(rule, 0) + w
+    rate = {rule: wrong[rule] / said[rule] for rule in said}
+    assert said["net follow share"] > 20 and rate["net follow share"] < min(rate["gain"], rate["follow share"])
+
+
+def test_hiding_the_finding_on_the_same_film_is_tied_to_confidence_even_in_a_plain_reader():
+    m = endpoint_check.hide_the_finding(100000)
+    assert m["confidence_if_the_answer_changes"] < m["confidence_if_not"] - 0.05                                # looks as if confidence avoided the finding
+    assert m["correlation_of_log_odds_with_the_drop"] > 0.2                                                     # looks as if it preferred it
+
+
+def test_the_largest_possible_net_change():
+    assert endpoint_check.largest_net_change([0.5] * 6) == pytest.approx(0)                                     # all findings read equally well: it cannot move
+    # best-read finding first, 50% coverage: right answers 0.9 of it, then none of the other -> 0.8 minus (0.9 * 0.8 + 0.5 * 0) / 1.4
+    assert endpoint_check.largest_net_change([0.0, 0.8], 0.5) == pytest.approx(0.8 - 0.72 / 1.4)
 
 
 def rows(n, shift, seed):
@@ -155,15 +210,6 @@ def world(n, prefers_following, seed=0, knows_right=0.6):
     ok = np.c_[(kind == 0) | (kind == 1) & first, (kind == 0) | (kind == 1) & ~first]
     size = np.exp(rng.normal(0, 1, (n, 2)) + knows_right * ok + prefers_following * (kind == 0)[:, None])
     return np.where(ok, size, -size) * [1, -1]
-
-
-def test_the_follow_share_has_the_right_sign_where_the_proposed_endpoint_does_not():
-    r = {name: pair_metrics(Z, finding, 0.7) for name, (Z, finding) in endpoint_check.readers(60000).items()}
-    assert min(r[k]["gain"] for k in ("reads every film equally well", "same, but leans towards no", "sees 3 findings, unsure about 3", "sees 3 findings, fairly sure of 3 from the question")) > 0.005
-    change = {k: m["follow_share_gain"] for k, m in r.items()}
-    assert abs(change["reads every film equally well"]) < 0.005 and abs(change["same, leaning, then recalibrated"]) < 0.005      # nothing to prefer
-    assert change["sees 3 findings, unsure about 3"] > 0.02                                                                      # prefers answers that follow the finding
-    assert max(change[k] for k in ("same, but leans towards no", "sees 3 findings, fairly sure of 3 from the question", "sees 3 findings, very sure of 3 from the question")) < -0.01
 
 
 def test_the_follow_share_by_hand():

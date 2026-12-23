@@ -14,7 +14,9 @@
       "same_label_flips": 0.2119,
       "same_label_flips_kept": 0.2119,
       "net_follow": 0.5756,
-      "net_follow_kept": 0.5758
+      "net_follow_kept": 0.5758,
+      "net_follow_gain": 0.0002,
+      "truth": 0.0
     },
     "same, but leans towards no": {
       "error": 0.2774,
@@ -28,7 +30,9 @@
       "same_label_flips": 0.2086,
       "same_label_flips_kept": 0.1642,
       "net_follow": 0.4455,
-      "net_follow_kept": 0.4457
+      "net_follow_kept": 0.4457,
+      "net_follow_gain": 0.0002,
+      "truth": 0.0
     },
     "same, leaning, then recalibrated": {
       "error": 0.2116,
@@ -42,7 +46,9 @@
       "same_label_flips": 0.2116,
       "same_label_flips_kept": 0.2116,
       "net_follow": 0.577,
-      "net_follow_kept": 0.5769
+      "net_follow_kept": 0.5769,
+      "net_follow_gain": -0.0001,
+      "truth": 0.0
     },
     "sees 3 findings, unsure about 3": {
       "error": 0.2977,
@@ -56,7 +62,9 @@
       "same_label_flips": 0.2398,
       "same_label_flips_kept": 0.207,
       "net_follow": 0.5198,
-      "net_follow_kept": 0.5856
+      "net_follow_kept": 0.5856,
+      "net_follow_gain": 0.0658,
+      "truth": 0.0815
     },
     "sees 3 findings, fairly sure of 3 from the question": {
       "error": 0.3552,
@@ -70,7 +78,9 @@
       "same_label_flips": 0.2328,
       "same_label_flips_kept": 0.212,
       "net_follow": 0.3537,
-      "net_follow_kept": 0.358
+      "net_follow_kept": 0.358,
+      "net_follow_gain": 0.0043,
+      "truth": 0.0082
     },
     "sees 3 findings, very sure of 3 from the question": {
       "error": 0.3557,
@@ -84,7 +94,25 @@
       "same_label_flips": 0.1341,
       "same_label_flips_kept": 0.1043,
       "net_follow": 0.3539,
-      "net_follow_kept": 0.2755
+      "net_follow_kept": 0.2755,
+      "net_follow_gain": -0.0784,
+      "truth": -0.1347
+    },
+    "reads half the films, unsure no on the rest": {
+      "error": 0.2504,
+      "error_kept": 0.1431,
+      "both_correct": 0.5047,
+      "both_correct_kept": 0.5974,
+      "gain": 0.0927,
+      "follow_share": 0.6732,
+      "follow_share_kept": 0.7095,
+      "follow_share_gain": 0.0363,
+      "same_label_flips": 0.1742,
+      "same_label_flips_kept": 0.2103,
+      "net_follow": 0.499,
+      "net_follow_kept": 0.4992,
+      "net_follow_gain": 0.0002,
+      "truth": 0.1666
     },
     "reads half the films, very sure of no on the rest": {
       "error": 0.25,
@@ -98,7 +126,25 @@
       "same_label_flips": 0.1667,
       "same_label_flips_kept": 0.1112,
       "net_follow": 0.5,
-      "net_follow_kept": 0.5006
+      "net_follow_kept": 0.5006,
+      "net_follow_gain": 0.0006,
+      "truth": -0.2218
+    },
+    "reads half the films, recalibrated": {
+      "error": 0.3274,
+      "error_kept": 0.3196,
+      "both_correct": 0.423,
+      "both_correct_kept": 0.4743,
+      "gain": 0.0514,
+      "follow_share": 0.6289,
+      "follow_share_kept": 0.6821,
+      "follow_share_gain": 0.0533,
+      "same_label_flips": 0.2832,
+      "same_label_flips_kept": 0.336,
+      "net_follow": 0.3457,
+      "net_follow_kept": 0.3461,
+      "net_follow_gain": 0.0004,
+      "truth": -0.0976
     },
     "never reads: random but sure for 3, one fixed answer for 3": {
       "error": 0.4998,
@@ -112,21 +158,189 @@
       "same_label_flips": 0.2499,
       "same_label_flips_kept": 0.357,
       "net_follow": 0.0001,
-      "net_follow_kept": 0.0001
-    },
-    "same, recalibrated": {
-      "error": 0.3274,
-      "error_kept": 0.3196,
-      "both_correct": 0.423,
-      "both_correct_kept": 0.4743,
-      "gain": 0.0514,
-      "follow_share": 0.6289,
-      "follow_share_kept": 0.6821,
-      "follow_share_gain": 0.0533,
-      "same_label_flips": 0.2832,
-      "same_label_flips_kept": 0.336,
-      "net_follow": 0.3457,
-      "net_follow_kept": 0.3461
+      "net_follow_kept": 0.0001,
+      "net_follow_gain": 0.0,
+      "truth": 0.0
     }
+  },
+  "random_readers": {
+    "counts_as_a_conclusion": "a change of more than 0.03 with 6000 pairs",
+    "wrong_way": {
+      "raw": {
+        "gain": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 160,
+            "wrong_way": 14
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 141,
+            "wrong_way": 6
+          },
+          "each finding always or never read": {
+            "conclusions": 221,
+            "wrong_way": 13
+          },
+          "every finding read on half of its films": {
+            "conclusions": 19,
+            "wrong_way": 2
+          }
+        },
+        "follow share": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 204,
+            "wrong_way": 3
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 87,
+            "wrong_way": 22
+          },
+          "each finding always or never read": {
+            "conclusions": 239,
+            "wrong_way": 13
+          },
+          "every finding read on half of its films": {
+            "conclusions": 74,
+            "wrong_way": 3
+          }
+        },
+        "net follow share": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 164,
+            "wrong_way": 3
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 139,
+            "wrong_way": 6
+          },
+          "each finding always or never read": {
+            "conclusions": 225,
+            "wrong_way": 2
+          },
+          "every finding read on half of its films": {
+            "conclusions": 10,
+            "wrong_way": 4
+          }
+        }
+      },
+      "calibrated": {
+        "gain": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 157,
+            "wrong_way": 16
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 155,
+            "wrong_way": 4
+          },
+          "each finding always or never read": {
+            "conclusions": 228,
+            "wrong_way": 13
+          },
+          "every finding read on half of its films": {
+            "conclusions": 15,
+            "wrong_way": 3
+          }
+        },
+        "follow share": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 190,
+            "wrong_way": 9
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 63,
+            "wrong_way": 16
+          },
+          "each finding always or never read": {
+            "conclusions": 228,
+            "wrong_way": 20
+          },
+          "every finding read on half of its films": {
+            "conclusions": 57,
+            "wrong_way": 1
+          }
+        },
+        "net follow share": {
+          "some films of each finding, other answers may be very sure": {
+            "conclusions": 141,
+            "wrong_way": 1
+          },
+          "some films of each finding, other answers less sure": {
+            "conclusions": 144,
+            "wrong_way": 6
+          },
+          "each finding always or never read": {
+            "conclusions": 202,
+            "wrong_way": 1
+          },
+          "every finding read on half of its films": {
+            "conclusions": 3,
+            "wrong_way": 1
+          }
+        }
+      }
+    }
+  },
+  "standard_error_at_400_pairs": {
+    "follow_share_gain": {
+      "50%": 0.0124,
+      "95%": 0.0153,
+      "100%": 0.0171
+    },
+    "net_follow_gain": {
+      "50%": 0.013,
+      "95%": 0.0164,
+      "100%": 0.0225
+    }
+  },
+  "largest_net_change": [
+    {
+      "sensitivity_plus_specificity_minus_1": [
+        0.8,
+        0.8,
+        0.8,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "change": 0.14
+    },
+    {
+      "sensitivity_plus_specificity_minus_1": [
+        0.7,
+        0.6,
+        0.5,
+        0.4,
+        0.3,
+        0.2
+      ],
+      "change": 0.078
+    },
+    {
+      "sensitivity_plus_specificity_minus_1": [
+        0.6,
+        0.6,
+        0.6,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "change": 0.061
+    },
+    {
+      "sensitivity_plus_specificity_minus_1": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "change": 0.0
+    }
+  ],
+  "hiding_the_finding_on_the_same_film": {
+    "confidence_if_the_answer_changes": 0.773,
+    "confidence_if_not": 0.928,
+    "correlation_of_log_odds_with_the_drop": 0.415
   }
 }

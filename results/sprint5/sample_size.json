@@ -1858,38 +1858,149 @@
       "pairs": 63
     }
   ],
+  "pairs_needed_net_follow_share": [
+    {
+      "gain": 0.03,
+      "power": 0.8,
+      "design_effect": 1.0,
+      "pairs": 939
+    },
+    {
+      "gain": 0.03,
+      "power": 0.8,
+      "design_effect": 1.15,
+      "pairs": 1079
+    },
+    {
+      "gain": 0.03,
+      "power": 0.8,
+      "design_effect": 1.3,
+      "pairs": 1220
+    },
+    {
+      "gain": 0.03,
+      "power": 0.9,
+      "design_effect": 1.0,
+      "pairs": 1257
+    },
+    {
+      "gain": 0.03,
+      "power": 0.9,
+      "design_effect": 1.15,
+      "pairs": 1445
+    },
+    {
+      "gain": 0.03,
+      "power": 0.9,
+      "design_effect": 1.3,
+      "pairs": 1633
+    },
+    {
+      "gain": 0.05,
+      "power": 0.8,
+      "design_effect": 1.0,
+      "pairs": 338
+    },
+    {
+      "gain": 0.05,
+      "power": 0.8,
+      "design_effect": 1.15,
+      "pairs": 389
+    },
+    {
+      "gain": 0.05,
+      "power": 0.8,
+      "design_effect": 1.3,
+      "pairs": 440
+    },
+    {
+      "gain": 0.05,
+      "power": 0.9,
+      "design_effect": 1.0,
+      "pairs": 453
+    },
+    {
+      "gain": 0.05,
+      "power": 0.9,
+      "design_effect": 1.15,
+      "pairs": 520
+    },
+    {
+      "gain": 0.05,
+      "power": 0.9,
+      "design_effect": 1.3,
+      "pairs": 588
+    },
+    {
+      "gain": 0.1,
+      "power": 0.8,
+      "design_effect": 1.0,
+      "pairs": 85
+    },
+    {
+      "gain": 0.1,
+      "power": 0.8,
+      "design_effect": 1.15,
+      "pairs": 98
+    },
+    {
+      "gain": 0.1,
+      "power": 0.8,
+      "design_effect": 1.3,
+      "pairs": 110
+    },
+    {
+      "gain": 0.1,
+      "power": 0.9,
+      "design_effect": 1.0,
+      "pairs": 114
+    },
+    {
+      "gain": 0.1,
+      "power": 0.9,
+      "design_effect": 1.15,
+      "pairs": 130
+    },
+    {
+      "gain": 0.1,
+      "power": 0.9,
+      "design_effect": 1.3,
+      "pairs": 147
+    }
+  ],
+  "two_primary_models_5_points": 471,
   "plan": [
     {
       "gain": 0.03,
       "fits_the_limits": false,
-      "evaluation_pairs": 1003,
-      "films_used": 3026,
-      "films_fetched": 4389,
+      "evaluation_pairs": 1079,
+      "films_used": 3178,
+      "films_fetched": 4617,
       "disk_gb": {
-        "mimic_cxr_jpg": 7.1,
-        "vindr_cxr": 50.2
+        "mimic_cxr_jpg": 7.5,
+        "vindr_cxr": 52.8
       }
     },
     {
       "gain": 0.05,
       "fits_the_limits": true,
-      "evaluation_pairs": 356,
-      "films_used": 1732,
-      "films_fetched": 2448,
+      "evaluation_pairs": 389,
+      "films_used": 1798,
+      "films_fetched": 2547,
       "disk_gb": {
-        "mimic_cxr_jpg": 4.0,
-        "vindr_cxr": 28.0
+        "mimic_cxr_jpg": 4.1,
+        "vindr_cxr": 29.1
       }
     },
     {
       "gain": 0.1,
       "fits_the_limits": true,
-      "evaluation_pairs": 88,
-      "films_used": 1196,
-      "films_fetched": 1644,
+      "evaluation_pairs": 98,
+      "films_used": 1216,
+      "films_fetched": 1674,
       "disk_gb": {
         "mimic_cxr_jpg": 2.7,
-        "vindr_cxr": 18.8
+        "vindr_cxr": 19.2
       }
     }
   ],

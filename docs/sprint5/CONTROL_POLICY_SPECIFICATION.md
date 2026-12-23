@@ -13,7 +13,7 @@ Every policy is reduced to one number per question and film: the log-odds of "ye
 | 3 | Qwen3-VL-2B | Question and real film | Secondary model |
 | 4 | Qwen3-VL-4B, NF4 | Question and real film | Proposed primary model |
 | 5 | Blank film, both models | Question and a uniform grey film of the same size | What the presence and shape of an image add |
-| 6 | Swapped film, both models | The question, answered on another real film | How often a right answer changes with an opposite-label film (follow share), and with another film of the same label (same-label flips) |
+| 6 | Swapped film, both models | The question, answered on another real film | How often a right answer changes with an opposite-label film (follow share), and with another film of the same label (same-label flips). The difference, the net follow share, is the basis of the recommended endpoint |
 | 7 | Random selection at 70% | Nothing | The reference for policies 8 and 9 |
 | 8 | Confidence selection at 70% | The model's own confidence, raw and calibrated | Which answers confidence favours |
 | 9 | Calibrated confidence, frozen threshold | As 8, with the calibration and the threshold fixed on the calibration pairs | What happens when each film is judged alone |
@@ -40,7 +40,7 @@ The brief says that Platt scaling alone does not improve a model's ranking. That
 - **The slope** changes no answer and no order.
 - **The intercept** moves the boundary between "yes" and "no". Some answers flip, and their confidence is re-ordered.
 
-This matters here, because both models leaned before calibration in Sprint 4, and in opposite directions. The 4B missed 35% of abnormal questions and raised false alarms on 15% of normal ones. For the 2B it was 21% and 50%. Raw and calibrated confidence can therefore disagree, even in sign (PROTOCOL_V3_DRAFT.md, readers 7 and 8), and both are reported.
+This matters here, because both models leaned before calibration in Sprint 4, and in opposite directions. The 4B missed 35% of abnormal questions and raised false alarms on 15% of normal ones. For the 2B it was 21% and 50%. Raw and calibrated confidence can therefore disagree, even in sign (PROTOCOL_V3_DRAFT.md, readers 8 and 9), and both are reported.
 
 ## 4. Compute
 
