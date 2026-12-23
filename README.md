@@ -79,7 +79,7 @@ Tests: `.venv/Scripts/python.exe -m pytest` (GPU and network tests are skipped b
 
 ## Data governance
 
-- **This repository is public**, by the principal researcher's decision. Each push needs their authorization, and an audit of the outgoing commits for credentials, restricted data, identifiers, model weights and medical images.
+- **This repository is public**, by the principal researcher's decision. They have approved pushing commits in general. Every push still needs an audit of the outgoing commits for credentials, restricted data, identifiers, model weights and medical images.
 - **Public data:**
   - VQA-RAD (CC0) is used for the pilot.
   - SLAKE (CC BY 4.0) is pinned to `a9083ce6c34ac3ffb17671a605962924d8a8f9e9` of https://huggingface.co/datasets/BoKelvin/SLAKE and serves only as development data (Sprints 3 and 4).

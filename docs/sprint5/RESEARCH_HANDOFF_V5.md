@@ -78,7 +78,7 @@ Aggregate results are in `results/sprint5/`. The steps for real data are in MATC
 3. **Primary endpoint:** the change in net follow share (recommended), or the brief's. **Confidence:** raw (recommended), or calibrated.
 4. **Models:** the 4B as the one primary model (recommended), or both. Whether to add MedGemma 1.5 4B, which needs its licence accepted and an 8.6 GB download.
 5. **70% coverage and five points:** neither has a clinical justification. Keep them as planning values, or replace them with a clinician's.
-6. **Pushing:** the Sprint 5 commits and one small earlier commit are local only. Each push needs your authorization.
+6. **Pushing: decided** on 2026-12-23. You approved pushing these commits and all later ones. The audit before each push stays.
 
 **Only you can arrange:** PhysioNet credentialing and the VinDr-CXR agreement; a radiologist; the two papers whose full text refused automated access; the polarity review sheet, open since Sprint 2; and a software licence, which the public repository still lacks.
 
