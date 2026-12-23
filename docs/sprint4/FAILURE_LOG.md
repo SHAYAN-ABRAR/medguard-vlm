@@ -14,7 +14,7 @@ Failures, deviations and limitations found in Sprint 4, including those that wer
 | 8 | The first adapter for MIMIC-Ext-MIMIC-CXR-VQA pointed image paths at another dataset's folder | The validator rejects paths that leave a dataset's own folder | Images are stored inside the dataset's folder; the downloader gained `--into` | Fixed before use |
 | 9 | With `--into`, borrowed images would have overwritten the host dataset's download record | Lost provenance of the question files | Borrowed files get their own record; regression test added | Fixed before use |
 | 10 | The image loader could not open DICOM files | VinDr-CXR would have failed at the first image | DICOM decoding added and tested on generated files. Compressed DICOM may need another decoder | Fixed; compression unverified |
-| 11 | Two instructions in the brief conflict: push when done, and push nothing until the researcher confirms the repository should be private. **It is public** | The push could not follow both | See RESEARCH_HANDOFF_V4.md | See there |
+| 11 | Two instructions in the brief conflict: push when done, and push nothing until the researcher confirms the repository should be private. **It is public** | The push could not follow both | Push withheld until the researcher decided; visibility not changed | **Resolved 2026-12-23:** the researcher chose to push with the repository public |
 
 **Not done**
 - No clinician reviewed any case.

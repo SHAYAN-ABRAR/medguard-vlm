@@ -31,7 +31,7 @@
 
 | Task | Result | Details |
 |---|---|---|
-| 1. Repository security | Files and full history are clean. **The repository is public, so nothing was pushed** | §5 |
+| 1. Repository security | Files and full history are clean. **The repository is public, so the push waited for your decision** (now made, §6) | §5 |
 | 2, 4. Direct comparison and reliability | All 8 methods scored on the same questions, plus a no-image control | DIRECT_MODEL_COMPARISON.md |
 | 3. Hardware | Both models fit on the GPU together. Break-even is 45% escalation at best, 38% with one model swap per 1,000 questions | HARDWARE_FEASIBILITY.md |
 | 5. Frontier | The cascade never offers a cheaper route to the 4B's reliability | RELIABILITY_COST_FRONTIER.md |
@@ -65,11 +65,11 @@ Aggregate results are in `results/sprint4/` and figures in `figures/sprint4/`.
 - **Found:** no credentials, personal data, model weights, restricted data or medical images. The only token-like string is a fake one in a privacy test.
 - **Dataset licences:** tracked dataset text is VQA-RAD questions (CC0). SLAKE and PMC-VQA appear only as identifiers and counts.
 - **No software licence file exists.** For a public repository that means others may read the code but have no permission to reuse it.
-- **Visibility: PUBLIC.** The brief asks for a push when the work is done, and also says to push nothing until you confirm the repository should be private. Both cannot be followed while it is public, so the Sprint 4 commits are held locally.
+- **Visibility: PUBLIC.** The brief asks for a push when the work is done, and also says to push nothing until you confirm the repository should be private. Both cannot be followed while it is public, so the Sprint 4 commits were held locally until you decided (§6).
 
 ## 6. Decisions for you
 
-1. **Repository:** make it private and push, or push while it stays public.
+1. **Repository:** make it private and push, or push while it stays public. *Resolved 2026-12-23:* the researcher chose to push while it stays public, and the two Sprint 4 commits were pushed.
 2. **Direction:** accept the stop, and choose Design B (recommended), Design A, or neither.
 3. **If Design B:** the margin or smallest gap that matters, the coverage (70% proposed), and the VinDr-CXR download (above 2 GB).
 4. **PhysioNet, after credentialing:** sign the agreements. The steps are in DATA_ACQUISITION_PLAN.md §4.
