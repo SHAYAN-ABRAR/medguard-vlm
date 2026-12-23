@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from evaluation.pairs import (frozen_items, intervals, item_metrics, keep_weight, metadata_logodds, pair_metrics, recalibrate, frozen_policy,
-                              substitution)
+from evaluation.pairs import frozen_items, frozen_policy, intervals, item_metrics, keep_weight, metadata_logodds, pair_metrics, recalibrate
 from evaluation.selective import selective_risk
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -98,13 +97,32 @@ def test_a_frozen_threshold_reports_the_coverage_it_really_gets():
     assert alone["coverage"] == pytest.approx(2 / 3) and alone["missed"] == pytest.approx(1 / 3) and alone["error_kept"] == pytest.approx(1 / 2)
 
 
-def test_swapping_films_inside_a_pair_adds_no_information():
-    Z = np.random.default_rng(6).normal([1, -0.5], 1.5, (300, 2))
-    s, m = substitution(Z, np.repeat(["a", "b", "c"], 100)), pair_metrics(Z, ONE[:300], 0.7)
-    assert s["accuracy_opposite_label_film"] == pytest.approx(m["error"])       # one minus the accuracy, by construction
-    assert s["flips_with_opposite_label"] == pytest.approx(m["both_correct"] / (1 - m["error"]))
-    text = substitution(np.ones((40, 2)), ONE[:40])
-    assert text["flips_with_opposite_label"] == 0 and text["stays_with_same_label"] == 1
+def test_the_follow_share_is_the_published_opposite_label_flip_rate():
+    m = pair_metrics(np.random.default_rng(6).normal([1, -0.5], 1.5, (300, 2)), ONE[:300], 0.7)
+    assert m["follow_share"] == pytest.approx(m["both_correct"] / (1 - m["error"]))
+    text = pair_metrics(np.ones((40, 2)), ONE[:40], 0.7)                        # one answer whatever the film shows
+    assert text["follow_share"] == text["same_label_flips"] == text["net_follow_kept"] == 0
+
+
+def test_same_label_flips_by_hand():
+    Z = np.array([[5, -6], [4, 1], [3, 2]], float)                              # right on all 3 films with the finding, on 1 of 3 without it
+    m = pair_metrics(Z, ONE[:3], 0.5)                                           # keeps |z| = 6, 5, 4: two right "yes", the one right "no"
+    assert m["same_label_flips"] == pytest.approx(1 / 4) and m["same_label_flips_kept"] == pytest.approx(1 / 3)
+    assert m["net_follow_kept"] == pytest.approx(2 / 3 - 1 / 3)
+    alone = pair_metrics(np.r_[Z, [[9.0, -9.0]]], np.array(["a", "a", "a", "b"]), 1.0)      # a finding with one pair has no other film to compare with
+    assert alone["same_label_flips"] == pytest.approx(1 / 4)
+
+
+def test_random_answers_raise_the_follow_share_but_not_its_net_level():
+    r = {name: pair_metrics(Z, finding, 0.7) for name, (Z, finding) in endpoint_check.readers(60000).items()}
+    blind = r.pop("never reads: random but sure for 3, one fixed answer for 3")
+    assert blind["follow_share_gain"] > 0.05 and blind["gain"] > 0.03 and abs(blind["net_follow_kept"]) < 0.01      # both endpoints are fooled, the check is not
+    assert min(m["net_follow_kept"] for m in r.values()) > 0.1
+
+
+def test_recalibration_can_reverse_the_sign():
+    r = {name: pair_metrics(Z, finding, 0.7)["follow_share_gain"] for name, (Z, finding) in endpoint_check.readers(60000).items()}
+    assert r["reads half the films, very sure of no on the rest"] < -0.03 < 0.03 < r["same, recalibrated"]
 
 
 def rows(n, shift, seed):

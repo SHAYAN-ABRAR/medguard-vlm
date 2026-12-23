@@ -27,6 +27,9 @@ Both tables show 80% / 90% power, two-sided 5% test, 70% coverage. The design ef
 
 | Right on both, all pairs | Gain | Design effect 1.0 | 1.15 | 1.3 |
 |---|---|---|---|---|
+| 10% | 3 points | 222 / 297 | 255 / 341 | 288 / 386 |
+| 10% | 5 points | impossible | impossible | impossible |
+| 10% | 10 points | impossible | impossible | impossible |
 | 20% | 3 points | 513 / 687 | 590 / 790 | 667 / 893 |
 | 20% | 5 points | 166 / 223 | 191 / 256 | 216 / 289 |
 | 20% | 10 points | impossible | impossible | impossible |
@@ -47,6 +50,9 @@ Both tables show 80% / 90% power, two-sided 5% test, 70% coverage. The design ef
 
 | Right on both, all pairs | Change | Design effect 1.0 | 1.15 | 1.3 |
 |---|---|---|---|---|
+| 10% | 3 points | 599 / 801 | 688 / 921 | 778 / 1,041 |
+| 10% | 5 points | 216 / 289 | 248 / 332 | 280 / 375 |
+| 10% | 10 points | 54 / 73 | 62 / 83 | 70 / 94 |
 | 20% | 3 points | 787 / 1,053 | 905 / 1,211 | 1,023 / 1,369 |
 | 20% | 5 points | 284 / 379 | 326 / 436 | 368 / 493 |
 | 20% | 10 points | 71 / 95 | 82 / 109 | 92 / 124 |
@@ -63,7 +69,7 @@ Both tables show 80% / 90% power, two-sided 5% test, 70% coverage. The design ef
 | 60% | 5 points | 144 / 193 | 166 / 221 | 187 / 250 |
 | 60% | 10 points | 36 / 49 | 42 / 56 | 47 / 63 |
 
-- **356 pairs cover both endpoints** for five points when 20 to 40% of pairs are right on both films. At 50 or 60% the brief's endpoint needs 392 or 398.
+- **356 pairs cover the recommended endpoint** for five points at every rate in the table. They cover the brief's endpoint at 20 to 40%. At 50 or 60% it needs 392 or 398, and below about 12% it cannot reach five points at all.
 - **Two primary models instead of one** (each tested at 2.5%): 431 pairs.
 - **Single findings are descriptive only.** With 100 pairs the 95% interval is about ±6 to 7 points, and with 50 pairs ±8 to 9.
 
@@ -79,7 +85,19 @@ It follows from accuracy on single films and from how strongly the two answers o
 | 75% | 53% | 56% | 60% |
 | 80% | 61% | 64% | 67% |
 
-A model that leans to one answer has a negative correlation. The 40% in the plan is a guess. The development pairs will give a first estimate, and the plan should be recomputed from it **before** the evaluation pool is opened.
+A model that leans to one answer has a negative correlation.
+
+**The 40% in the plan is a guess, and probably a high one.** Published figures for similar tests:
+
+| Source | Right on both films |
+|---|---|
+| arXiv:2606.17710, four systems that use the chest X-ray | About 29 to 45%, by our arithmetic from its 48–60% follow shares and an accuracy of 60 to 75% |
+| The same paper, systems that ignore the image | 0% |
+| DualRead, SLAKE | About 34%, by our arithmetic |
+| MediConfusion, pairs chosen to confuse | Mostly at or below 25%, which is guessing |
+| Madarapu et al., search excerpts only | 5 to 9% |
+
+A lower rate does not raise the number of pairs, but it lowers the ceiling of the brief's endpoint (§5). The development pairs will give a first estimate. The plan should be recomputed from it **before** the evaluation pool is opened.
 
 ## 4. Calibration pairs
 
@@ -93,7 +111,7 @@ The frozen threshold aims at 70% coverage. How close it lands depends on the cal
 ## 5. What five points would mean
 
 - **A large effect inside the model.** For the brief's endpoint, five points of gain means the kept pairs are right on both films 16.7 points more often than the rejected ones. For the follow share, it means right answers that follow the finding are kept about 15 points more often than right answers that do not (for example 76% against 61%).
-- **There is a ceiling.** Even a perfect ranking cannot gain more than 8.6, 12.9, 17.1, 21.4 or 25.7 points when 20, 30, 40, 50 or 60% of all pairs are right on both.
+- **There is a ceiling.** Even a perfect ranking cannot gain more than 4.3, 8.6, 12.9, 17.1, 21.4 or 25.7 points when 10, 20, 30, 40, 50 or 60% of all pairs are right on both.
 - **No clinical meaning.** Neither the five points nor the 70% coverage has a clinical justification. Both were chosen for planning. A clinician has to say what difference would matter.
 
 ## 6. Method and limits

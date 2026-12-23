@@ -17,13 +17,13 @@ import json
 import numpy as np
 
 import build_matched_pairs
-from evaluation.pairs import frozen_items, frozen_policy, intervals, item_metrics, metadata_logodds, pair_metrics, recalibrate, substitution
+from evaluation.pairs import frozen_items, frozen_policy, intervals, item_metrics, metadata_logodds, pair_metrics, recalibrate
 from evaluation.protocol_tools import load_locked
 from src.utils.config import load_yaml
 from src.utils.privacy import RestrictedDataError
 
 MIN_PAIRS_PER_FINDING = 20                                  # with fewer, a 95% interval is wider than 40 points
-SHOWN = ("both_correct", "both_correct_kept", "gain", "follow_share", "follow_share_kept", "follow_share_gain", "same_answer", "same_answer_kept", "error", "error_kept",
+SHOWN = ("both_correct", "both_correct_kept", "gain", "follow_share", "follow_share_kept", "follow_share_gain", "same_label_flips_kept", "net_follow_kept", "same_answer", "same_answer_kept", "error", "error_kept",
          "missed", "false_alarm", "finding_auroc")
 
 
@@ -43,7 +43,7 @@ def sample_vector(z: dict, pool: dict, condition: str) -> np.ndarray:
 def analyse(cal: dict, pool: dict, z_cal: dict[str, dict], z: dict[str, dict], coverage: float, n_rep: int, seed: int) -> dict:
     finding, truth = np.array([p["finding"] for p in pool["pairs"]]), np.array([int(u["answer"] == "yes") for u in pool["unmatched"]])
     sample = [{"finding": u["finding"], "yes": u["film"], "no": u["film"]} for u in pool["unmatched"]]          # one film each; the second column is dropped
-    paired, single, frozen, swapped = {"question and metadata": metadata_logodds(cal["pairs"], pool["pairs"])}, {}, {"matched_pairs": {}, "unmatched": {}}, {}
+    paired, single, frozen = {"question and metadata": metadata_logodds(cal["pairs"], pool["pairs"])}, {}, {"matched_pairs": {}, "unmatched": {}}
     if sample:
         single["question and metadata"] = metadata_logodds(cal["pairs"], sample)[:, 0]
         n = cal["eligible"]                                 # what a guesser would learn from how often each finding is present
@@ -59,13 +59,12 @@ def analyse(cal: dict, pool: dict, z_cal: dict[str, dict], z: dict[str, dict], c
         frozen["matched_pairs"][name] = intervals(lambda i: frozen_policy(paired[name][i], threshold), finding, n_rep, seed)
         if sample:
             frozen["unmatched"][name] = intervals(lambda i: frozen_items(single[name][i], truth[i], threshold), np.zeros(len(truth)), n_rep, seed)
-        swapped[m] = substitution(Z, finding)
     enough = [f for f in np.unique(finding) if (finding == f).sum() >= MIN_PAIRS_PER_FINDING]
     return {"coverage": coverage, "pairs": len(finding), "calibration_pairs": len(cal["pairs"]), "unmatched_films": len(truth),
             "matched_pairs": {k: intervals(lambda i: pair_metrics(Z[i], finding[i], coverage), finding, n_rep, seed) for k, Z in paired.items()},
             "by_finding": {f: {k: intervals(lambda i: pair_metrics(Z[finding == f][i], finding[finding == f][i], coverage), finding[finding == f], n_rep, seed)
                                for k, Z in paired.items()} for f in enough},
-            "frozen_threshold": frozen, "substitution": swapped,
+            "frozen_threshold": frozen,
             "unmatched": {k: intervals(lambda i: item_metrics(v[i], truth[i], coverage), np.zeros(len(truth)), n_rep, seed) for k, v in single.items()} if len(truth) else {}}
 
 

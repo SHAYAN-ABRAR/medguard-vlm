@@ -275,7 +275,7 @@ def test_the_controls_separate_a_model_that_looks_from_one_that_cannot(rehearsal
     assert pairs["qwen2b: no film"]["both_correct"][0] == pairs["qwen2b: blank film"]["both_correct"][0] == 0
     assert pairs["qwen2b: no film"]["error"][0] == 0.5
     assert pairs["question and metadata"]["finding_auroc"][0] == pytest.approx(0.5, abs=0.2)
-    assert result["substitution"]["qwen2b"]["accuracy_opposite_label_film"] == pytest.approx(pairs["qwen2b: film"]["error"][0])
+    assert pairs["qwen2b: film"]["net_follow_kept"][0] > 0.9 and pairs["qwen2b: no film"]["net_follow_kept"][0] == 0
     assert set(result["unmatched"]) == {*pairs, "each finding's base rate"}
     assert result["by_finding"] and all(len(m["qwen2b: film"]["both_correct"]) == 3 for m in result["by_finding"].values())
     assert all(result["frozen_threshold"][where]["qwen2b: film, calibrated"]["coverage"][0] > 0.5 for where in ("matched_pairs", "unmatched"))

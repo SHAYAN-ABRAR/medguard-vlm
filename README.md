@@ -69,7 +69,7 @@ Run every script with the project interpreter (`.venv/Scripts/python.exe scripts
 | `benchmark_sprint4.py --mode load\|resident\|switch\|batch` | Sprint 4: loading, latency, memory and throughput of both models, with the power state |
 | `analyze_sprint4.py`, `recheck_sprint3_gate.py`, `generate_sprint4_figures.py` | Sprint 4: direct models vs the cascade on the same questions, no-image control, gate, figures |
 | `plan_fresh_data.py --dataset mimic_ext_mimic_cxr_vqa [--synthetic]` | Sprint 4: balanced, patient-separated question pools and image lists (real data only in the researcher's own terminal) |
-| `pair_sample_size.py`, `endpoint_check.py` | Sprint 5: pairs, films and disk space needed for differences of 3, 5 and 10 points; and which of two candidate endpoints answers the research question, tried on invented readers |
+| `pair_sample_size.py`, `endpoint_check.py` | Sprint 5: pairs, films and disk space needed for differences of 3, 5 and 10 points; and how the candidate endpoints behave on invented readers |
 | `build_matched_pairs.py --dataset ... [--labels-only] [--synthetic]` | Sprint 5: counts possible pairs from the label files, lists the films to fetch, matches them, and locks the pools once the rules are marked as approved (real data only in the researcher's own terminal) |
 | `run_matched_pairs.py`, `analyze_matched_pairs.py` | Sprint 5: asks one model about a locked pool with the real film, a blank film and no film, then scores every policy and control. The evaluation pool needs the researcher's written approval |
 | `polarity_review.py export\|summarize` | Researcher review sheet for the polarity rules, and its summary |

@@ -23,7 +23,7 @@ from src.utils.config import load_yaml
 from src.utils.paths import CONFIGS_DIR, RESULTS_DIR
 
 GAINS = (0.03, 0.05, 0.10)
-RATES = (0.2, 0.3, 0.4, 0.5, 0.6)                # both-correct rate among all pairs
+RATES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6)           # both-correct rate among all pairs
 ITEM_ACCURACY = (0.60, 0.65, 0.70, 0.75, 0.80)
 WITHIN_PAIR = (-0.2, 0.0, 0.2)                   # correlation between "right on one film" and "right on the other"
 DESIGN_EFFECTS = (1.0, 1.15, 1.3)                # between pairs, e.g. one patient behind several films; VinDr-CXR cannot rule it out

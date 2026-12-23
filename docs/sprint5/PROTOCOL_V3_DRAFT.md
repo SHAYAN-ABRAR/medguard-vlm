@@ -17,49 +17,57 @@ Each pair has one of three outcomes: **right on both films**, **the same answer 
 | **Gain** (the brief's endpoint) | Share of pairs right on both films among the 70% of pairs with the highest confidence, minus the share among all pairs. A pair's confidence is the lower of its two |
 | **Follow share** | Of the right answers, the share whose partner film was also answered correctly. These are the right answers that changed when the label did |
 | **Change in follow share** (recommended endpoint) | Follow share among the kept 70% of answers, minus the follow share among all answers |
+| **Same-label flips** | Of the right answers, the share that another film with the same finding and the same label would have changed |
+| **Net follow share** (required check) | Follow share minus same-label flips. It is 0 for answers that are fixed and for answers that change at random |
 
 - **Selection never uses labels** or correctness. Labels are used only to score.
-- **Random selection** leaves both measures unchanged on average, so each difference is a comparison with random selection.
-- **The follow share is not ours.** arXiv:2606.17710 publishes it as "OFR". We compute it on both films of a pair.
+- **Random selection** leaves every measure unchanged on average, so each change is a comparison with random selection.
+- **None of this is ours.** arXiv:2606.17710 publishes the follow share as "OFR", one minus the same-label flips as "UAR", and the net follow share as "SSP". New here would only be comparing them before and after selection.
 
-## 3. The brief's endpoint does not answer the question by itself
+## 3. No single measure is enough
 
-It rises whenever confidence tracks correctness, whatever the answers depend on. We scored six invented readers whose habits are known (`scripts/endpoint_check.py`; no model and no data involved):
+We scored nine invented readers whose habits are known (`scripts/endpoint_check.py`; no model and no data involved):
 
-| Invented reader | Gain, points | Change in follow share, points | Follow share: all → kept |
-|---|---|---|---|
-| Reads every film equally well | **+7.4** | 0.0 | 79% → 79% |
-| The same, but leans towards "no" | +1.4 | −4.4 | 65% → 61% |
-| The same leaning reader, recalibrated | +7.3 | 0.0 | 79% → 79% |
-| Sees three findings, and is unsure about the other three | +8.0 | **+3.3** | 76% → 79% |
-| Sees three findings, and answers the rest fairly surely from the question alone | **+1.2** | **−1.7** | 59% → 57% |
-| Sees three findings, and answers the rest very surely from the question alone | −6.6 | −10.8 | 49% → 38% |
+| # | Invented reader | Gain, points | Change in follow share, points | Net follow share of kept answers |
+|---|---|---|---|---|
+| 1 | Reads every film equally well | **+7.4** | 0.0 | 58% |
+| 2 | The same, but leans towards "no" | +1.4 | −4.4 | 45% |
+| 3 | Reader 2, recalibrated | +7.3 | 0.0 | 58% |
+| 4 | Sees three findings, and is unsure about the other three | +8.0 | +3.3 | 59% |
+| 5 | Sees three findings, and answers the rest fairly surely from the question alone | **+1.2** | −1.7 | 36% |
+| 6 | Sees three findings, and answers the rest very surely from the question alone | −6.6 | −10.8 | 28% |
+| 7 | Reads half of the films, and says a very sure "no" to the rest | −9.7 | −5.5 | 50% |
+| 8 | Reader 7, recalibrated | +5.1 | **+5.3** | 35% |
+| 9 | **Never reads a film:** sure but random answers for three findings, an unsure fixed answer for the rest | **+5.4** | **+10.7** | **0%** |
 
-- **First row:** confidence has nothing to prefer, yet the gain is large.
-- **Fifth row:** confidence favours answers taken from the question, yet the gain is still positive. **The brief's endpoint would give the wrong answer here.**
-- **The change in follow share has the right sign in every row.** It is above zero exactly when right answers that follow the finding are kept more often than right answers that do not.
-- **Its level must be reported too.** The first reader shows no change, but 21% of its kept right answers would have been the same on the partner film.
-- **A lean must be removed first.** Leaning towards "no" looks like a preference for shortcuts (−4.4) and disappears after calibration.
+- **The brief's endpoint cannot stand alone.** It is large when confidence has nothing to prefer (1). It is positive when confidence favours answers taken from the question (5), and even when no film is read (9).
+- **The change in follow share is negative in every row where confidence favours fixed answers** (2, 5, 6, 7).
+- **A rise in the follow share needs a check.** Reader 9 never reads a film, but its answers change at random, and that looks like following. The net follow share of 0 gives it away.
+- **Calibration answers a different question.** It removes a simple lean (3), but it can also reverse the sign (8). So raw confidence is proposed for the primary analysis, with calibrated confidence beside it.
+
+*Changed on the day it was written:* a first version recommended calibrated confidence and had no same-label check. Readers 7 to 9 showed why that was wrong.
 
 ## 4. Proposed endpoints ❓
 
 | | Endpoint | Model and confidence |
 |---|---|---|
-| **Primary** | Change in follow share at 70% of answers kept | Qwen3-VL-4B NF4, calibrated on the calibration pairs |
+| **Primary** | Change in follow share at 70% of answers kept | Qwen3-VL-4B NF4, raw confidence |
+| **Required check** | Net follow share among the kept answers | The same |
 | Key secondary 1 | The brief's endpoint: gain at 70% of pairs kept | The same |
-| Key secondary 2 | Both measures with raw confidence | The same |
+| Key secondary 2 | All of the above with confidence calibrated on the calibration pairs. If a fall disappears, it was a lean towards one answer | The same |
 | Key secondary 3 | All of the above | Qwen3-VL-2B |
 
 **How the primary result will be read:**
 
 | 95% interval of the change | Conclusion |
 |---|---|
-| Entirely above 0 | Confidence prefers right answers that follow the finding |
-| Entirely below 0 | Confidence prefers right answers that do not follow it |
+| Entirely below 0 | Confidence prefers right answers that are less tied to the finding |
+| Entirely above 0, and the net follow share of the kept answers is clearly above 0 | Confidence prefers right answers that follow the finding |
+| Entirely above 0, but the net follow share is not clearly above 0 | Confidence prefers answers that change at random. Nothing is shown about the finding |
 | Contains 0 and lies within ±5 points | Any preference is smaller than five points |
 | Contains 0 and is wider | Inconclusive |
 
-In all four cases the follow share among kept answers is stated beside it.
+In every case the follow share and the net follow share of the kept answers are stated beside it, and the table of single findings has to agree with the conclusion.
 
 ## 5. Also reported
 
@@ -100,6 +108,7 @@ In all four cases the follow share among kept answers is stated beside it.
 |---|---|
 | A model call returns no probabilities for "yes" and "no" | The run stops. Find the cause before going on |
 | The development pairs contain a shortcut | Tighten the limits while the rules are still a draft |
+| On the development pairs, the primary model is right on both films no more often than wrong on both | It does not read these findings, so there is nothing to compare. Do not open the evaluation pool |
 | Fewer pairs exist than planned | State the smallest detectable difference **before** the evaluation pool is opened |
 | The locked evaluation pool contains a shortcut | Report it. Do not rebuild |
 | Anyone sees evaluation answers before approval | The pool is spent |
@@ -107,6 +116,7 @@ In all four cases the follow share among kept answers is stated beside it.
 ## 8. Known limits
 
 - **"Follows the label" is not "looked at the finding".** The answer may have changed because of something else that differs between the films, such as the hospital.
+- **The design judges findings better than single films.** The partner film belongs to another person, so its answer shows how the model treats that finding. It cannot show whether one particular film was read.
 - **Unanimous labels** leave out the hard films.
 - **No patient IDs in VinDr-CXR.** Two films of one patient may be in the pool, which would make the intervals too narrow.
 - **Intervals ignore** the uncertainty of the fitted calibration.
@@ -116,8 +126,8 @@ In all four cases the follow share among kept answers is stated beside it.
 
 ## 9. Decisions needed before a lock
 
-1. ❓ Primary endpoint: the change in follow share (recommended), or the brief's gain.
-2. ❓ Calibrated confidence for the primary analysis (recommended), or raw.
+1. ❓ Primary endpoint: the change in follow share with the net follow share as a check (recommended), or the brief's gain.
+2. ❓ Raw confidence for the primary analysis (recommended), or calibrated.
 3. ❓ One primary model (4B recommended) or two, and whether to add MedGemma.
 4. ❓ 70% coverage and five points: keep them as planning values, or replace them with values a clinician can justify.
 5. ❓ The radiologist who reviews the findings, the wording and the eligibility rules.

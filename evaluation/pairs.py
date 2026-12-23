@@ -9,9 +9,13 @@ the smaller of its two confidences. Ranking uses Z only, never the reference.
 * same answer: one answer for both films, right on one of them whatever the reason.
 * gain (proposed primary endpoint): both-correct rate among the kept pairs minus the rate among
   all pairs. The second term is the exact expectation of keeping the same number at random.
-* follow share: of the right answers, those whose partner film was answered correctly too. Its change
-  under selection is what tells whether confidence prefers answers that follow the finding: the gain
-  also rises when confidence merely tracks correctness.
+* follow share: of the right answers, those whose partner film was answered correctly too, so they changed
+  with the label (OFR in arXiv:2606.17710). It falls under selection when confidence prefers fixed answers;
+  the gain can rise all the same, because it also rises when confidence merely tracks correctness.
+* same-label flips: of the right answers, those that another film with the same finding and label would have
+  changed (1 - UAR there). Answers that change at random raise the follow share too; only the difference, the
+  net follow share (SSP there), tells them from answers that follow the finding. It is 0 for a model that never
+  reads the finding, unless its answers come from traits the pairs are matched on, which pull it below 0.
 
 The pair-level ranking needs both films of a pair, so it is an audit and not a usable policy;
 ``frozen_policy`` judges each film alone against a threshold fixed on calibration data.
@@ -66,6 +70,18 @@ def _follow_share(Z: np.ndarray, w: np.ndarray) -> float:
     return float((w * ok)[ok.all(1)].sum() / (w * ok).sum()) if (w * ok).any() else float("nan")
 
 
+def _same_label_flips(Z: np.ndarray, finding: np.ndarray, w: np.ndarray) -> float:
+    """Compares each right answer with all other films of the same finding and label, at no extra model call."""
+    ok = np.c_[Z[:, 0] > 0, Z[:, 1] <= 0]
+    flips, known = np.zeros(ok.shape), np.zeros(ok.shape)
+    for f in np.unique(finding):
+        m = finding == f
+        if m.sum() > 1:
+            flips[m], known[m] = 1 - (ok[m].sum(0) - 1) / (m.sum() - 1), 1
+    right = w * ok * known
+    return float((right * flips).sum() / right.sum()) if right.any() else float("nan")
+
+
 def pair_metrics(Z: np.ndarray, finding: np.ndarray, coverage: float) -> dict[str, float]:
     Z = np.asarray(Z, float)
     conf, w_item = np.abs(Z).min(1), keep_weight(np.abs(Z).ravel(), coverage).reshape(-1, 2)
@@ -74,10 +90,12 @@ def pair_metrics(Z: np.ndarray, finding: np.ndarray, coverage: float) -> dict[st
     for f in np.unique(finding):
         within[finding == f] = keep_weight(conf[finding == f], coverage)
     follow, follow_kept = _follow_share(Z, np.ones_like(Z)), _follow_share(Z, w_item)
+    flips, flips_kept = _same_label_flips(Z, finding, np.ones_like(Z)), _same_label_flips(Z, finding, w_item)
     return {**item_metrics(Z.ravel(), np.tile([1, 0], len(Z)), coverage), "pair_coverage": float(w_item.prod(1).mean()),
             **everything, **{f"{k}_kept": v for k, v in kept.items()}, "gain": kept["both_correct"] - everything["both_correct"],
             "gain_within_finding": _pairs(Z, within)["both_correct"] - everything["both_correct"],
-            "follow_share": follow, "follow_share_kept": follow_kept, "follow_share_gain": follow_kept - follow}
+            "follow_share": follow, "follow_share_kept": follow_kept, "follow_share_gain": follow_kept - follow,
+            "same_label_flips": flips, "same_label_flips_kept": flips_kept, "net_follow": follow - flips, "net_follow_kept": follow_kept - flips_kept}
 
 
 def frozen_items(z: np.ndarray, truth: np.ndarray, threshold: float) -> dict[str, float]:
@@ -96,18 +114,6 @@ def recalibrate(Z_cal: np.ndarray, Z: np.ndarray) -> np.ndarray:
     which changes some answers and the order of |z|, but never the order of P(yes)."""
     s = PlattScaler().fit(Z_cal.ravel(), np.tile([1, 0], len(Z_cal)))
     return s.a * Z + s.b
-
-
-def substitution(Z: np.ndarray, finding: np.ndarray) -> dict[str, float]:
-    """The same question about another real film, at no extra model call: the partner film (opposite label), or the
-    next pair's film with the same label. The first accuracy is one minus the ordinary accuracy by construction."""
-    yes, neighbour = np.asarray(Z) > 0, np.arange(len(Z))
-    for f in np.unique(finding):
-        same = np.flatnonzero(finding == f)
-        neighbour[same] = np.roll(same, 1)
-    ok = yes == np.array([True, False])
-    return {"accuracy_opposite_label_film": float((yes[:, ::-1] == np.array([True, False])).mean()),
-            "flips_with_opposite_label": float((yes[:, ::-1] != yes)[ok].mean()), "stays_with_same_label": float((yes[neighbour] == yes)[ok].mean())}
 
 
 def _features(film: dict, finding: str) -> dict[str, float | str]:

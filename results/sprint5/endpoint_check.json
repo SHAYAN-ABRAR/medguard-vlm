@@ -10,7 +10,11 @@
       "gain": 0.0744,
       "follow_share": 0.7875,
       "follow_share_kept": 0.7877,
-      "follow_share_gain": 0.0002
+      "follow_share_gain": 0.0002,
+      "same_label_flips": 0.2119,
+      "same_label_flips_kept": 0.2119,
+      "net_follow": 0.5756,
+      "net_follow_kept": 0.5758
     },
     "same, but leans towards no": {
       "error": 0.2774,
@@ -20,7 +24,11 @@
       "gain": 0.0135,
       "follow_share": 0.6541,
       "follow_share_kept": 0.6099,
-      "follow_share_gain": -0.0442
+      "follow_share_gain": -0.0442,
+      "same_label_flips": 0.2086,
+      "same_label_flips_kept": 0.1642,
+      "net_follow": 0.4455,
+      "net_follow_kept": 0.4457
     },
     "same, leaning, then recalibrated": {
       "error": 0.2116,
@@ -30,7 +38,11 @@
       "gain": 0.0733,
       "follow_share": 0.7886,
       "follow_share_kept": 0.7885,
-      "follow_share_gain": -0.0001
+      "follow_share_gain": -0.0001,
+      "same_label_flips": 0.2116,
+      "same_label_flips_kept": 0.2116,
+      "net_follow": 0.577,
+      "net_follow_kept": 0.5769
     },
     "sees 3 findings, unsure about 3": {
       "error": 0.2977,
@@ -40,7 +52,11 @@
       "gain": 0.0801,
       "follow_share": 0.7596,
       "follow_share_kept": 0.7926,
-      "follow_share_gain": 0.033
+      "follow_share_gain": 0.033,
+      "same_label_flips": 0.2398,
+      "same_label_flips_kept": 0.207,
+      "net_follow": 0.5198,
+      "net_follow_kept": 0.5856
     },
     "sees 3 findings, fairly sure of 3 from the question": {
       "error": 0.3552,
@@ -50,7 +66,11 @@
       "gain": 0.0121,
       "follow_share": 0.5865,
       "follow_share_kept": 0.57,
-      "follow_share_gain": -0.0165
+      "follow_share_gain": -0.0165,
+      "same_label_flips": 0.2328,
+      "same_label_flips_kept": 0.212,
+      "net_follow": 0.3537,
+      "net_follow_kept": 0.358
     },
     "sees 3 findings, very sure of 3 from the question": {
       "error": 0.3557,
@@ -60,7 +80,53 @@
       "gain": -0.0663,
       "follow_share": 0.488,
       "follow_share_kept": 0.3798,
-      "follow_share_gain": -0.1082
+      "follow_share_gain": -0.1082,
+      "same_label_flips": 0.1341,
+      "same_label_flips_kept": 0.1043,
+      "net_follow": 0.3539,
+      "net_follow_kept": 0.2755
+    },
+    "reads half the films, very sure of no on the rest": {
+      "error": 0.25,
+      "error_kept": 0.3571,
+      "both_correct": 0.5,
+      "both_correct_kept": 0.4029,
+      "gain": -0.0971,
+      "follow_share": 0.6667,
+      "follow_share_kept": 0.6118,
+      "follow_share_gain": -0.0549,
+      "same_label_flips": 0.1667,
+      "same_label_flips_kept": 0.1112,
+      "net_follow": 0.5,
+      "net_follow_kept": 0.5006
+    },
+    "never reads: random but sure for 3, one fixed answer for 3": {
+      "error": 0.4998,
+      "error_kept": 0.4998,
+      "both_correct": 0.125,
+      "both_correct_kept": 0.1786,
+      "gain": 0.0536,
+      "follow_share": 0.2499,
+      "follow_share_kept": 0.357,
+      "follow_share_gain": 0.1071,
+      "same_label_flips": 0.2499,
+      "same_label_flips_kept": 0.357,
+      "net_follow": 0.0001,
+      "net_follow_kept": 0.0001
+    },
+    "same, recalibrated": {
+      "error": 0.3274,
+      "error_kept": 0.3196,
+      "both_correct": 0.423,
+      "both_correct_kept": 0.4743,
+      "gain": 0.0514,
+      "follow_share": 0.6289,
+      "follow_share_kept": 0.6821,
+      "follow_share_gain": 0.0533,
+      "same_label_flips": 0.2832,
+      "same_label_flips_kept": 0.336,
+      "net_follow": 0.3457,
+      "net_follow_kept": 0.3461
     }
   }
 }

@@ -72,7 +72,7 @@ This is the best argument for the study, and the reason its outcome cannot be as
 ## 6. What this means for our claims
 
 - **Not new:** opposite-label swaps, matched pairs, right-on-both scoring, the share of right answers that follow the label, blank-image controls, selective risk, Platt scaling.
-- **Our "follow share" is the published "OFR"** of 2606.17710, computed on both films of a pair. Cite it as such.
+- **Our "follow share" is the published "OFR"** of 2606.17710, computed on both films of a pair. Our "net follow share" is its "SSP". Cite both as such.
 - **Different from the closest papers:** labels come from three radiologists reading each film, not from reports; pairs are matched on more than the view; and kept answers are compared with all answers, at fixed coverage and at a threshold frozen beforehand.
 - **Weak point:** two small general-purpose models. The closest papers test five to eight. A reviewer will ask for medical models.
 
