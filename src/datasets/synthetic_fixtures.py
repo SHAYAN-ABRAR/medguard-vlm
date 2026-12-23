@@ -548,3 +548,51 @@ def make_all(root: str | Path, names: list[str] | None = None) -> dict[str, dict
 
 def load_expectations(fixture_dir: str | Path) -> dict:
     return json.loads((Path(fixture_dir) / INJECTED_ISSUES_FILE).read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# larger ARTIFICIAL VinDr-CXR folder for the matched-pair scripts (Sprint 5); written on demand, never committed
+# ---------------------------------------------------------------------------
+def make_vindr_pairs(root: str | Path, findings: list[str], n: int = 420, shape: tuple[int, int] = (128, 112)) -> None:
+    """``n`` artificial films as real DICOM files, three "readers" each. A listed finding is a bright square in its own cell of
+    an 8 x 8 block pattern (both sides of ``shape`` must be multiples of 8). Readers disagree or leave cells empty now and then; every 60th film is a copy of the one before."""
+    from .matched_pairs import VINDR_LOCAL
+
+    root, rng = Path(root), _rng("vindr_pairs")
+    if root.exists():
+        if not (root / SYNTHETIC_MARKER).exists():
+            raise FileExistsError(f"{root} exists and is not a synthetic fixture; refusing to replace it")
+        shutil.rmtree(root)
+    root.mkdir(parents=True)
+    (root / SYNTHETIC_MARKER).write_text(MARKER_TEXT, encoding="utf-8")
+    rows, before = [], None
+    for i in range(n):
+        name, present = f"synfilm{i:05d}", {f: bool(rng.random() < 0.25) for f in findings}
+        grid = rng.integers(200, 1500, (8, 8))
+        grid[0], grid[7] = 4095, 0                                            # fixed brightest and darkest rows: the grey scale is the same in every film
+        for k, f in enumerate(findings):
+            grid[4, k + 1] = 4000 if present[f] else 800
+        h, w = shape[0], shape[1] + 8 * int(rng.integers(0, 2))                # two film shapes
+        pixels = np.kron(grid, np.ones((h // 8, w // 8), int)).astype(np.uint16)
+        if i % 60 == 59:
+            pixels, present = before
+        before = (pixels, present)
+        _write_dicom(root / "train" / f"{name}.dicom", pixels, sex=str(rng.choice(["F", "M", ""])), age=str(rng.choice(["052Y", "057Y", ""])))
+        for reader in range(3):
+            marks = [int(present.get(c, False)) if rng.random() > 0.01 else int(not present.get(c, False)) for c in VINDR_LOCAL]
+            rows.append([name, f"R{reader + 1}", *("" if c in findings and rng.random() < 0.005 else m for c, m in zip(VINDR_LOCAL, marks)), int(not any(marks))])
+    _write_csv(root / "annotations" / "image_labels_train.csv", ["image_id", "rad_ID", *VINDR_LOCAL, "No finding"], rows)
+
+
+def _write_dicom(path: Path, pixels: np.ndarray, sex: str, age: str) -> None:
+    from pydicom.dataset import FileDataset, FileMetaDataset
+    from pydicom.uid import ExplicitVRLittleEndian
+
+    meta = FileMetaDataset()
+    meta.TransferSyntaxUID, meta.MediaStorageSOPClassUID, meta.MediaStorageSOPInstanceUID = ExplicitVRLittleEndian, "1.2.3", "1.2.3.4"
+    ds = FileDataset(str(path), {}, file_meta=meta, preamble=b"\0" * 128)
+    ds.Rows, ds.Columns, ds.SamplesPerPixel, ds.PhotometricInterpretation = *pixels.shape, 1, "MONOCHROME2"
+    ds.BitsAllocated, ds.BitsStored, ds.HighBit, ds.PixelRepresentation = 16, 12, 11, 0
+    ds.PatientSex, ds.PatientAge, ds.PixelData = sex, age, pixels.tobytes()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ds.save_as(path, enforce_file_format=True)

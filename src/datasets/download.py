@@ -323,7 +323,8 @@ def build_plan(dataset: str, source: dict[str, Any], target_dir: Path, session: 
 
     cfg_bytes = source.get("expected_total_bytes") or 0
     if only is not None and files:
-        kept = [f for f in files if f.relative_path in only]
+        wanted = {p.lower() for p in only}                       # releases differ in folder capitalisation (Train/ or train/)
+        kept = [f for f in files if f.relative_path.lower() in wanted]
         notes.append(f"file list: {len(kept)} of {len(only)} requested files exist in the release")
         cfg_bytes, files = cfg_bytes * len(kept) / len(files), kept
     total = sum(f.size or 0 for f in files)

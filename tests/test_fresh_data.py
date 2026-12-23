@@ -9,7 +9,7 @@ import pytest
 
 from src.datasets import download
 from src.datasets.adapters import get_adapter_class
-from src.datasets.fresh_data import balance_by_finding, blind_error_rate, select_and_partition, vindr_items, vqa_items
+from src.datasets.fresh_data import balance_by_finding, blind_error_rate, select_and_partition, vqa_items
 from src.datasets.schema import Split
 from src.datasets.synthetic_fixtures import make_fixture
 from src.preprocessing.images import load_image_rgb
@@ -66,16 +66,8 @@ def test_a_patient_seen_in_two_official_splits_stays_in_one_partition(tmp_path):
         assert all(len(set(v)) == 1 for v in by.values()) and max(map(len, by.values())) == 2      # that patient has 3 questions; the cap is 2
 
 
-def test_vindr_questions_follow_the_reader_majority_and_are_matched(tmp_path):
-    train = [s for s in samples(tmp_path, "vindr_cxr") if s.split is not Split.TEST]
-    items, dropped = vindr_items(train, seed=1)
-    assert sorted(i.reference_answer for i in items) == ["no", "yes"]          # one matched pair about the same finding
-    assert len({i.question for i in items}) == 1 and len({i.case_group for i in items}) == 2
-    assert dropped["positive image without a matching negative"] == 1
-
-
-@pytest.mark.parametrize("name", ["mimic_ext_mimic_cxr_vqa", "vindr_cxr"])
-def test_planning_script_is_aggregate_only_and_blocked_without_data(name, tmp_path, monkeypatch, capsys):
+def test_planning_script_is_aggregate_only_and_blocked_without_data(tmp_path, monkeypatch, capsys):
+    name = "mimic_ext_mimic_cxr_vqa"
     monkeypatch.setattr(plan_fresh_data, "INTERIM_DIR", tmp_path)
     assert plan_fresh_data.main(["--dataset", name, "--synthetic", "--questions", "10"]) == 0
     text = capsys.readouterr().out
@@ -108,7 +100,7 @@ def test_image_list_limits_the_download_and_its_size_estimate(tmp_path, monkeypa
     monkeypatch.setattr(download, "list_physionet_files", lambda *a: files)
     source = {"provider": "physionet", "slug": "s", "version": "1", "expected_total_bytes": 4_000_000}
     assert download.build_plan("d", source, tmp_path, None).total_bytes == 4_000_000
-    plan = download.build_plan("d", source, tmp_path, None, only={"files/p1.jpg", "files/absent.jpg"})
+    plan = download.build_plan("d", source, tmp_path, None, only={"Files/p1.jpg", "files/absent.jpg"})          # releases differ in capitalisation
     assert [f.relative_path for f in plan.files] == ["files/p1.jpg"] and plan.total_bytes == 1_000_000
     own = download.write_manifest(tmp_path, "vqa", "1", source, {}, plan)
     borrowed = download.write_manifest(tmp_path, "images", "1", source, {}, plan, "_download_manifest_images.json")

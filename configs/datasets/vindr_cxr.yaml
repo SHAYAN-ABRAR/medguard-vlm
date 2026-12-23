@@ -62,5 +62,5 @@ modality_metadata:
   chest_xray_identification: "All images are adult chest radiographs."
 depends_on: []
 notes:
-  - "206 GB of DICOM exceeds practical local storage; plan a subset (e.g. test split annotations + selected images)."
+  - "206 GB of DICOM exceeds practical local storage: fetch only the films listed by scripts/build_matched_pairs.py. They come from the official training split; the official test split needs Phase C approval."
   - "Contamination risk: RadVLM, CheXagent and several verifiers report VinDr-CXR in training."

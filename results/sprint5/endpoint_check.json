@@ -1,0 +1,66 @@
+{
+  "status": "invented readers, not a result about any model",
+  "coverage": 0.7,
+  "readers": {
+    "reads every film equally well": {
+      "error": 0.2119,
+      "error_kept": 0.1316,
+      "both_correct": 0.6206,
+      "both_correct_kept": 0.695,
+      "gain": 0.0744,
+      "follow_share": 0.7875,
+      "follow_share_kept": 0.7877,
+      "follow_share_gain": 0.0002
+    },
+    "same, but leans towards no": {
+      "error": 0.2774,
+      "error_kept": 0.2043,
+      "both_correct": 0.4727,
+      "both_correct_kept": 0.4861,
+      "gain": 0.0135,
+      "follow_share": 0.6541,
+      "follow_share_kept": 0.6099,
+      "follow_share_gain": -0.0442
+    },
+    "same, leaning, then recalibrated": {
+      "error": 0.2116,
+      "error_kept": 0.1321,
+      "both_correct": 0.6217,
+      "both_correct_kept": 0.695,
+      "gain": 0.0733,
+      "follow_share": 0.7886,
+      "follow_share_kept": 0.7885,
+      "follow_share_gain": -0.0001
+    },
+    "sees 3 findings, unsure about 3": {
+      "error": 0.2977,
+      "error_kept": 0.234,
+      "both_correct": 0.5335,
+      "both_correct_kept": 0.6136,
+      "gain": 0.0801,
+      "follow_share": 0.7596,
+      "follow_share_kept": 0.7926,
+      "follow_share_gain": 0.033
+    },
+    "sees 3 findings, fairly sure of 3 from the question": {
+      "error": 0.3552,
+      "error_kept": 0.3188,
+      "both_correct": 0.3782,
+      "both_correct_kept": 0.3903,
+      "gain": 0.0121,
+      "follow_share": 0.5865,
+      "follow_share_kept": 0.57,
+      "follow_share_gain": -0.0165
+    },
+    "sees 3 findings, very sure of 3 from the question": {
+      "error": 0.3557,
+      "error_kept": 0.3608,
+      "both_correct": 0.3144,
+      "both_correct_kept": 0.2481,
+      "gain": -0.0663,
+      "follow_share": 0.488,
+      "follow_share_kept": 0.3798,
+      "follow_share_gain": -0.1082
+    }
+  }
+}

@@ -57,7 +57,7 @@ def vqa_items(samples: Iterable[MedicalSample]) -> tuple[list[QuestionItem], dic
 def balance_by_finding(items: list[QuestionItem], seed: int) -> list[QuestionItem]:
     """As many "yes" as "no" questions about each finding, so the wording alone cannot predict the answer.
 
-    Sprint 4 found SLAKE largely answerable without looking at the image; this removes the text half of that problem."""
+    The SLAKE questions used in Sprint 4 were largely answerable without the image; this removes the text half of that problem."""
     rng, by = np.random.default_rng(seed), defaultdict(lambda: {"yes": [], "no": []})
     for it in sorted(items, key=lambda i: i.item_id):
         by[(it.polarity, it.polarity_matched)][it.reference_answer].append(it)
@@ -74,35 +74,6 @@ def blind_error_rate(items: list[QuestionItem]) -> float:
     for it in items:
         by[(it.polarity, it.polarity_matched)][it.reference_answer] += 1
     return sum(min(c["yes"], c["no"]) for c in by.values()) / max(len(items), 1)
-
-
-def vindr_items(samples: Iterable[MedicalSample], seed: int) -> tuple[list[QuestionItem], dict[str, int]]:
-    """One "Is there <finding>?" question per image. A finding is present if a majority of readers boxed it and
-    absent if none did; anything between is dropped. Each positive is matched with an image without that finding,
-    so the wording of the question carries no hint about the answer."""
-    rng, dropped, votes = np.random.default_rng(seed), Counter(), {}
-    samples = sorted(samples, key=lambda s: s.sample_id)
-    for s in samples:
-        readers = defaultdict(set)
-        for b in s.bounding_boxes or []:
-            readers[b.label.strip().lower()].add(b.annotator_id)
-        votes[s.sample_id] = {k: len(v) for k, v in readers.items() if k not in ("other lesion", "no finding")}
-    majority = {s.sample_id: s.extra["n_readers"] // 2 + 1 for s in samples}
-    positives = [(s, sorted(f for f, v in votes[s.sample_id].items() if v >= majority[s.sample_id])) for s in samples]
-    positives = [(s, f[rng.integers(len(f))]) for s, f in positives if f]
-    free = [s for s in samples if s.sample_id not in {p.sample_id for p, _ in positives}]
-    rng.shuffle(free)
-    items = []
-    for s, finding in positives:
-        match = next((n for n in free if votes[n.sample_id].get(finding, 0) == 0), None)
-        if match is None:
-            dropped["positive image without a matching negative"] += 1
-            continue
-        free.remove(match)
-        for image, answer in ((s, "yes"), (match, "no")):
-            items.append(_item(image, f"{image.sample_id}:{finding}", f"Is there {finding} in this chest X-ray?", answer, "yes_is_abnormal", "vindr_template", finding, "presence"))
-    dropped["images not used"] = len(free)
-    return items, dict(dropped)
 
 
 def select_and_partition(items: list[QuestionItem], samples: Iterable[MedicalSample], fractions: dict[str, float], n_questions: int, per_patient: int,

@@ -1,0 +1,52 @@
+{
+  "status": "timing rehearsal on ARTIFICIAL films; not a result about any model",
+  "date": "2026-12-23",
+  "machine": "RTX 5060 Laptop GPU, 8 GB, mains power; one model at a time",
+  "films": 34,
+  "film_size_px": "2784 x 2440 or 2448, 12 bits stored, 13.6 MB uncompressed",
+  "median_seconds_per_call": {
+    "qwen2b": {
+      "no film": 0.151,
+      "film": 0.27,
+      "blank film": 0.27
+    },
+    "qwen4b": {
+      "no film": 0.126,
+      "film": 0.453,
+      "blank film": 0.452
+    }
+  },
+  "median_seconds_to_read_a_film": {
+    "uncompressed": 0.14,
+    "jpeg_2000_lossless": 0.7
+  },
+  "read_note": "uncompressed: median over the run; JPEG 2000: one film",
+  "pool_building_seconds_per_film": 0.07,
+  "runs": [
+    "20261223T020829Z_sprint5_pairs_calibration_qwen2b_c62805",
+    "20261223T020919Z_sprint5_pairs_calibration_qwen4b_d078a6"
+  ],
+  "estimated_hours": {
+    "evaluation (600 pairs + 300 unmatched films)": {
+      "qwen2b": {
+        "uncompressed": 0.28,
+        "jpeg_2000_lossless": 0.52
+      },
+      "qwen4b": {
+        "uncompressed": 0.44,
+        "jpeg_2000_lossless": 0.67
+      }
+    },
+    "all partitions (960 pairs + 300 unmatched films)": {
+      "qwen2b": {
+        "uncompressed": 0.42,
+        "jpeg_2000_lossless": 0.76
+      },
+      "qwen4b": {
+        "uncompressed": 0.64,
+        "jpeg_2000_lossless": 0.99
+      }
+    }
+  },
+  "share_of_model_time_spent_on_blank_films": 0.5
+}

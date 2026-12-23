@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--profile", help="named file subset for datasets that define profiles "
                                       "(e.g. pmc_vqa: metadata | full)")
     ap.add_argument("--files-from", help="download only the relative paths listed in this file, one per line "
-                                         "(written by plan_fresh_data.py)")
+                                         "(written by build_matched_pairs.py or plan_fresh_data.py)")
     ap.add_argument("--into", help="store the files in this registered dataset's folder (images that another dataset refers to)")
     ap.add_argument("--plan-out", default=str(HANDOFF_DIR / "DOWNLOAD_PLAN_DRY_RUN.json"),
                     help="where to write the aggregate dry-run plan (no sample-level data)")

@@ -1,0 +1,43 @@
+# Matched-pair pools (Sprint 5). DRAFT, not approved: docs/sprint5/PROTOCOL_V3_DRAFT.md.
+# Before a pool is locked, a radiologist must confirm the findings and the question wording. build_matched_pairs.py locks nothing
+# until ``status`` is ``approved``, and rebuilds nothing afterwards.
+# Limits may be tightened on the development partition only, never after looking at the evaluation partition.
+status: draft
+seed: 20261223
+coverage: 0.7                         # proposed by the researcher; not a clinical requirement
+look: L1                              # prompt and 768 px size from configs/experiments/pilot_fp_abnormality_claims.yaml
+
+partitions: {development: 0.15, calibration: 0.25, evaluation: 0.60}      # whole patients (whole films in VinDr-CXR)
+pairs_per_finding: {development: 20, calibration: 40, evaluation: 100}    # upper limits; rare findings give fewer
+unmatched_films: {development: 0, calibration: 0, evaluation: 300}        # random films, answers in the source's own mix
+reserve: 1.5                          # films fetched per film needed, because headers rule some pairs out later
+
+matching:
+  other_findings_max: 1.0             # summed difference in the share of readers who marked each other finding
+  exact: [view, sex, photometric, bits]     # unknown matches only unknown
+  calipers: {log_aspect: 0.05, age: 10}     # film shape (natural log of width / height) and years
+min_long_side: 768                    # smaller films would reach the model at a different resolution
+near_duplicate_bits: 4                # of 64; the limit used in Sprint 3
+
+datasets:
+  vindr_cxr:                          # primary: three radiologists read every training film and wrote an explicit 0 or 1 per label
+    images_from: vindr_cxr
+    ask: "Is there {finding} in this chest X-ray?"
+    # At least 400 positive training films by majority vote (Nguyen et al. 2022, Table 2), minus "Lung opacity"
+    # (an umbrella over other labels) and "Other lesion" (a leftover category).
+    findings:
+      Aortic enlargement: aortic enlargement
+      Cardiomegaly: cardiomegaly
+      Pulmonary fibrosis: pulmonary fibrosis
+      Pleural thickening: pleural thickening
+      Pleural effusion: a pleural effusion
+      Nodule/Mass: a lung nodule or mass
+  mimic_ext_mimic_cxr_vqa:            # validation only: labels were read from reports by software, not from the films
+    images_from: mimic_cxr_jpg
+    # Question attribute -> CheXpert and NegBio column. Check the attribute names against the released file: only
+    # "pleural effusion" appears in the public documentation. A wrong name yields no questions, not wrong labels.
+    findings:
+      pleural effusion: Pleural Effusion
+      pneumothorax: Pneumothorax
+      atelectasis: Atelectasis
+      consolidation: Consolidation

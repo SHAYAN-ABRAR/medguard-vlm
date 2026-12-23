@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from build_pilot_claims import write_items
 from src.claim_extraction.abnormality_polarity import RULES_VERSION
 from src.datasets.adapters import get_adapter_class
-from src.datasets.fresh_data import AVERAGE_IMAGE_BYTES, balance_by_finding, blind_error_rate, select_and_partition, vindr_items, vqa_items
+from src.datasets.fresh_data import AVERAGE_IMAGE_BYTES, balance_by_finding, blind_error_rate, select_and_partition, vqa_items
 from src.datasets.registry import get_dataset
 from src.datasets.schema import Split
 from src.utils.env_info import git_info
@@ -32,7 +32,7 @@ from src.utils.hashing import sha256_file
 from src.utils.paths import INTERIM_DIR, SYNTHETIC_FIXTURES_DIR, dataset_processed_dir
 from src.utils.privacy import RestrictedDataError
 
-IMAGES_FROM = {"mimic_ext_mimic_cxr_vqa": "mimic_cxr_jpg", "vindr_cxr": "vindr_cxr"}
+IMAGES_FROM = {"mimic_ext_mimic_cxr_vqa": "mimic_cxr_jpg"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -57,8 +57,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BLOCKED_PENDING_AUTHORIZATION: {len(missing)} expected file(s) are not on disk")
         return 3
     samples = [s for s in adapter.iter_samples() if s.split is not Split.TEST]
-    items, dropped = vindr_items(samples, args.seed) if args.dataset == "vindr_cxr" else vqa_items(samples)
-    balanced = balance_by_finding(items, args.seed)                 # VinDr questions are already matched; this leaves them as they are
+    items, dropped = vqa_items(samples)
+    balanced = balance_by_finding(items, args.seed)
     fractions = {"calibration": args.calibration_fraction, "evaluation": 1 - args.calibration_fraction}
     chosen = select_and_partition(balanced, samples, fractions, args.questions, args.per_patient, args.seed)
 
